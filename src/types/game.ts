@@ -72,6 +72,15 @@ export interface AmbienceState {
   muted: boolean;
 }
 
+export interface CareTasksState {
+  refillFoodCount: number;
+  refillWaterCount: number;
+  swingPlayCount: number;
+  perchRestCount: number;
+  cageEatCount: number;
+  cageDrinkCount: number;
+}
+
 export interface SaveData {
   version: number;
   hasHatched: boolean;
@@ -84,4 +93,7 @@ export interface SaveData {
   affection: number;
   feedCount: number;
   petCount: number;
+  cageFood: number; // 0..100
+  cageWater: number; // 0..100
+  careTasks: CareTasksState;
 }

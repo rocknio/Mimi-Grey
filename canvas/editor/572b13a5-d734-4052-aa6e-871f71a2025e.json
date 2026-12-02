@@ -29,7 +29,7 @@
       "x": 1460,
       "y": 40,
       "width": 1620,
-      "height": 1520
+      "height": 2280
     },
     "node-scene-morning": {
       "x": 40,
@@ -74,11 +74,35 @@
     "node-sprite-greybaby-chick": {
       "x": 540,
       "y": 1150
+    },
+    "node-anim-greybaby-walk": {
+      "x": 1040,
+      "y": 1150
+    },
+    "node-anim-greybaby-eat": {
+      "x": 40,
+      "y": 1510
+    },
+    "node-anim-greybaby-fly": {
+      "x": 540,
+      "y": 1510
+    },
+    "node-anim-chick-walk": {
+      "x": 1040,
+      "y": 1510
+    },
+    "node-anim-chick-eat": {
+      "x": 40,
+      "y": 1870
+    },
+    "node-anim-chick-fly": {
+      "x": 540,
+      "y": 1870
     }
   },
   "viewport": {
-    "x": 125.48146402013424,
-    "y": 237.5188955425508,
+    "x": 126.98146402013424,
+    "y": 183.5188955425508,
     "zoom": 0.22925016123088265
   },
   "view": "canvas"

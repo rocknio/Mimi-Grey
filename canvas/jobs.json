@@ -1,5 +1,227 @@
 [
   {
+    "recoveryId": "4da0d6d3-3cd5-4563-929d-90e87ab0815a",
+    "inputRevision": "145d35a72271cd7f78be6c84fbd4c3f8188f4eb6c65a65406702ad2b15d7deb3",
+    "id": "5c4fbb28-f908-427d-bb84-12ac77f30f21",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T09:06:43.572Z",
+    "status": "succeeded",
+    "title": "2D game animation sprite sheet arranged in an EXACT 2x2 uniform grid (2 columns, 2 rows, 4 equal square cells, NO grid lines, NO borders, NO frames, NO text, NO numbers) of the EXACT same chubby baby ",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-anim-chick-fly"
+    },
+    "upstream": {
+      "node-sprite-greybaby-chick": "asset:632d2efc-9094-4f06-ad13-946fd6baeabf"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "b0e62ee6-4aa9-479b-addf-c918bbb8bde2",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T09:06:58.851Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "f39afa86-aec8-44ab-a4b9-49a70f77f5e8"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "c9a9a81f-80b7-4e59-9d06-3dc0e2fad24c",
+    "inputRevision": "f1468a3b317d379c900448fda591b2c5690c0223290e1393e2365e723dafb6b2",
+    "id": "827db4a5-ed4e-4b4e-830e-4269cdae1526",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T09:06:43.454Z",
+    "status": "succeeded",
+    "title": "2D game animation sprite sheet arranged in an EXACT 2x2 uniform grid (2 columns, 2 rows, 4 equal square cells, NO grid lines, NO borders, NO frames, NO text, NO numbers) of the EXACT same chubby baby ",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-anim-chick-eat"
+    },
+    "upstream": {
+      "node-sprite-greybaby-chick": "asset:632d2efc-9094-4f06-ad13-946fd6baeabf"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "832e31e2-646d-4191-8654-08002231577d",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T09:07:01.515Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "67706f72-106d-4f90-95b7-95be84ec53ba"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "8703cf25-3428-4abf-a1bb-7fe7e2fdd8c0",
+    "inputRevision": "bbb48383fab22c3d43bcc14a720bc3240495f6aee77381267113ed9dbb0becd3",
+    "id": "545e9cac-a5a8-4f4a-a653-4744f9a9e52c",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T09:06:43.383Z",
+    "status": "succeeded",
+    "title": "2D game animation sprite sheet arranged in an EXACT 2x2 uniform grid (2 columns, 2 rows, 4 equal square cells, NO grid lines, NO borders, NO frames, NO text, NO numbers) of the EXACT same chubby baby ",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-anim-chick-walk"
+    },
+    "upstream": {
+      "node-sprite-greybaby-chick": "asset:632d2efc-9094-4f06-ad13-946fd6baeabf"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "b818a05f-3525-4d25-abd4-aba1cfaefc26",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T09:06:58.142Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "57dbd884-03c1-4bca-a56b-f5eb25e3ddb4"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "252d2202-2dc5-448a-882b-2f7aa59599d6",
+    "inputRevision": "6dd0efe0f2f253ec6e16e9a098eed85641c152b2a3f914b219d0c361ec56182e",
+    "id": "034145a0-9cbe-4966-96de-7533836ae067",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T08:48:42.113Z",
+    "status": "succeeded",
+    "title": "2D game animation sprite sheet arranged in an EXACT 2x2 uniform grid (2 columns, 2 rows, 4 equal square cells, NO grid lines, NO borders, NO frames, NO text, NO numbers) of the EXACT same African Grey",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-anim-greybaby-fly"
+    },
+    "upstream": {
+      "node-sprite-greybaby-adult": "asset:61c46f93-833f-4a7f-9445-b8a52993078d"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "daa6863a-b598-4a5b-ae37-1d918ac1179f",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T08:49:02.485Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "2b5d3ffc-3a78-4a58-8019-8114dfdadafc"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "44719ba4-2e66-46bb-9aa2-e15e5b4c5d20",
+    "inputRevision": "89faebc602a870f30acf778ff5061325fbc161fc1f60619a4c948931c13f28ec",
+    "id": "d77b49ac-f011-459b-942a-ed92b2ce0dce",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T08:48:41.997Z",
+    "status": "succeeded",
+    "title": "2D game animation sprite sheet arranged in an EXACT 2x2 uniform grid (2 columns, 2 rows, 4 equal square cells, NO grid lines, NO borders, NO frames, NO text, NO numbers) of the EXACT same African Grey",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-anim-greybaby-eat"
+    },
+    "upstream": {
+      "node-sprite-greybaby-adult": "asset:61c46f93-833f-4a7f-9445-b8a52993078d"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "4e932554-d145-4e2d-ae59-844df4bb6a77",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T08:49:01.291Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "e9f81d20-21fa-49ef-a553-c4779565c265"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "c69d21ce-55fe-437c-a3ef-301fe3389f76",
+    "inputRevision": "24b5701e151505c4af3876ae89cad66f86327e127d53d31c3e2781767f3afbfb",
+    "id": "1640faab-e953-4c2a-b6b7-6199821c19d0",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T08:48:41.913Z",
+    "status": "succeeded",
+    "title": "2D game animation sprite sheet arranged in an EXACT 2x2 uniform grid (2 columns, 2 rows, 4 equal square cells, NO grid lines, NO borders, NO frames, NO text, NO numbers) of the EXACT same African Grey",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-anim-greybaby-walk"
+    },
+    "upstream": {
+      "node-sprite-greybaby-adult": "asset:61c46f93-833f-4a7f-9445-b8a52993078d"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "bc50c01f-30dc-4493-b93b-085d65ab962d",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T08:49:03.606Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "1491d325-dc27-4dd9-9ece-ba94de5bcd4a"
+        }
+      ]
+    }
+  },
+  {
     "recoveryId": "70ecbbeb-7940-49db-bdc4-1852daf0312c",
     "inputRevision": "8371c6474614fbe0066ba9d00dd8f1e09e312c8de5868beb1198e615c3e78aa1",
     "id": "59c7ab46-b335-449b-90dd-51a955953eed",

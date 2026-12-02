@@ -270,6 +270,101 @@ class CozyAudioEngine {
     this.playSoftTone(760 + Math.random() * 140, 0.07, 0.11, 'triangle', this.masterGain);
   }
 
+  public playSipWater(): void {
+    this.unlock();
+    if (!this.ctx || !this.masterGain || this.ambience.muted) return;
+    const now = this.ctx.currentTime;
+    [680, 920].forEach((freq, idx) => {
+      if (!this.ctx || !this.masterGain) return;
+      const start = now + idx * 0.075;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.38, start + 0.065);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(0.11, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.075);
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      osc.start(start);
+      osc.stop(start + 0.085);
+    });
+  }
+
+  public playPourFood(): void {
+    this.unlock();
+    if (!this.ctx || !this.masterGain || this.ambience.muted) return;
+    [540, 660, 740, 860].forEach((freq, idx) => {
+      window.setTimeout(() => {
+        if (this.masterGain) {
+          this.playSoftTone(freq + Math.random() * 70, 0.07, 0.1, 'triangle', this.masterGain);
+        }
+      }, idx * 55);
+    });
+  }
+
+  public playPourWater(): void {
+    this.unlock();
+    if (!this.ctx || !this.masterGain || this.ambience.muted) return;
+    const now = this.ctx.currentTime;
+    const freqs = [520, 640, 780, 960];
+    freqs.forEach((f, idx) => {
+      if (!this.ctx || !this.masterGain) return;
+      const start = now + idx * 0.07;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, start);
+      osc.frequency.exponentialRampToValueAtTime(f * 1.32, start + 0.09);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(0.12, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.11);
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      osc.start(start);
+      osc.stop(start + 0.12);
+    });
+  }
+
+  public playSwingSwoosh(): void {
+    this.unlock();
+    if (!this.ctx || !this.masterGain || this.ambience.muted) return;
+    this.playSoftTone(410, 0.16, 0.08, 'sine', this.masterGain);
+    window.setTimeout(() => {
+      if (this.masterGain) this.playSoftTone(515, 0.18, 0.07, 'sine', this.masterGain);
+    }, 90);
+  }
+
+  public playWingFlap(): void {
+    this.unlock();
+    if (!this.ctx || !this.masterGain || this.ambience.muted) return;
+    const now = this.ctx.currentTime;
+    // Soft airy feather whoosh using short filtered noise burst
+    const len = Math.floor(this.ctx.sampleRate * 0.14);
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const env = Math.sin((i / len) * Math.PI);
+      ch[i] = (Math.random() * 2 - 1) * env * 0.45;
+    }
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(520, now);
+    filter.frequency.exponentialRampToValueAtTime(320, now + 0.14);
+    filter.Q.value = 1.2;
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.18, now + 0.035);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.masterGain);
+    src.start(now);
+  }
+
   public playCorrectChime(): void {
     this.unlock();
     if (!this.ctx || !this.masterGain || this.ambience.muted) return;

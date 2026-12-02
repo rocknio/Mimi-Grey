@@ -508,6 +508,220 @@ button:disabled {
   color: var(--accent-sage-deep);
 }
 
+.tasks-pill-btn {
+  width: auto;
+  border-radius: var(--radius-pill);
+  padding: 0 13px;
+  gap: 6px;
+  position: relative;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tasks-pill-btn.needs-care {
+  background: #fff5ec;
+  border-color: #d97c5d;
+  color: #a64d32;
+}
+
+.tasks-alert-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e06b54;
+  border: 1.5px solid #fffdf8;
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  box-shadow: 0 0 0 2px rgba(224, 107, 84, 0.25);
+}
+
+/* Daily Care Tasks Panel (加食、加水、鸟笼饮食、荡秋千、站架) */
+.tasks-panel {
+  width: min(520px, 100%);
+}
+
+.cage-supply-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.supply-meter-card {
+  background: #fffdf7;
+  border: 1.8px solid var(--border-warm);
+  border-radius: 16px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.supply-meter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.supply-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.supply-pct {
+  color: var(--accent-sage-deep);
+  font-size: 13px;
+}
+
+.supply-pct.low {
+  color: #d15f44;
+}
+
+.supply-bar-track {
+  height: 8px;
+  background: #e8ddc9;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(90, 70, 55, 0.25);
+}
+
+.supply-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.supply-bar-fill.food {
+  background: linear-gradient(90deg, #e7b552 0%, #f1cc76 100%);
+}
+
+.supply-bar-fill.water {
+  background: linear-gradient(90deg, #5daed0 0%, #8fd3e8 100%);
+}
+
+.supply-btn-row {
+  display: flex;
+  gap: 6px;
+}
+
+.supply-action-btn {
+  flex: 1 1 0;
+  padding: 6px 8px;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.btn-sky {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #74bed9 0%, #56a1bf 100%);
+  color: #fffef9;
+  border: 2px solid var(--ink-brown);
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(90, 70, 55, 0.22);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.btn-sky:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.daily-tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.daily-task-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #fffdf7;
+  border: 1.8px solid var(--border-warm);
+}
+
+.daily-task-row.done {
+  background: #eff7ec;
+  border-color: rgba(93, 135, 90, 0.52);
+}
+
+.daily-task-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.8px solid var(--border-warm);
+  background: #faf4e8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #fffdf7;
+}
+
+.daily-task-check.done {
+  background: var(--accent-sage-deep);
+  border-color: var(--accent-sage-deep);
+}
+
+.daily-task-check .task-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c5b49b;
+}
+
+.daily-task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.daily-task-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.task-urgent-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #b44b30;
+  background: #ffe8de;
+  border: 1px solid #e59472;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.daily-task-desc {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.daily-task-go {
+  padding: 6px 11px;
+  font-size: 12.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .subtle-mode-banner {
   position: absolute;
   top: 68px;
@@ -1461,9 +1675,12 @@ button:disabled {
   }
 
   .dock-tool-btn {
-    padding: 7px 11px;
-    font-size: 12.5px;
-    flex: 1 1 auto;
+    padding: 6px 6px;
+    font-size: 12px;
+    gap: 4px;
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: nowrap;
     justify-content: center;
   }
 
@@ -1487,12 +1704,19 @@ button:disabled {
   }
 
   .hud-top-left {
+    top: 10px;
+    left: 10px;
     gap: 6px;
   }
 
   .growth-capsule {
-    min-width: 118px;
-    padding: 6px 10px;
+    min-width: 104px;
+    padding: 5px 9px;
+  }
+
+  .growth-capsule-top {
+    gap: 6px;
+    font-size: 12px;
   }
 
   .affection-chip {
@@ -1500,12 +1724,30 @@ button:disabled {
   }
 
   .icon-circle-btn {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .tasks-pill-btn {
+    width: auto;
+    padding: 0 8px;
+    font-size: 11px;
+    gap: 3px;
+  }
+
+  .cage-supply-box {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-task-row {
+    padding: 9px 10px;
+    gap: 8px;
   }
 
   .hud-top-right {
-    gap: 6px;
+    top: 10px;
+    right: 10px;
+    gap: 5px;
   }
 
   .care-story-row {

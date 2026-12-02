@@ -2,13 +2,17 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   BookOpen,
   Check,
+  ClipboardList,
   CloudRain,
   Compass,
+  Droplets,
   Eye,
   EyeOff,
+  Feather,
   Flame,
   Hand,
   Heart,
+  Home,
   Lock,
   Moon,
   Music,
@@ -49,7 +53,7 @@ import { LevelCareOverlay } from './components/LevelCareOverlay';
 import { EndingOverlay } from './components/EndingOverlay';
 import { MimiPortrait } from './components/StorybookArt';
 
-type PopoverKind = 'none' | 'weather' | 'audio' | 'journal' | 'decor' | 'levels';
+type PopoverKind = 'none' | 'weather' | 'audio' | 'journal' | 'decor' | 'levels' | 'tasks';
 
 declare global {
   interface Window {
@@ -282,6 +286,124 @@ export default function App() {
     }));
   }, []);
 
+  const handleBirdFly = useCallback(() => {
+    audioEngine.playWingFlap();
+  }, []);
+
+  const handleBirdPerchStand = useCallback(() => {
+    audioEngine.playBirdHappyChirp();
+    setSave((prev) => ({
+      ...prev,
+      affection: prev.affection + 1,
+      careTasks: {
+        ...prev.careTasks,
+        perchRestCount: prev.careTasks.perchRestCount + 1,
+      },
+    }));
+  }, []);
+
+  const handleBirdSwing = useCallback(() => {
+    audioEngine.playSwingSwoosh();
+    setSave((prev) => ({
+      ...prev,
+      affection: prev.affection + 2,
+      careTasks: {
+        ...prev.careTasks,
+        swingPlayCount: prev.careTasks.swingPlayCount + 1,
+      },
+    }));
+  }, []);
+
+  const handleCageEat = useCallback(() => {
+    audioEngine.playPeck();
+    setSave((prev) => ({
+      ...prev,
+      cageFood: Math.max(0, prev.cageFood - 15),
+      feedCount: prev.feedCount + 1,
+      affection: prev.affection + 1,
+      careTasks: {
+        ...prev.careTasks,
+        cageEatCount: prev.careTasks.cageEatCount + 1,
+      },
+    }));
+  }, []);
+
+  const handleCageDrink = useCallback(() => {
+    audioEngine.playSipWater();
+    setSave((prev) => ({
+      ...prev,
+      cageWater: Math.max(0, prev.cageWater - 15),
+      affection: prev.affection + 1,
+      careTasks: {
+        ...prev.careTasks,
+        cageDrinkCount: prev.careTasks.cageDrinkCount + 1,
+      },
+    }));
+  }, []);
+
+  const handleRefillCageFood = useCallback(() => {
+    audioEngine.unlock();
+    audioEngine.playPourFood();
+    canvasRef.current?.spawnRefillEffect('food');
+    setSave((prev) => ({
+      ...prev,
+      cageFood: 100,
+      affection: prev.affection + 2,
+      careTasks: {
+        ...prev.careTasks,
+        refillFoodCount: prev.careTasks.refillFoodCount + 1,
+      },
+    }));
+    showToast('已给鸟笼食盆加满营养谷物与蔬果，快喊灰宝宝进去吃吧~');
+  }, [showToast]);
+
+  const handleRefillCageWater = useCallback(() => {
+    audioEngine.unlock();
+    audioEngine.playPourWater();
+    canvasRef.current?.spawnRefillEffect('water');
+    setSave((prev) => ({
+      ...prev,
+      cageWater: 100,
+      affection: prev.affection + 2,
+      careTasks: {
+        ...prev.careTasks,
+        refillWaterCount: prev.careTasks.refillWaterCount + 1,
+      },
+    }));
+    showToast('已给鸟笼水碗换上清凉山泉水，灰宝宝随时可以进去喝水啦~');
+  }, [showToast]);
+
+  const handleTriggerFlight = () => {
+    audioEngine.unlock();
+    setToolMode('pet');
+    setActivePopover('none');
+    canvasRef.current?.triggerFlightTour();
+    showToast('灰宝宝展翅飞起来啦！轻点空中、站架、秋千或鸟笼也能互动哦~');
+  };
+
+  const handleSendToSwing = () => {
+    audioEngine.unlock();
+    setToolMode('pet');
+    setActivePopover('none');
+    canvasRef.current?.sendToSwing();
+    showToast('灰宝宝展翅飞向空中秋千，准备快乐荡秋千啦~');
+  };
+
+  const handleSendToStand = () => {
+    audioEngine.unlock();
+    setToolMode('pet');
+    setActivePopover('none');
+    canvasRef.current?.sendToStand();
+    showToast('灰宝宝飞到原木站架上歇脚看风景啦~');
+  };
+
+  const handleSendToCage = (action?: 'eat' | 'drink') => {
+    audioEngine.unlock();
+    setToolMode('pet');
+    setActivePopover('none');
+    canvasRef.current?.sendToCage(action);
+  };
+
   const handleFullReset = () => {
     audioEngine.playClick();
     clearSaveData();
@@ -309,7 +431,11 @@ export default function App() {
         enabledDecor: save.enabledDecor,
         petCount: save.petCount,
         feedCount: save.feedCount,
+        cageFood: save.cageFood,
+        cageWater: save.cageWater,
+        careTasks: save.careTasks,
         endingWatched: save.endingWatched,
+        bird: canvasRef.current?.getBirdState() ?? null,
       }),
       reset: () => {
         clearSaveData();
@@ -349,6 +475,67 @@ export default function App() {
 
   const unlockedDecorList = DECOR_LIST.filter((d) => save.clearedLevels.includes(d.unlockLevel));
 
+  const dailyTasks = useMemo(
+    () => [
+      {
+        id: 'refill-food',
+        title: '给鸟笼食盆加食',
+        desc: `当前食盆余粮 ${Math.round(save.cageFood)}% · 倒满新鲜谷物与蔬果粒`,
+        done: save.careTasks.refillFoodCount >= 1,
+        count: save.careTasks.refillFoodCount,
+        actionLabel: save.cageFood < 100 ? '立即加食' : '再加满',
+        onAction: handleRefillCageFood,
+        badge: save.cageFood <= 25 ? '快空啦' : undefined,
+        tone: 'honey' as const,
+      },
+      {
+        id: 'refill-water',
+        title: '给鸟笼水碗加水',
+        desc: `当前水碗水量 ${Math.round(save.cageWater)}% · 换上清凉干净山泉水`,
+        done: save.careTasks.refillWaterCount >= 1,
+        count: save.careTasks.refillWaterCount,
+        actionLabel: save.cageWater < 100 ? '立即加水' : '换新水',
+        onAction: handleRefillCageWater,
+        badge: save.cageWater <= 25 ? '快空啦' : undefined,
+        tone: 'sky' as const,
+      },
+      {
+        id: 'cage-eat-drink',
+        title: '进鸟笼吃食喝水',
+        desc: `笼内进食 ${save.careTasks.cageEatCount} 次 · 饮水 ${save.careTasks.cageDrinkCount} 次`,
+        done: save.careTasks.cageEatCount >= 1 || save.careTasks.cageDrinkCount >= 1,
+        count: save.careTasks.cageEatCount + save.careTasks.cageDrinkCount,
+        actionLabel: save.cageFood >= save.cageWater ? '回笼吃食' : '回笼喝水',
+        onAction: () => handleSendToCage(),
+        tone: 'sage' as const,
+      },
+      {
+        id: 'aerial-swing',
+        title: '飞上空中秋千荡秋千',
+        desc: `点击窗前空中秋千或按钮，让灰宝宝快乐晃悠（已玩 ${save.careTasks.swingPlayCount} 次）`,
+        done: save.careTasks.swingPlayCount >= 1,
+        count: save.careTasks.swingPlayCount,
+        actionLabel: '去荡秋千',
+        onAction: handleSendToSwing,
+        tone: 'peach' as const,
+      },
+      {
+        id: 'perch-stand',
+        title: '停上原木站架歇脚',
+        desc: `点击左侧原木站架，让灰宝宝站高看风景（已停靠 ${save.careTasks.perchRestCount} 次）`,
+        done: save.careTasks.perchRestCount >= 1,
+        count: save.careTasks.perchRestCount,
+        actionLabel: '飞上站架',
+        onAction: handleSendToStand,
+        tone: 'wood' as const,
+      },
+    ],
+    [save.cageFood, save.cageWater, save.careTasks, handleRefillCageFood, handleRefillCageWater]
+  );
+
+  const completedDailyTaskCount = dailyTasks.filter((t) => t.done).length;
+  const needsCageRefill = save.cageFood <= 25 || save.cageWater <= 25;
+
   return (
     <div className="game-viewport">
       {/* Always-live Feather Land inspired hand-drawn sanctuary stage */}
@@ -361,9 +548,19 @@ export default function App() {
         decorPositions={save.decorPositions}
         activeLevel={activeLevel}
         levelOutcome={levelOutcome}
+        cageFood={save.cageFood}
+        cageWater={save.cageWater}
         hideBird={screen === 'hatch'}
         onPetBird={handlePetBird}
         onFeedBird={handleFeedBird}
+        onBirdFly={handleBirdFly}
+        onBirdPerchStand={handleBirdPerchStand}
+        onBirdSwing={handleBirdSwing}
+        onCageEat={handleCageEat}
+        onCageDrink={handleCageDrink}
+        onRefillCageFood={handleRefillCageFood}
+        onRefillCageWater={handleRefillCageWater}
+        onNotify={showToast}
         onMoveDecor={handleMoveDecor}
       />
 
@@ -465,6 +662,24 @@ export default function App() {
           <div className="hud-top-right">
             <button
               type="button"
+              className={`icon-circle-btn tasks-pill-btn ${activePopover === 'tasks' ? 'active' : ''} ${needsCageRefill ? 'needs-care' : ''}`}
+              onClick={() => {
+                audioEngine.playClick();
+                setActivePopover((p) => (p === 'tasks' ? 'none' : 'tasks'));
+              }}
+              data-testid="tasks-btn"
+              title="日常照护任务（加食、加水、秋千、站架）"
+              aria-label="日常照护任务"
+            >
+              <ClipboardList size={16} />
+              <span className="tasks-pill-label">
+                任务 {completedDailyTaskCount}/{dailyTasks.length}
+              </span>
+              {needsCageRefill && <span className="tasks-alert-dot" />}
+            </button>
+
+            <button
+              type="button"
               className={`icon-circle-btn ${activePopover === 'weather' ? 'active' : ''}`}
               onClick={() => {
                 audioEngine.playClick();
@@ -525,7 +740,7 @@ export default function App() {
           {/* Subtle tool hint banner when feeding or decorating */}
           {toolMode === 'feed' && (
             <div className="subtle-mode-banner" data-testid="feed-mode-hint">
-              点击小窝下方宽阔地面即可撒下健康蔬果谷物，灰宝宝会跑来啄食哦
+              点击地面可撒粮，或直接点击右侧鸟笼食盆/水碗快速加食加水哦
             </div>
           )}
           {toolMode === 'decor' && (
@@ -569,6 +784,16 @@ export default function App() {
             >
               <Wheat size={17} />
               <span>喂食</span>
+            </button>
+
+            <button
+              type="button"
+              className="dock-tool-btn"
+              onClick={handleTriggerFlight}
+              data-testid="tool-fly-btn"
+            >
+              <Feather size={17} />
+              <span>飞翔</span>
             </button>
 
             <button
@@ -629,6 +854,133 @@ export default function App() {
         >
           <Eye size={18} />
         </button>
+      )}
+
+      {/* Daily Care Tasks Modal (加食、加水、鸟笼饮食、荡秋千、站架) */}
+      {screen === 'habitat' && activePopover === 'tasks' && (
+        <div className="modal-scrim" onClick={() => setActivePopover('none')}>
+          <div
+            className="paper-card modal-panel tasks-panel"
+            onClick={(e) => e.stopPropagation()}
+            data-testid="tasks-panel"
+          >
+            <div className="popover-header">
+              <span>
+                <ClipboardList size={16} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+                日常照护任务 ({completedDailyTaskCount}/{dailyTasks.length})
+              </span>
+              <button type="button" className="close-mini" onClick={() => setActivePopover('none')} aria-label="关闭">
+                <X size={16} />
+              </button>
+            </div>
+
+            {/* Cage Food & Water Live Meters + Quick Refill Controls */}
+            <div className="cage-supply-box">
+              <div className="supply-meter-card">
+                <div className="supply-meter-head">
+                  <span className="supply-name">
+                    <Wheat size={15} /> 鸟笼食盆
+                  </span>
+                  <span className={`supply-pct ${save.cageFood <= 25 ? 'low' : ''}`}>
+                    {Math.round(save.cageFood)}%
+                  </span>
+                </div>
+                <div className="supply-bar-track">
+                  <div
+                    className="supply-bar-fill food"
+                    style={{ width: `${Math.max(0, Math.min(100, save.cageFood))}%` }}
+                  />
+                </div>
+                <div className="supply-btn-row">
+                  <button
+                    type="button"
+                    className="btn-primary supply-action-btn"
+                    onClick={handleRefillCageFood}
+                    data-testid="task-refill-food-btn"
+                  >
+                    <Wheat size={14} />
+                    <span>加食</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-soft supply-action-btn"
+                    onClick={() => handleSendToCage('eat')}
+                    data-testid="task-cage-eat-btn"
+                  >
+                    <Home size={14} />
+                    <span>喊它进笼吃</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="supply-meter-card">
+                <div className="supply-meter-head">
+                  <span className="supply-name">
+                    <Droplets size={15} /> 鸟笼水碗
+                  </span>
+                  <span className={`supply-pct ${save.cageWater <= 25 ? 'low' : ''}`}>
+                    {Math.round(save.cageWater)}%
+                  </span>
+                </div>
+                <div className="supply-bar-track">
+                  <div
+                    className="supply-bar-fill water"
+                    style={{ width: `${Math.max(0, Math.min(100, save.cageWater))}%` }}
+                  />
+                </div>
+                <div className="supply-btn-row">
+                  <button
+                    type="button"
+                    className="btn-sky supply-action-btn"
+                    onClick={handleRefillCageWater}
+                    data-testid="task-refill-water-btn"
+                  >
+                    <Droplets size={14} />
+                    <span>加水</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-soft supply-action-btn"
+                    onClick={() => handleSendToCage('drink')}
+                    data-testid="task-cage-drink-btn"
+                  >
+                    <Home size={14} />
+                    <span>喊它进笼喝</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="daily-tasks-list">
+              {dailyTasks.map((task) => (
+                <div
+                  key={task.id}
+                  className={`daily-task-row ${task.done ? 'done' : ''}`}
+                  data-testid={`daily-task-${task.id}`}
+                >
+                  <div className={`daily-task-check ${task.done ? 'done' : ''}`}>
+                    {task.done ? <Check size={14} /> : <span className="task-dot" />}
+                  </div>
+                  <div className="daily-task-info">
+                    <div className="daily-task-title">
+                      <span>{task.title}</span>
+                      {task.badge && <span className="task-urgent-pill">{task.badge}</span>}
+                    </div>
+                    <div className="daily-task-desc">{task.desc}</div>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn-soft daily-task-go"
+                    onClick={task.onAction}
+                    data-testid={`daily-task-action-${task.id}`}
+                  >
+                    {task.actionLabel}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Weather Popover (Compact, centered-top safe, never clipped) */}

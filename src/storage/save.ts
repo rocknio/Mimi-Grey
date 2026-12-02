@@ -1,4 +1,4 @@
-import { AmbienceState, DecorId, SaveData, WeatherMode } from '../types/game';
+import { AmbienceState, CareTasksState, DecorId, SaveData, WeatherMode } from '../types/game';
 
 const STORAGE_KEY = 'mimi_greybaby_cozy_save_v1';
 
@@ -9,6 +9,15 @@ export const DEFAULT_AMBIENCE: AmbienceState = {
   wind: 0.2,
   fire: 0,
   muted: false,
+};
+
+export const DEFAULT_CARE_TASKS: CareTasksState = {
+  refillFoodCount: 0,
+  refillWaterCount: 0,
+  swingPlayCount: 0,
+  perchRestCount: 0,
+  cageEatCount: 0,
+  cageDrinkCount: 0,
 };
 
 export function createDefaultSave(): SaveData {
@@ -24,6 +33,9 @@ export function createDefaultSave(): SaveData {
     affection: 0,
     feedCount: 0,
     petCount: 0,
+    cageFood: 45,
+    cageWater: 45,
+    careTasks: { ...DEFAULT_CARE_TASKS },
   };
 }
 
@@ -59,6 +71,18 @@ export function loadSaveData(): SaveData {
       affection: typeof parsed.affection === 'number' ? parsed.affection : 0,
       feedCount: typeof parsed.feedCount === 'number' ? parsed.feedCount : 0,
       petCount: typeof parsed.petCount === 'number' ? parsed.petCount : 0,
+      cageFood:
+        typeof parsed.cageFood === 'number' && Number.isFinite(parsed.cageFood)
+          ? Math.max(0, Math.min(100, parsed.cageFood))
+          : def.cageFood,
+      cageWater:
+        typeof parsed.cageWater === 'number' && Number.isFinite(parsed.cageWater)
+          ? Math.max(0, Math.min(100, parsed.cageWater))
+          : def.cageWater,
+      careTasks: {
+        ...DEFAULT_CARE_TASKS,
+        ...(parsed.careTasks && typeof parsed.careTasks === 'object' ? parsed.careTasks : {}),
+      },
     };
   } catch {
     return createDefaultSave();

@@ -294,6 +294,150 @@
       "parentId": "group-sanctuary-scenes",
       "title": "生产资产 · 灰鹦鹉幼雏角色精灵（初生绒球态 · 纯绿幕）",
       "description": "同用户参考图非洲灰鹦鹉同一画风的幼雏版本（圆润蓬松浅灰绒毛、更大更萌的黑圆眼、短萌尾羽），用于破壳与成长前期的可视化过渡。"
+    },
+    {
+      "id": "node-anim-greybaby-walk",
+      "type": "image",
+      "data": {
+        "prompt": "2D game animation sprite sheet arranged in an EXACT 2x2 uniform grid (2 columns, 2 rows, 4 equal square cells, NO grid lines, NO borders, NO frames, NO text, NO numbers) of the EXACT same African Grey Parrot from the reference image walking cheerfully across the floor facing right in side-three-quarter profile. Keep the EXACT same anime hand-drawn illustration style, dark brown-black ink outlines, scalloped silver-grey feathers, white eye patch, glossy black curved beak, dark round eye, dark charcoal wingtips, and crimson-red tail feathers, with identical character size and feet ground baseline across all 4 cells. Top-left cell (frame 1): left foot stepping forward, right foot back, body upright. Top-right cell (frame 2): passing mid-stride, body slightly lifted, front foot planted, back foot tucked slightly off ground. Bottom-left cell (frame 3): right foot stepping forward, left foot back, slight cute forward lean and tail balance. Bottom-right cell (frame 4): second passing stride, body slightly bobbed down, wings snug, ready to repeat seamlessly. Placed on a completely flat, solid, uniform bright chroma-key neon green background (#00FF00) with ZERO shadows, ZERO floor, ZERO divider lines, ZERO text.",
+        "presetId": "free",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "1:1",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "node-sprite-greybaby-adult"
+          }
+        ],
+        "assetId": "1491d325-dc27-4dd9-9ece-ba94de5bcd4a"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 灰灰地面行走 4 帧精灵表（2x2 绿幕）",
+      "description": "基于现有灰灰角色精灵生成的 2x2 四帧无缝循环地面行走动画精灵表，统一朝右、等大等高、纯绿幕无分割线。"
+    },
+    {
+      "id": "node-anim-greybaby-eat",
+      "type": "image",
+      "data": {
+        "prompt": "2D game animation sprite sheet arranged in an EXACT 2x2 uniform grid (2 columns, 2 rows, 4 equal square cells, NO grid lines, NO borders, NO frames, NO text, NO numbers) of the EXACT same African Grey Parrot from the reference image pecking and eating food from the ground, facing right in side-three-quarter profile. Keep the EXACT same anime hand-drawn illustration style, dark ink outlines, scalloped silver-grey feathers, white eye patch, glossy black curved beak, dark round eye, dark charcoal wingtips, and crimson-red tail feathers, with identical character size and planted feet ground baseline across all 4 cells. Top-left cell (frame 1): looking down curiously toward the ground in front of feet, neck curving forward, beak closed. Top-right cell (frame 2): leaning torso down to peck the ground near front feet, beak slightly open reaching the floor level, crimson tail tilted slightly up for balance. Bottom-left cell (frame 3): lifting head halfway up with a cute nibbling expression and happy closed-crescent eye, chewing happily. Bottom-right cell (frame 4): head raised upright in a satisfied cheerful pose with bright eye, ready to loop smoothly into pecking again. Strictly NO food pellets drawn on the ground, NO bowls, placed on a completely flat, solid, uniform bright chroma-key neon green background (#00FF00) with ZERO shadows, ZERO floor, ZERO divider lines, ZERO text.",
+        "presetId": "free",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "1:1",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "node-sprite-greybaby-adult"
+          }
+        ],
+        "assetId": "e9f81d20-21fa-49ef-a553-c4779565c265"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 灰灰低头吃食 4 帧精灵表（2x2 绿幕）",
+      "description": "基于现有灰灰角色精灵生成的 2x2 四帧低头啄食与开心咀嚼循环动画精灵表，统一朝右、纯绿幕无额外食物与分割线。"
+    },
+    {
+      "id": "node-anim-greybaby-fly",
+      "type": "image",
+      "data": {
+        "prompt": "2D game animation sprite sheet arranged in an EXACT 2x2 uniform grid (2 columns, 2 rows, 4 equal square cells, NO grid lines, NO borders, NO frames, NO text, NO numbers) of the EXACT same African Grey Parrot from the reference image flying gracefully in mid-air facing right in side-three-quarter profile. Keep the EXACT same anime hand-drawn illustration style, dark ink outlines, scalloped silver-grey feathers, white eye patch, glossy black curved beak, dark round eye, dark charcoal flight feather tips, and crimson-red fanned tail feathers, with consistent body size centered in each cell and feet tucked neatly beneath the belly. Top-left cell (frame 1): wings raised high upward at the top of the upstroke, feathers spread cleanly. Top-right cell (frame 2): wings sweeping horizontally wide in mid-downstroke, full graceful silver-grey wingspan visible. Bottom-left cell (frame 3): wings swept fully downward below the chest at bottom of downstroke, body buoyed slightly up. Bottom-right cell (frame 4): wings lifting back up through mid-upstroke, crimson tail fanned gently for smooth flight loop. Placed on a completely flat, solid, uniform bright chroma-key neon green background (#00FF00) with ZERO shadows, ZERO clouds, ZERO motion lines, ZERO divider lines, ZERO text.",
+        "presetId": "free",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "1:1",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "node-sprite-greybaby-adult"
+          }
+        ],
+        "assetId": "2b5d3ffc-3a78-4a58-8019-8114dfdadafc"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 灰灰展翅飞行 4 帧精灵表（成鸟 · 2x2 绿幕）",
+      "description": "基于成鸟灰灰角色精灵生成的 2x2 四帧完整振翅飞行循环动画精灵表（上举→展平→下压→回升），统一朝右、纯绿幕无分割线。"
+    },
+    {
+      "id": "node-anim-chick-walk",
+      "type": "image",
+      "data": {
+        "prompt": "2D game animation sprite sheet arranged in an EXACT 2x2 uniform grid (2 columns, 2 rows, 4 equal square cells, NO grid lines, NO borders, NO frames, NO text, NO numbers) of the EXACT same chubby baby African Grey Parrot chick from the reference image waddling and walking cheerfully across the floor facing right in side-three-quarter profile. Strictly preserve the EXACT baby chick proportions from the reference image: round plump fluffy pale-grey downy body, cute oversized round head with fluffy feather tufts, huge sparkling dark round baby eyes inside white eye patch, small black curved baby beak, short chubby wings, and short soft coral-pink baby tail feathers (DO NOT turn it into a tall slender adult parrot). Identical character size and planted feet ground baseline across all 4 cells. Top-left cell (frame 1): left little grey foot stepping forward, right foot back, bouncy upright waddle. Top-right cell (frame 2): passing mid-stride, plump round body slightly lifted, back foot tucked gently off ground. Bottom-left cell (frame 3): right little foot stepping forward, left foot back, cute playful forward lean. Bottom-right cell (frame 4): second passing stride, round tummy bobbing gently, ready to loop seamlessly. Placed on a completely flat, solid, uniform bright chroma-key neon green background (#00FF00) with ZERO shadows, ZERO floor, ZERO divider lines, ZERO text.",
+        "presetId": "free",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "1:1",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "node-sprite-greybaby-chick"
+          }
+        ],
+        "assetId": "57dbd884-03c1-4bca-a56b-f5eb25e3ddb4"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 灰宝宝幼雏行走 4 帧精灵表（2x2 绿幕）",
+      "description": "基于幼雏灰宝宝角色精灵生成的 2x2 四帧无缝循环摇摆小步走动画精灵表，严格保持圆萌绒球幼雏比例、大黑圆眼与短粉红尾羽。"
+    },
+    {
+      "id": "node-anim-chick-eat",
+      "type": "image",
+      "data": {
+        "prompt": "2D game animation sprite sheet arranged in an EXACT 2x2 uniform grid (2 columns, 2 rows, 4 equal square cells, NO grid lines, NO borders, NO frames, NO text, NO numbers) of the EXACT same chubby baby African Grey Parrot chick from the reference image pecking and eating food from the ground facing right in side-three-quarter profile. Strictly preserve the EXACT baby chick proportions from the reference image: round plump fluffy pale-grey downy body, cute oversized round head, huge sparkling dark round baby eyes inside white eye patch, small black curved baby beak, short fluffy wings, and short soft coral-pink baby tail feathers (DO NOT turn it into a slender adult parrot). Identical character size and planted feet ground baseline across all 4 cells. Top-left cell (frame 1): tipping round head down curiously toward the ground in front of feet. Top-right cell (frame 2): leaning plump body down to peck the floor near front feet, tiny black beak slightly open at ground level, short coral tail tipped slightly up for balance. Bottom-left cell (frame 3): lifting chubby head back up with adorable happy closed-crescent smiling eye, chewing happily with puffed cheeks. Bottom-right cell (frame 4): upright satisfied cute baby pose with big sparkling eye, ready to loop smoothly. Strictly NO food pellets drawn on the ground, NO bowls, placed on a completely flat, solid, uniform bright chroma-key neon green background (#00FF00) with ZERO shadows, ZERO floor, ZERO divider lines, ZERO text.",
+        "presetId": "free",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "1:1",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "node-sprite-greybaby-chick"
+          }
+        ],
+        "assetId": "67706f72-106d-4f90-95b7-95be84ec53ba"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 灰宝宝幼雏吃食 4 帧精灵表（2x2 绿幕）",
+      "description": "基于幼雏灰宝宝角色精灵生成的 2x2 四帧低头啄食与开心弯眼咀嚼循环动画精灵表，严格保持圆萌绒球幼雏比例。"
+    },
+    {
+      "id": "node-anim-chick-fly",
+      "type": "image",
+      "data": {
+        "prompt": "2D game animation sprite sheet arranged in an EXACT 2x2 uniform grid (2 columns, 2 rows, 4 equal square cells, NO grid lines, NO borders, NO frames, NO text, NO numbers) of the EXACT same chubby baby African Grey Parrot chick from the reference image fluttering and flying adorably in mid-air facing right in side-three-quarter profile. Strictly preserve the EXACT baby chick proportions from the reference image: round plump fluffy pale-grey downy body, cute oversized round head, huge sparkling dark round baby eyes inside white eye patch, small black curved baby beak, cute shorter rounded fluffy fledgling wings, and short soft coral-pink baby tail feathers (DO NOT turn it into a slender long-winged adult parrot). Consistent baby body size centered in each cell with tiny grey feet tucked adorably under the round belly. Top-left cell (frame 1): fluffy fledgling wings raised high upward at the top of the upstroke. Top-right cell (frame 2): fluffy wings sweeping horizontally wide in mid-downstroke. Bottom-left cell (frame 3): fluffy wings swept downward below the plump tummy at bottom of downstroke. Bottom-right cell (frame 4): wings lifting back up through mid-upstroke for a bouncy cute flight loop. Placed on a completely flat, solid, uniform bright chroma-key neon green background (#00FF00) with ZERO shadows, ZERO clouds, ZERO motion lines, ZERO divider lines, ZERO text.",
+        "presetId": "free",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "1:1",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "node-sprite-greybaby-chick"
+          }
+        ],
+        "assetId": "f39afa86-aec8-44ab-a4b9-49a70f77f5e8"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 灰宝宝幼雏飞行 4 帧精灵表（2x2 绿幕）",
+      "description": "基于幼雏灰宝宝角色精灵生成的 2x2 四帧萌系扑棱振翅飞行循环动画精灵表，严格保持圆萌绒球幼雏比例与短粉红尾羽。"
     }
   ],
   "edges": [],

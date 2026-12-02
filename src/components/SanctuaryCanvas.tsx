@@ -3,14 +3,19 @@ import { DECOR_LIST } from '../data/levels';
 import { DecorId, LevelData, ToolMode, WeatherMode } from '../types/game';
 import {
   BirdRenderState,
+  drawAerialSwing,
+  drawBirdcageBack,
+  drawBirdcageFront,
   drawDecorItem,
   drawFoodPellet,
   drawGreyBaby,
   drawIllustratedSanctuaryBackdrop,
   drawParticle,
+  drawPerchStand,
   drawSanctuaryBackground,
   FloatingParticle,
   FoodPellet,
+  getSanctuaryFixtureLayout,
   GreyBabySprites,
   PALETTE,
 } from '../canvas/sanctuaryArt';
@@ -26,11 +31,46 @@ const SCENE_IMAGE_PATHS: Record<WeatherMode, string> = {
 const BIRD_SPRITE_PATHS = {
   chick: './assets/greybaby-chick.png',
   adult: './assets/greybaby-adult.png',
+  chickWalkStrip: './assets/greybaby-chick-walk-strip.png',
+  chickEatStrip: './assets/greybaby-chick-eat-strip.png',
+  chickFlyStrip: './assets/greybaby-chick-fly-strip.png',
+  walkStrip: './assets/greybaby-walk-strip.png',
+  eatStrip: './assets/greybaby-eat-strip.png',
+  flyStrip: './assets/greybaby-fly-strip.png',
 } as const;
+
+export type BirdActivityZone =
+  | 'floor'
+  | 'air'
+  | 'flying_to_stand'
+  | 'on_stand'
+  | 'flying_to_swing'
+  | 'on_swing'
+  | 'flying_to_cage_eat'
+  | 'in_cage_eat'
+  | 'flying_to_cage_drink'
+  | 'in_cage_drink';
+
+export interface BirdDebugSnapshot {
+  mood: BirdRenderState['mood'];
+  activity: BirdActivityZone;
+  x: number;
+  y: number;
+  altitude: number;
+  facing: 1 | -1;
+  pellets: number;
+  swingAngle: number;
+}
 
 export interface SanctuaryCanvasHandle {
   triggerHealBurst: (effect: LevelData['healEffect']) => void;
   triggerWrongShiver: () => void;
+  triggerFlightTour: (targetX?: number, targetY?: number) => void;
+  sendToStand: () => void;
+  sendToSwing: () => void;
+  sendToCage: (action?: 'eat' | 'drink') => void;
+  spawnRefillEffect: (kind: 'food' | 'water') => void;
+  getBirdState: () => BirdDebugSnapshot;
   capturePostcardDataUrl: () => string | null;
 }
 
@@ -42,9 +82,19 @@ interface SanctuaryCanvasProps {
   decorPositions: Partial<Record<DecorId, { x: number; y: number }>>;
   activeLevel: LevelData | null;
   levelOutcome: 'choosing' | 'correct' | 'wrong';
+  cageFood: number;
+  cageWater: number;
   hideBird?: boolean;
   onPetBird: () => void;
   onFeedBird: () => void;
+  onBirdFly?: () => void;
+  onBirdPerchStand?: () => void;
+  onBirdSwing?: () => void;
+  onCageEat?: () => void;
+  onCageDrink?: () => void;
+  onRefillCageFood?: () => void;
+  onRefillCageWater?: () => void;
+  onNotify?: (msg: string) => void;
   onMoveDecor: (id: DecorId, pos: { x: number; y: number }) => void;
 }
 
@@ -58,9 +108,19 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
       decorPositions,
       activeLevel,
       levelOutcome,
+      cageFood,
+      cageWater,
       hideBird = false,
       onPetBird,
       onFeedBird,
+      onBirdFly,
+      onBirdPerchStand,
+      onBirdSwing,
+      onCageEat,
+      onCageDrink,
+      onRefillCageFood,
+      onRefillCageWater,
+      onNotify,
       onMoveDecor,
     },
     ref
@@ -74,9 +134,19 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
       decorPositions,
       activeLevel,
       levelOutcome,
+      cageFood,
+      cageWater,
       hideBird,
       onPetBird,
       onFeedBird,
+      onBirdFly,
+      onBirdPerchStand,
+      onBirdSwing,
+      onCageEat,
+      onCageDrink,
+      onRefillCageFood,
+      onRefillCageWater,
+      onNotify,
       onMoveDecor,
     });
     propsRef.current = {
@@ -87,9 +157,19 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
       decorPositions,
       activeLevel,
       levelOutcome,
+      cageFood,
+      cageWater,
       hideBird,
       onPetBird,
       onFeedBird,
+      onBirdFly,
+      onBirdPerchStand,
+      onBirdSwing,
+      onCageEat,
+      onCageDrink,
+      onRefillCageFood,
+      onRefillCageWater,
+      onNotify,
       onMoveDecor,
     };
 
@@ -102,17 +182,50 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
       symptomKey: null,
       petTimer: 0,
       hopPhase: 0,
+      animTime: 0,
+      altitude: 0,
+      flightTilt: 0,
+      perchTilt: 0,
+      onElevatedFixture: false,
       blinkTimer: 2.2,
       headTilt: 0,
       celebrateTimer: 0,
       wrongShiverTimer: 0,
     });
 
-    const targetPosRef = useRef<{ x: number; y: number; waitTimer: number }>({
+    const targetPosRef = useRef<{
+      x: number;
+      y: number;
+      waitTimer: number;
+      activity: BirdActivityZone;
+      airHopsLeft: number;
+      roamCountSinceFlight: number;
+      actionElapsed: number;
+      cageActionTick: number;
+    }>({
       x: 0.5,
       y: 0.79,
       waitTimer: 1.8,
+      activity: 'floor',
+      airHopsLeft: 0,
+      roamCountSinceFlight: 0,
+      actionElapsed: 0,
+      cageActionTick: 0,
     });
+
+    // Smooth pendulum state for the aerial hanging swing
+    const swingPhysicsRef = useRef({
+      angle: 0.04,
+      vel: 0,
+    });
+
+    const fixtureHighlightRef = useRef<{ kind: 'stand' | 'swing' | 'cage' | null; timer: number }>({
+      kind: null,
+      timer: 0,
+    });
+
+    const eatStartRef = useRef<{ pelletId: number; startedAt: number } | null>(null);
+    const flapSfxCooldownRef = useRef(0);
     const pelletsRef = useRef<FoodPellet[]>([]);
     const particlesRef = useRef<FloatingParticle[]>([]);
     const nextPelletId = useRef(1);
@@ -125,7 +238,7 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
       alpha: 1,
     });
 
-    // Preload all 5 Feather Land illustrated sanctuary scenes and user-styled Grey Baby sprites
+    // Preload all 5 Feather Land illustrated sanctuary scenes and user-styled Grey Baby sprites & animation strips
     useEffect(() => {
       (Object.keys(SCENE_IMAGE_PATHS) as WeatherMode[]).forEach((mode) => {
         if (sceneImagesRef.current[mode]) return;
@@ -134,18 +247,13 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
         img.src = SCENE_IMAGE_PATHS[mode];
         sceneImagesRef.current[mode] = img;
       });
-      if (!birdSpritesRef.current.chick) {
-        const chickImg = new Image();
-        chickImg.decoding = 'async';
-        chickImg.src = BIRD_SPRITE_PATHS.chick;
-        birdSpritesRef.current.chick = chickImg;
-      }
-      if (!birdSpritesRef.current.adult) {
-        const adultImg = new Image();
-        adultImg.decoding = 'async';
-        adultImg.src = BIRD_SPRITE_PATHS.adult;
-        birdSpritesRef.current.adult = adultImg;
-      }
+      (Object.keys(BIRD_SPRITE_PATHS) as (keyof typeof BIRD_SPRITE_PATHS)[]).forEach((key) => {
+        if (birdSpritesRef.current[key]) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = BIRD_SPRITE_PATHS[key];
+        birdSpritesRef.current[key] = img;
+      });
     }, []);
 
     const spawnParticles = (
@@ -173,6 +281,121 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
           vr: (Math.random() - 0.5) * 2.5,
         });
       }
+    };
+
+    const getCanvasDims = () => {
+      const canvas = canvasRef.current;
+      const w = canvas?.clientWidth || window.innerWidth;
+      const h = canvas?.clientHeight || window.innerHeight;
+      return { w, h, unit: Math.min(w, h) };
+    };
+
+    /**
+     * Convert a pixel foot landing position (footPxX, footPxY) into normalized bird anchor (x, y).
+     * drawIllustratedGreyBaby draws the bird's feet at py + birdSize * 0.54.
+     */
+    const footPxToBirdNorm = (footPxX: number, footPxY: number, w: number, h: number, scaleFactor = 1) => {
+      const birdSize = Math.max(66, Math.min(118, Math.min(w, h) * 0.155)) * scaleFactor;
+      return {
+        x: Math.max(0.08, Math.min(0.92, footPxX / Math.max(1, w))),
+        y: Math.max(0.08, Math.min(0.92, (footPxY - birdSize * 0.54) / Math.max(1, h))),
+      };
+    };
+
+    const sendBirdToStandInternal = () => {
+      const { w, h } = getCanvasDims();
+      const layout = getSanctuaryFixtureLayout(w, h, swingPhysicsRef.current.angle);
+      const target = footPxToBirdNorm(layout.stand.perchX, layout.stand.perchY, w, h);
+      const tp = targetPosRef.current;
+      const b = birdRef.current;
+      tp.activity = 'flying_to_stand';
+      tp.x = target.x;
+      tp.y = target.y;
+      tp.waitTimer = 5.5 + Math.random() * 3.0;
+      tp.actionElapsed = 0;
+      tp.airHopsLeft = 0;
+      tp.roamCountSinceFlight = 0;
+      b.facing = target.x >= b.x ? 1 : -1;
+      fixtureHighlightRef.current = { kind: 'stand', timer: 1.0 };
+      propsRef.current.onBirdFly?.();
+      spawnParticles(layout.stand.perchX, layout.stand.perchY - 8, 5, 'sparkle', ['#F4C96B', '#7FA97B'], 34);
+    };
+
+    const sendBirdToSwingInternal = () => {
+      const { w, h } = getCanvasDims();
+      const layout = getSanctuaryFixtureLayout(w, h, swingPhysicsRef.current.angle);
+      const target = footPxToBirdNorm(layout.swing.barX, layout.swing.barY, w, h);
+      const tp = targetPosRef.current;
+      const b = birdRef.current;
+      tp.activity = 'flying_to_swing';
+      tp.x = target.x;
+      tp.y = target.y;
+      tp.waitTimer = 6.5 + Math.random() * 3.5;
+      tp.actionElapsed = 0;
+      tp.airHopsLeft = 0;
+      tp.roamCountSinceFlight = 0;
+      b.facing = target.x >= b.x ? 1 : -1;
+      fixtureHighlightRef.current = { kind: 'swing', timer: 1.1 };
+      propsRef.current.onBirdFly?.();
+      spawnParticles(layout.swing.barX, layout.swing.barY - 6, 6, 'sparkle', ['#FAF4E8', '#E9BA63'], 38);
+    };
+
+    const sendBirdToCageInternal = (preferred?: 'eat' | 'drink') => {
+      const { w, h } = getCanvasDims();
+      const { cageFood: curFood, cageWater: curWater } = propsRef.current;
+      let action: 'eat' | 'drink' | null = null;
+      if (preferred === 'eat') {
+        if (curFood > 0) action = 'eat';
+        else {
+          propsRef.current.onNotify?.('鸟笼食盆空啦！点击食盆或在「日常任务」中给灰宝宝加食吧~');
+          fixtureHighlightRef.current = { kind: 'cage', timer: 1.2 };
+          return;
+        }
+      } else if (preferred === 'drink') {
+        if (curWater > 0) action = 'drink';
+        else {
+          propsRef.current.onNotify?.('鸟笼水碗空啦！点击水碗或在「日常任务」中给灰宝宝加水吧~');
+          fixtureHighlightRef.current = { kind: 'cage', timer: 1.2 };
+          return;
+        }
+      } else {
+        if (curFood > 0 && curWater > 0) {
+          action = curFood >= curWater ? 'eat' : 'drink';
+        } else if (curFood > 0) {
+          action = 'eat';
+        } else if (curWater > 0) {
+          action = 'drink';
+        } else {
+          propsRef.current.onNotify?.('鸟笼里食盆和水碗都空啦，快在任务里加食、加水吧~');
+          fixtureHighlightRef.current = { kind: 'cage', timer: 1.2 };
+          return;
+        }
+      }
+
+      const layout = getSanctuaryFixtureLayout(w, h, swingPhysicsRef.current.angle);
+      const standPxX = action === 'eat' ? layout.cage.eatStandX : layout.cage.drinkStandX;
+      const target = footPxToBirdNorm(standPxX, layout.cage.floorY + 2, w, h, 0.82);
+      const tp = targetPosRef.current;
+      const b = birdRef.current;
+      tp.activity = action === 'eat' ? 'flying_to_cage_eat' : 'flying_to_cage_drink';
+      tp.x = target.x;
+      tp.y = target.y;
+      tp.waitTimer = 4.2;
+      tp.actionElapsed = 0;
+      tp.cageActionTick = 0;
+      tp.airHopsLeft = 0;
+      tp.roamCountSinceFlight = 0;
+      b.facing = target.x >= b.x ? 1 : -1;
+      fixtureHighlightRef.current = { kind: 'cage', timer: 1.1 };
+      propsRef.current.onBirdFly?.();
+      spawnParticles(
+        action === 'eat' ? layout.cage.foodBowlX : layout.cage.waterBowlX,
+        layout.cage.floorY - 12,
+        5,
+        action === 'eat' ? 'sparkle' : 'droplet',
+        action === 'eat' ? ['#F4C96B', '#7FA97B'] : ['#73B9D4', '#C3EBF7'],
+        32
+      );
     };
 
     useImperativeHandle(ref, () => ({
@@ -208,6 +431,80 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
       },
       triggerWrongShiver() {
         birdRef.current.wrongShiverTimer = 0.55;
+      },
+      triggerFlightTour(targetX?: number, targetY?: number) {
+        const b = birdRef.current;
+        const tp = targetPosRef.current;
+        const nx =
+          typeof targetX === 'number'
+            ? Math.max(0.18, Math.min(0.82, targetX))
+            : b.x < 0.5
+              ? 0.68 + Math.random() * 0.12
+              : 0.22 + Math.random() * 0.14;
+        const ny =
+          typeof targetY === 'number'
+            ? Math.max(0.24, Math.min(0.56, targetY))
+            : 0.30 + Math.random() * 0.18;
+        tp.activity = 'air';
+        tp.x = nx;
+        tp.y = ny;
+        tp.airHopsLeft = 1;
+        tp.waitTimer = 0;
+        tp.roamCountSinceFlight = 0;
+        b.mood = 'fly';
+        b.facing = nx >= b.x ? 1 : -1;
+        propsRef.current.onBirdFly?.();
+        const canvas = canvasRef.current;
+        if (canvas) {
+          const rect = canvas.getBoundingClientRect();
+          spawnParticles(b.x * rect.width, b.y * rect.height - 16, 6, 'feather', ['#C9CDD1', '#FAF4E8', '#E38474'], 55);
+        }
+      },
+      sendToStand() {
+        sendBirdToStandInternal();
+      },
+      sendToSwing() {
+        sendBirdToSwingInternal();
+      },
+      sendToCage(action?: 'eat' | 'drink') {
+        sendBirdToCageInternal(action);
+      },
+      spawnRefillEffect(kind: 'food' | 'water') {
+        const { w, h } = getCanvasDims();
+        const layout = getSanctuaryFixtureLayout(w, h, swingPhysicsRef.current.angle);
+        fixtureHighlightRef.current = { kind: 'cage', timer: 1.2 };
+        if (kind === 'food') {
+          spawnParticles(
+            layout.cage.foodBowlX,
+            layout.cage.foodBowlY - 14,
+            12,
+            'sparkle',
+            ['#F5C95D', '#EE965B', '#7FA97B'],
+            48
+          );
+        } else {
+          spawnParticles(
+            layout.cage.waterBowlX,
+            layout.cage.waterBowlY - 14,
+            14,
+            'droplet',
+            ['#64B5D4', '#A8DFF0', '#FFFFFF'],
+            48
+          );
+        }
+      },
+      getBirdState() {
+        const b = birdRef.current;
+        return {
+          mood: b.mood,
+          activity: targetPosRef.current.activity,
+          x: Number(b.x.toFixed(3)),
+          y: Number(b.y.toFixed(3)),
+          altitude: Math.round(b.altitude),
+          facing: b.facing,
+          pellets: pelletsRef.current.length,
+          swingAngle: Number(swingPhysicsRef.current.angle.toFixed(3)),
+        };
       },
       capturePostcardDataUrl() {
         const canvas = canvasRef.current;
@@ -252,19 +549,58 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
         lastTs = now;
         const time = now / 1000;
 
-        const { weather: curWeather, growthStage: curStage, toolMode: curTool, enabledDecor: curDecor, activeLevel: curLevel, levelOutcome: curOutcome, hideBird: curHideBird } =
-          propsRef.current;
+        const {
+          weather: curWeather,
+          growthStage: curStage,
+          toolMode: curTool,
+          enabledDecor: curDecor,
+          activeLevel: curLevel,
+          levelOutcome: curOutcome,
+          cageFood: curCageFood,
+          cageWater: curCageWater,
+          hideBird: curHideBird,
+        } = propsRef.current;
 
         const w = canvas.clientWidth || window.innerWidth;
         const h = canvas.clientHeight || window.innerHeight;
         const unit = Math.min(w, h);
+        const showFixtures = !curLevel;
+
+        // Update aerial swing pendulum physics
+        const sp = swingPhysicsRef.current;
+        const tp = targetPosRef.current;
+        const onSwing = tp.activity === 'on_swing' && showFixtures;
+        const breezeDrive = Math.sin(time * 1.4) * 0.045;
+        // When Grey Baby is swinging, pump joyfully back and forth; otherwise settle gently with window breeze
+        const gravityK = onSwing ? 7.2 : 6.0;
+        const damping = onSwing ? 0.32 : 1.15;
+        let accel = -gravityK * Math.sin(sp.angle) - damping * sp.vel + breezeDrive;
+        if (onSwing) {
+          // Gentle joyful pumping motion (periodic harmonic drive matching swing frequency)
+          accel += Math.sin(time * 2.65) * 1.35;
+        }
+        sp.vel += accel * dt;
+        sp.angle = Math.max(-0.42, Math.min(0.42, sp.angle + sp.vel * dt));
+
+        if (fixtureHighlightRef.current.timer > 0) {
+          fixtureHighlightRef.current.timer = Math.max(0, fixtureHighlightRef.current.timer - dt);
+          if (fixtureHighlightRef.current.timer === 0) {
+            fixtureHighlightRef.current.kind = null;
+          }
+        }
+
+        const fixtures = getSanctuaryFixtureLayout(w, h, sp.angle);
 
         // Update bird AI & state
         const b = birdRef.current;
         b.growthStage = curStage;
+        b.animTime += dt;
+        b.perchTilt = 0;
+        b.onElevatedFixture = false;
         if (b.petTimer > 0) b.petTimer = Math.max(0, b.petTimer - dt);
         if (b.celebrateTimer > 0) b.celebrateTimer = Math.max(0, b.celebrateTimer - dt);
         if (b.wrongShiverTimer > 0) b.wrongShiverTimer = Math.max(0, b.wrongShiverTimer - dt);
+        if (flapSfxCooldownRef.current > 0) flapSfxCooldownRef.current = Math.max(0, flapSfxCooldownRef.current - dt);
 
         b.blinkTimer -= dt;
         if (b.blinkTimer <= -0.15) {
@@ -273,10 +609,15 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
 
         const inLevelChoosing = Boolean(curLevel && curOutcome !== 'correct');
         b.symptomKey = inLevelChoosing && curLevel ? curLevel.symptomKey : null;
+        const groundShadowY = 0.80;
 
         if (b.celebrateTimer > 0) {
           b.mood = 'celebrate';
           b.headTilt = Math.sin(time * 7) * 0.12;
+          b.flightTilt = 0;
+          b.altitude = Math.max(0, b.altitude - dt * 260);
+          tp.activity = 'floor';
+          tp.airHopsLeft = 0;
           if (!curLevel && b.y < 0.74) {
             b.y += (0.79 - b.y) * Math.min(1, dt * 4);
           }
@@ -287,59 +628,393 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
           b.x += (focusX - b.x) * Math.min(1, dt * 4.5);
           b.y += (focusY - b.y) * Math.min(1, dt * 4.5);
           b.mood = 'sick';
+          b.altitude = 0;
+          b.flightTilt = 0;
           b.headTilt = Math.sin(time * 1.5) * 0.06;
+          tp.activity = 'floor';
+          tp.airHopsLeft = 0;
+          eatStartRef.current = null;
         } else {
-          // Return smoothly to cozy braided rug if coming back from diagnosis
-          if (b.y < 0.72) {
-            b.y += (0.79 - b.y) * Math.min(1, dt * 5);
-          }
-          // Free cozy habitat roaming or eating food pellets
           const pellets = pelletsRef.current;
-          if (pellets.length > 0) {
+          const isBusyWithFixture =
+            tp.activity === 'flying_to_stand' ||
+            tp.activity === 'flying_to_swing' ||
+            tp.activity === 'flying_to_cage_eat' ||
+            tp.activity === 'flying_to_cage_drink' ||
+            tp.activity === 'in_cage_eat' ||
+            tp.activity === 'in_cage_drink';
+
+          if (pellets.length > 0 && tp.activity !== 'air' && !isBusyWithFixture) {
+            // If pellets are dropped on the floor while resting on stand/swing, swoop down to eat them!
+            tp.activity = 'floor';
             const nearest = pellets[0];
-            const dx = nearest.x - b.x;
-            const dy = nearest.y - b.y;
+            const sideDir = b.x <= nearest.x ? -1 : 1;
+            const eatStandX = Math.max(0.14, Math.min(0.86, nearest.x + sideDir * 0.048));
+            const eatStandY = nearest.y;
+            const dx = eatStandX - b.x;
+            const dy = eatStandY - b.y;
             const dist = Math.hypot(dx, dy);
-            if (dx !== 0) b.facing = dx >= 0 ? 1 : -1;
-            if (dist > 0.032) {
-              const speed = 0.16;
-              b.x += (dx / dist) * speed * dt;
-              b.y += (dy / dist) * speed * dt;
-              b.mood = 'walk';
-              b.hopPhase += dt * 13;
+
+            if (b.y < 0.68) {
+              const flySpeed = 0.30;
+              b.facing = nearest.x >= b.x ? 1 : -1;
+              b.x += (dx / Math.max(0.001, dist)) * flySpeed * dt;
+              b.y += (dy / Math.max(0.001, dist)) * flySpeed * dt;
+              b.mood = 'fly';
+              b.flightTilt = Math.max(-0.22, Math.min(0.28, (dy / Math.max(0.05, dist)) * 0.35));
+              b.altitude = Math.max(0, (groundShadowY - b.y) * h);
               b.headTilt = 0;
-            } else {
-              b.mood = 'peck';
-              b.headTilt = 0;
-              // Finish eating pellet cleanly (fixes Feather Land leftover food issue!)
-              if (now - nearest.createdAt > 550) {
-                pellets.shift();
-                spawnParticles(nearest.x * w, nearest.y * h - 10, 5, 'sparkle', ['#F4C96B', '#7FA97B'], 40);
-                propsRef.current.onFeedBird();
-              }
-            }
-          } else {
-            // Wander gently across floor & rug
-            const tp = targetPosRef.current;
-            const dx = tp.x - b.x;
-            const dy = tp.y - b.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist > 0.014) {
-              const speed = 0.085;
+              eatStartRef.current = null;
+            } else if (dist > 0.022) {
+              const speed = 0.165;
               b.facing = dx >= 0 ? 1 : -1;
               b.x += (dx / dist) * speed * dt;
               b.y += (dy / dist) * speed * dt;
               b.mood = 'walk';
-              b.hopPhase += dt * 10;
+              b.hopPhase += dt * 13;
+              b.altitude = 0;
+              b.flightTilt = 0;
               b.headTilt = 0;
+              eatStartRef.current = null;
             } else {
-              b.mood = b.petTimer > 0 ? 'happy' : curWeather === 'night' && tp.waitTimer > 1.2 ? 'sleep' : 'idle';
-              b.headTilt = b.petTimer > 0 ? Math.sin(time * 9) * 0.16 : Math.sin(time * 0.9) * 0.05;
+              b.facing = nearest.x >= b.x ? 1 : -1;
+              b.mood = 'peck';
+              b.altitude = 0;
+              b.flightTilt = 0;
+              b.headTilt = 0;
+              if (!eatStartRef.current || eatStartRef.current.pelletId !== nearest.id) {
+                eatStartRef.current = { pelletId: nearest.id, startedAt: now };
+                b.animTime = 0;
+              }
+              if (now - eatStartRef.current.startedAt > 1120) {
+                pellets.shift();
+                eatStartRef.current = null;
+                spawnParticles(nearest.x * w, nearest.y * h - 8, 6, 'sparkle', ['#F4C96B', '#7FA97B'], 42);
+                propsRef.current.onFeedBird();
+              }
+            }
+          } else {
+            eatStartRef.current = null;
+
+            const flyTowards = (destX: number, destY: number, speed = 0.27): boolean => {
+              const dx = destX - b.x;
+              const dy = destY - b.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist <= 0.022) {
+                b.x = destX;
+                b.y = destY;
+                return true;
+              }
+              if (Math.abs(dx) > 0.004) b.facing = dx >= 0 ? 1 : -1;
+              b.x += (dx / dist) * speed * dt;
+              b.y += (dy / dist) * speed * dt;
+              b.mood = 'fly';
+              b.altitude = Math.max(0, (groundShadowY - b.y) * h);
+              const verticalRatio = dy / Math.max(0.04, dist);
+              b.flightTilt = Math.max(-0.24, Math.min(0.24, verticalRatio * 0.28));
+              b.headTilt = 0;
+              return false;
+            };
+
+            if (tp.activity === 'flying_to_stand') {
+              const dest = footPxToBirdNorm(fixtures.stand.perchX, fixtures.stand.perchY, w, h);
+              if (flyTowards(dest.x, dest.y, 0.28)) {
+                tp.activity = 'on_stand';
+                tp.waitTimer = 5.5 + Math.random() * 3.5;
+                b.facing = 1; // face toward cozy room center
+                b.mood = 'idle';
+                b.altitude = 0;
+                b.flightTilt = 0;
+                b.onElevatedFixture = true;
+                spawnParticles(fixtures.stand.perchX, fixtures.stand.perchY - 12, 6, 'sparkle', ['#F4C96B', '#A9CFA5'], 40);
+                propsRef.current.onBirdPerchStand?.();
+              }
+            } else if (tp.activity === 'on_stand') {
+              // Stay crisply anchored on the wooden perch stand even if viewport resizes
+              const dest = footPxToBirdNorm(fixtures.stand.perchX, fixtures.stand.perchY, w, h);
+              b.x = dest.x;
+              b.y = dest.y;
+              b.altitude = 0;
+              b.flightTilt = 0;
+              b.onElevatedFixture = true;
+              b.mood = b.petTimer > 0 ? 'happy' : curWeather === 'night' ? 'sleep' : 'idle';
+              b.headTilt = b.petTimer > 0 ? Math.sin(time * 9) * 0.16 : Math.sin(time * 1.1) * 0.08;
               tp.waitTimer -= dt;
               if (tp.waitTimer <= 0) {
-                tp.x = 0.28 + Math.random() * 0.44;
-                tp.y = 0.74 + Math.random() * 0.11;
-                tp.waitTimer = 2.6 + Math.random() * 3.8;
+                // Leave stand: either hop onto swing, visit cage, or glide down to rug
+                const roll = Math.random();
+                if (roll < 0.38 && curWeather !== 'night') {
+                  sendBirdToSwingInternal();
+                } else if (roll < 0.72 && (curCageFood > 0 || curCageWater > 0)) {
+                  sendBirdToCageInternal();
+                } else {
+                  tp.activity = 'floor';
+                  tp.x = 0.34 + Math.random() * 0.32;
+                  tp.y = 0.76 + Math.random() * 0.08;
+                  tp.waitTimer = 2.6 + Math.random() * 2.5;
+                  propsRef.current.onBirdFly?.();
+                }
+              }
+            } else if (tp.activity === 'flying_to_swing') {
+              const dest = footPxToBirdNorm(fixtures.swing.barX, fixtures.swing.barY, w, h);
+              if (flyTowards(dest.x, dest.y, 0.29)) {
+                tp.activity = 'on_swing';
+                tp.waitTimer = 6.5 + Math.random() * 3.5;
+                // Give the swing an authentic initial landing impulse!
+                sp.vel += b.facing * 1.15;
+                b.mood = 'happy';
+                b.altitude = 0;
+                b.flightTilt = 0;
+                b.onElevatedFixture = true;
+                spawnParticles(fixtures.swing.barX, fixtures.swing.barY - 12, 8, 'sparkle', ['#FFE293', '#FAF4E8', '#7FA97B'], 48);
+                propsRef.current.onBirdSwing?.();
+              }
+            } else if (tp.activity === 'on_swing') {
+              // Ride the moving wooden swing bar in real time!
+              const dest = footPxToBirdNorm(fixtures.swing.barX, fixtures.swing.barY, w, h);
+              b.x = dest.x;
+              b.y = dest.y;
+              b.altitude = 0;
+              b.flightTilt = 0;
+              b.perchTilt = -sp.angle * 0.65;
+              b.onElevatedFixture = true;
+              b.mood = b.petTimer > 0 ? 'happy' : 'idle';
+              b.headTilt = Math.sin(time * 2.65) * 0.14;
+              // Occasional happy sparkle while swinging near peak arc
+              if (Math.abs(sp.angle) > 0.2 && Math.random() < dt * 2.4) {
+                spawnParticles(fixtures.swing.barX, fixtures.swing.barY - 24, 1, 'sparkle', ['#F4D078', '#FAF4E8'], 24);
+              }
+              tp.waitTimer -= dt;
+              if (tp.waitTimer <= 0) {
+                const roll = Math.random();
+                if (roll < 0.35) {
+                  sendBirdToStandInternal();
+                } else if (roll < 0.68 && (curCageFood > 0 || curCageWater > 0)) {
+                  sendBirdToCageInternal();
+                } else {
+                  tp.activity = 'floor';
+                  tp.x = 0.36 + Math.random() * 0.28;
+                  tp.y = 0.76 + Math.random() * 0.08;
+                  tp.waitTimer = 2.6 + Math.random() * 2.8;
+                  propsRef.current.onBirdFly?.();
+                }
+              }
+            } else if (tp.activity === 'flying_to_cage_eat') {
+              const dest = footPxToBirdNorm(fixtures.cage.eatStandX, fixtures.cage.floorY + 2, w, h, 0.82);
+              if (flyTowards(dest.x, dest.y, 0.27)) {
+                tp.activity = 'in_cage_eat';
+                tp.actionElapsed = 0;
+                tp.cageActionTick = 0;
+                b.facing = -1; // face left toward food bowl
+                b.mood = 'peck';
+                b.animTime = 0;
+                b.altitude = 0;
+                b.flightTilt = 0;
+                b.onElevatedFixture = true;
+              }
+            } else if (tp.activity === 'in_cage_eat') {
+              const dest = footPxToBirdNorm(fixtures.cage.eatStandX, fixtures.cage.floorY + 2, w, h, 0.82);
+              b.x = dest.x;
+              b.y = dest.y;
+              b.facing = -1;
+              b.mood = 'peck';
+              b.altitude = 0;
+              b.flightTilt = 0;
+              b.onElevatedFixture = true;
+              tp.actionElapsed += dt;
+              tp.cageActionTick += dt;
+
+              if (curCageFood <= 0) {
+                // Finished eating or bowl empty -> drink water if available, otherwise return to floor
+                if (curCageWater > 0) {
+                  tp.activity = 'in_cage_drink';
+                  tp.actionElapsed = 0;
+                  tp.cageActionTick = 0;
+                  b.animTime = 0;
+                } else {
+                  tp.activity = 'floor';
+                  tp.x = 0.44 + Math.random() * 0.14;
+                  tp.y = 0.78;
+                  tp.waitTimer = 2.4;
+                }
+              } else {
+                if (tp.cageActionTick >= 1.25) {
+                  tp.cageActionTick = 0;
+                  spawnParticles(
+                    fixtures.cage.foodBowlX,
+                    fixtures.cage.foodBowlY - 8,
+                    5,
+                    'sparkle',
+                    ['#F4C96B', '#EE965B', '#7FA97B'],
+                    34
+                  );
+                  propsRef.current.onCageEat?.();
+                }
+                if (tp.actionElapsed >= 3.8) {
+                  // After eating, often take a refreshing sip of water inside the cage!
+                  if (curCageWater > 0 && Math.random() < 0.7) {
+                    tp.activity = 'in_cage_drink';
+                    tp.actionElapsed = 0;
+                    tp.cageActionTick = 0;
+                    b.animTime = 0;
+                  } else {
+                    tp.activity = 'floor';
+                    tp.x = 0.42 + Math.random() * 0.16;
+                    tp.y = 0.78;
+                    tp.waitTimer = 2.6 + Math.random() * 2.2;
+                    propsRef.current.onBirdFly?.();
+                  }
+                }
+              }
+            } else if (tp.activity === 'flying_to_cage_drink') {
+              const dest = footPxToBirdNorm(fixtures.cage.drinkStandX, fixtures.cage.floorY + 2, w, h, 0.82);
+              if (flyTowards(dest.x, dest.y, 0.27)) {
+                tp.activity = 'in_cage_drink';
+                tp.actionElapsed = 0;
+                tp.cageActionTick = 0;
+                b.facing = 1; // face right toward water bowl
+                b.mood = 'drink';
+                b.animTime = 0;
+                b.altitude = 0;
+                b.flightTilt = 0;
+                b.onElevatedFixture = true;
+              }
+            } else if (tp.activity === 'in_cage_drink') {
+              const dest = footPxToBirdNorm(fixtures.cage.drinkStandX, fixtures.cage.floorY + 2, w, h, 0.82);
+              b.x = dest.x;
+              b.y = dest.y;
+              b.facing = 1;
+              b.mood = 'drink';
+              b.altitude = 0;
+              b.flightTilt = 0;
+              b.onElevatedFixture = true;
+              tp.actionElapsed += dt;
+              tp.cageActionTick += dt;
+
+              if (curCageWater <= 0) {
+                tp.activity = 'floor';
+                tp.x = 0.44 + Math.random() * 0.14;
+                tp.y = 0.78;
+                tp.waitTimer = 2.4;
+              } else {
+                if (tp.cageActionTick >= 1.25) {
+                  tp.cageActionTick = 0;
+                  spawnParticles(
+                    fixtures.cage.waterBowlX,
+                    fixtures.cage.waterBowlY - 8,
+                    6,
+                    'droplet',
+                    ['#64B5D4', '#B5E6F7', '#FFFFFF'],
+                    34
+                  );
+                  propsRef.current.onCageDrink?.();
+                }
+                if (tp.actionElapsed >= 3.5) {
+                  tp.activity = 'floor';
+                  tp.x = 0.40 + Math.random() * 0.20;
+                  tp.y = 0.78;
+                  tp.waitTimer = 2.8 + Math.random() * 2.2;
+                  propsRef.current.onBirdFly?.();
+                }
+              }
+            } else if (tp.activity === 'air') {
+              // Graceful mid-air flight across the sunlit sanctuary window & upper room
+              const dx = tp.x - b.x;
+              const dy = tp.y - b.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist > 0.024) {
+                const flySpeed = 0.24;
+                if (Math.abs(dx) > 0.005) b.facing = dx >= 0 ? 1 : -1;
+                b.x += (dx / dist) * flySpeed * dt;
+                b.y += (dy / dist) * flySpeed * dt;
+                b.mood = 'fly';
+                b.altitude = Math.max(0, (groundShadowY - b.y) * h);
+                const verticalRatio = dy / Math.max(0.04, dist);
+                b.flightTilt = Math.max(-0.24, Math.min(0.24, verticalRatio * 0.28));
+                b.headTilt = 0;
+                if (flapSfxCooldownRef.current <= 0) {
+                  flapSfxCooldownRef.current = 0.46;
+                  if (Math.random() < 0.35) {
+                    spawnParticles(b.x * w, b.y * h + 10, 1, 'sparkle', ['#FAF4E8', '#F4D99B'], 18);
+                  }
+                }
+              } else if (tp.airHopsLeft > 0) {
+                tp.airHopsLeft -= 1;
+                tp.x = b.x < 0.5 ? 0.58 + Math.random() * 0.16 : 0.24 + Math.random() * 0.16;
+                tp.y = 0.28 + Math.random() * 0.22;
+              } else {
+                // After mid-air tour, smoothly land on the swing, perch stand, or braided rug!
+                const landRoll = Math.random();
+                if (landRoll < 0.42 && curWeather !== 'night') {
+                  sendBirdToSwingInternal();
+                } else if (landRoll < 0.7) {
+                  sendBirdToStandInternal();
+                } else {
+                  tp.activity = 'floor';
+                  tp.x = 0.32 + Math.random() * 0.36;
+                  tp.y = 0.76 + Math.random() * 0.08;
+                  tp.waitTimer = 2.4 + Math.random() * 2.8;
+                }
+              }
+            } else {
+              // Grounded mode on the braided rug / wooden floor
+              const dx = tp.x - b.x;
+              const dy = tp.y - b.y;
+              const dist = Math.hypot(dx, dy);
+
+              if (b.y < 0.70) {
+                const landSpeed = 0.26;
+                if (Math.abs(dx) > 0.004) b.facing = dx >= 0 ? 1 : -1;
+                b.x += (dx / Math.max(0.001, dist)) * landSpeed * dt;
+                b.y += (dy / Math.max(0.001, dist)) * landSpeed * dt;
+                b.mood = 'fly';
+                b.altitude = Math.max(0, (groundShadowY - b.y) * h);
+                b.flightTilt = Math.max(-0.18, Math.min(0.26, (dy / Math.max(0.05, dist)) * 0.3));
+                b.headTilt = 0;
+              } else if (dist > 0.015) {
+                const walkSpeed = 0.098;
+                b.facing = dx >= 0 ? 1 : -1;
+                b.x += (dx / dist) * walkSpeed * dt;
+                b.y += (dy / dist) * walkSpeed * dt;
+                b.mood = 'walk';
+                b.hopPhase += dt * 10;
+                b.altitude = 0;
+                b.flightTilt = 0;
+                b.headTilt = 0;
+              } else {
+                b.altitude = 0;
+                b.flightTilt = 0;
+                b.mood = b.petTimer > 0 ? 'happy' : curWeather === 'night' && tp.waitTimer > 1.2 ? 'sleep' : 'idle';
+                b.headTilt = b.petTimer > 0 ? Math.sin(time * 9) * 0.16 : Math.sin(time * 0.9) * 0.05;
+                tp.waitTimer -= dt;
+                if (tp.waitTimer <= 0) {
+                  // Decide next joyful autonomous sanctuary activity
+                  const roll = Math.random();
+                  if (curWeather !== 'night' && b.petTimer <= 0 && (tp.roamCountSinceFlight >= 2 || roll < 0.56)) {
+                    const pick = Math.random();
+                    if (pick < 0.34) {
+                      sendBirdToSwingInternal();
+                    } else if (pick < 0.62) {
+                      sendBirdToStandInternal();
+                    } else if (pick < 0.86 && (curCageFood > 0 || curCageWater > 0)) {
+                      sendBirdToCageInternal();
+                    } else {
+                      tp.activity = 'air';
+                      tp.x = b.x < 0.5 ? 0.58 + Math.random() * 0.16 : 0.24 + Math.random() * 0.16;
+                      tp.y = 0.28 + Math.random() * 0.18;
+                      tp.airHopsLeft = 1;
+                      tp.roamCountSinceFlight = 0;
+                      b.facing = tp.x >= b.x ? 1 : -1;
+                      propsRef.current.onBirdFly?.();
+                    }
+                  } else {
+                    // Stay cleanly on the cozy braided rug area between the stand (left) and birdcage (right)
+                    tp.x = 0.32 + Math.random() * 0.34;
+                    tp.y = 0.75 + Math.random() * 0.1;
+                    tp.waitTimer = 2.4 + Math.random() * 3.0;
+                    tp.roamCountSinceFlight += 1;
+                  }
+                }
               }
             }
           }
@@ -405,6 +1080,13 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
           drawDecorItem(ctx, id, pos.x * w, pos.y * h, decorScale, time, curWeather, curTool === 'decor');
         });
 
+        // Permanent habitat fixtures: Aerial Swing (behind bird so feet perch cleanly on bar), Perch Stand, & Birdcage Back Layer
+        if (showFixtures) {
+          drawAerialSwing(ctx, fixtures.swing, fixtureHighlightRef.current.kind === 'swing');
+          drawPerchStand(ctx, fixtures.stand, fixtureHighlightRef.current.kind === 'stand');
+          drawBirdcageBack(ctx, fixtures.cage, curCageFood, curCageWater, time);
+        }
+
         // Show subtle anchor hints when in decor mode
         if (curTool === 'decor') {
           ctx.save();
@@ -422,7 +1104,7 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
           ctx.restore();
         }
 
-        // Floor decors sorted by Y with bird
+        // Floor decors sorted by Y behind bird
         floorDecors
           .filter((id) => getDecorPos(id).y <= b.y)
           .forEach((id) => {
@@ -438,7 +1120,7 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
           ctx.lineWidth = 2;
           ctx.setLineDash([8, 6]);
           ctx.beginPath();
-          ctx.roundRect?.(w * 0.16, h * 0.72, w * 0.68, h * 0.16, 20);
+          ctx.roundRect?.(w * 0.24, h * 0.73, w * 0.48, h * 0.15, 20);
           ctx.fill();
           ctx.stroke();
           ctx.setLineDash([]);
@@ -448,10 +1130,38 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
         // Food pellets
         pelletsRef.current.forEach((pellet) => drawFoodPellet(ctx, pellet, w, h));
 
-        // Grey Baby!
+        const birdInCage =
+          tp.activity === 'in_cage_eat' || tp.activity === 'in_cage_drink';
+
+        // If bird is NOT inside the cage, draw the cage front bars BEFORE the bird so flying in front looks right
+        if (showFixtures && !birdInCage) {
+          drawBirdcageFront(
+            ctx,
+            fixtures.cage,
+            curCageFood,
+            curCageWater,
+            time,
+            fixtureHighlightRef.current.kind === 'cage'
+          );
+        }
+
+        // Grey Baby! (Slightly cozy compact scale when comfortably inside the birdcage)
         if (!curHideBird) {
-          const birdSize = Math.max(66, Math.min(118, unit * 0.155));
+          const baseBirdSize = Math.max(66, Math.min(118, unit * 0.155));
+          const birdSize = birdInCage ? baseBirdSize * 0.82 : baseBirdSize;
           drawGreyBaby(ctx, b.x * w, b.y * h, birdSize, time, b, birdSpritesRef.current);
+        }
+
+        // When Grey Baby is inside the cage eating or drinking, draw front bars & open door AFTER bird for real 3D enclosure!
+        if (showFixtures && birdInCage) {
+          drawBirdcageFront(
+            ctx,
+            fixtures.cage,
+            curCageFood,
+            curCageWater,
+            time,
+            fixtureHighlightRef.current.kind === 'cage'
+          );
         }
 
         // Floor decors in front of bird
@@ -486,8 +1196,14 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
 
     const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
       const { px, py, nx, ny, w, h } = getCanvasPoint(e);
-      const { toolMode: curTool, enabledDecor: curDecor, decorPositions: curPos, activeLevel: curLevel } =
-        propsRef.current;
+      const {
+        toolMode: curTool,
+        enabledDecor: curDecor,
+        decorPositions: curPos,
+        activeLevel: curLevel,
+        cageFood: curCageFood,
+        cageWater: curCageWater,
+      } = propsRef.current;
 
       // Decor drag hit test
       if (curTool === 'decor' && !curLevel) {
@@ -504,9 +1220,20 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
         }
       }
 
-      // Wide feeding area takes priority in feed mode so clicking anywhere on floor drops food reliably
+      const fixtures = getSanctuaryFixtureLayout(w, h, swingPhysicsRef.current.angle);
+
+      // In feed mode: clicking the cage food/water bowl refills it directly; otherwise drops pellets on the floor
       if (curTool === 'feed' && !curLevel) {
-        const clampedX = Math.max(0.16, Math.min(0.84, nx));
+        if (Math.hypot(px - fixtures.cage.foodBowlX, py - fixtures.cage.foodBowlY) <= fixtures.cage.bowlHitRadius * 1.15) {
+          propsRef.current.onRefillCageFood?.();
+          return;
+        }
+        if (Math.hypot(px - fixtures.cage.waterBowlX, py - fixtures.cage.waterBowlY) <= fixtures.cage.bowlHitRadius * 1.15) {
+          propsRef.current.onRefillCageWater?.();
+          return;
+        }
+
+        const clampedX = Math.max(0.24, Math.min(0.72, nx));
         const clampedY = Math.max(0.73, Math.min(0.86, ny));
         const paletteChoices: { color: string; kind: FoodPellet['kind'] }[] = [
           { color: '#E8BC66', kind: 'seed' },
@@ -520,7 +1247,7 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
           const pick = paletteChoices[(nextPelletId.current + i) % paletteChoices.length];
           pelletsRef.current.push({
             id: nextPelletId.current++,
-            x: Math.max(0.16, Math.min(0.84, clampedX + (Math.random() - 0.5) * 0.055)),
+            x: Math.max(0.24, Math.min(0.72, clampedX + (Math.random() - 0.5) * 0.055)),
             y: Math.max(0.74, Math.min(0.86, clampedY + (Math.random() - 0.5) * 0.03)),
             color: pick.color,
             kind: pick.kind,
@@ -536,11 +1263,87 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
       const b = birdRef.current;
       const birdPx = b.x * w;
       const birdPy = b.y * h;
-      const birdHit = Math.max(66, Math.min(w, h) * 0.14);
+      const birdHit = Math.max(58, Math.min(w, h) * 0.125);
       if (Math.hypot(px - birdPx, py - birdPy) <= birdHit) {
         b.petTimer = 1.65;
+        if (targetPosRef.current.activity === 'on_swing') {
+          // Gentle playful push on the swing when petting Grey Baby on the swing!
+          swingPhysicsRef.current.vel += (swingPhysicsRef.current.vel >= 0 ? 1 : -1) * 0.95;
+        }
         spawnParticles(birdPx, birdPy - 28, 7, 'heart', ['#E88A7D', '#F3B49F', '#E9BA63'], 58);
         propsRef.current.onPetBird();
+        return;
+      }
+
+      // Interactive sanctuary fixtures in normal habitat mode
+      if (curTool === 'pet' && !curLevel) {
+        // 1) Aerial Swing hit test -> beckon Grey Baby to fly up & swing!
+        if (Math.hypot(px - fixtures.swing.barX, py - fixtures.swing.barY) <= fixtures.swing.hitRadius) {
+          sendBirdToSwingInternal();
+          propsRef.current.onNotify?.('灰宝宝正展翅飞上空中秋千荡秋千呢~');
+          return;
+        }
+
+        // 2) Wooden Perch Stand hit test -> fly up & perch on the stand!
+        const sr = fixtures.stand.hitRect;
+        if (px >= sr.x && px <= sr.x + sr.w && py >= sr.y && py <= sr.y + sr.h) {
+          sendBirdToStandInternal();
+          propsRef.current.onNotify?.('灰宝宝飞到原木站架上歇脚看风景啦~');
+          return;
+        }
+
+        // 3) Birdcage food bowl / water bowl / cage body hit test
+        const cr = fixtures.cage.hitRect;
+        if (px >= cr.x && px <= cr.x + cr.w && py >= cr.y && py <= cr.y + cr.h) {
+          const distFood = Math.hypot(px - fixtures.cage.foodBowlX, py - fixtures.cage.foodBowlY);
+          const distWater = Math.hypot(px - fixtures.cage.waterBowlX, py - fixtures.cage.waterBowlY);
+          if (distFood <= fixtures.cage.bowlHitRadius * 1.1) {
+            if (curCageFood < 40) {
+              propsRef.current.onRefillCageFood?.();
+            } else {
+              sendBirdToCageInternal('eat');
+              propsRef.current.onNotify?.('灰宝宝飞进鸟笼，开心地去吃香喷喷的谷物啦~');
+            }
+            return;
+          }
+          if (distWater <= fixtures.cage.bowlHitRadius * 1.1) {
+            if (curCageWater < 40) {
+              propsRef.current.onRefillCageWater?.();
+            } else {
+              sendBirdToCageInternal('drink');
+              propsRef.current.onNotify?.('灰宝宝飞进鸟笼，低头喝几口清凉的山泉水~');
+            }
+            return;
+          }
+          // Clicking anywhere else on the birdcage invites Grey Baby inside to eat or drink
+          sendBirdToCageInternal();
+          return;
+        }
+
+        // 4) Open air or cozy floor tap -> free flight or stroll
+        const tp = targetPosRef.current;
+        if (ny >= 0.18 && ny <= 0.62) {
+          const flyX = Math.max(0.16, Math.min(0.84, nx));
+          const flyY = Math.max(0.24, Math.min(0.56, ny));
+          tp.activity = 'air';
+          tp.x = flyX;
+          tp.y = flyY;
+          tp.airHopsLeft = 1;
+          tp.waitTimer = 0;
+          tp.roamCountSinceFlight = 0;
+          b.facing = flyX >= b.x ? 1 : -1;
+          spawnParticles(flyX * w, flyY * h, 5, 'sparkle', ['#FAF4E8', '#F4C96B'], 36);
+          propsRef.current.onBirdFly?.();
+        } else if (ny > 0.68 && ny <= 0.90) {
+          const walkX = Math.max(0.24, Math.min(0.72, nx));
+          const walkY = Math.max(0.73, Math.min(0.86, ny));
+          tp.activity = 'floor';
+          tp.x = walkX;
+          tp.y = walkY;
+          tp.airHopsLeft = 0;
+          tp.waitTimer = 2.6;
+          spawnParticles(walkX * w, walkY * h, 3, 'ring', ['#7FA97B'], 12);
+        }
       }
     };
 
