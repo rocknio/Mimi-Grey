@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "mainDocumentId": "gdd-mimi-greybaby",
+  "boards": [
+    {
+      "id": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "name": "蜜蜜与灰宝宝 · 设计总览"
+    }
+  ],
+  "documents": [
+    {
+      "id": "gdd-mimi-greybaby",
+      "title": "《蜜蜜与灰宝宝》游戏设计方案（鸟语森林治愈养成风）"
+    }
+  ],
+  "tables": [
+    {
+      "id": "levels-mimi-greybaby",
+      "title": "十道疾病关卡配置与成长映射表"
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+[
+  {
+    "recoveryId": "70ecbbeb-7940-49db-bdc4-1852daf0312c",
+    "inputRevision": "8371c6474614fbe0066ba9d00dd8f1e09e312c8de5868beb1198e615c3e78aa1",
+    "id": "59c7ab46-b335-449b-90dd-51a955953eed",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:51:55.276Z",
+    "status": "succeeded",
+    "title": "Isolated 2D game character sprite of a cute baby fledgling version of the EXACT same African Grey Parrot from the reference image, standing full-body on two small grey feet in side-three-quarter profi",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-sprite-greybaby-chick"
+    },
+    "upstream": {
+      "node-ref-user-mimi-greybaby": "asset:asset-user-ref-mimi-greybaby"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "4869a20a-537f-4e32-bda5-97a915f77aac",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T07:52:08.888Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "632d2efc-9094-4f06-ad13-946fd6baeabf"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "b54e3702-e4db-44cb-9b17-4f25cf948e1b",
+    "inputRevision": "d36b6f419b2ba188258a4bcd74abb4b2a779f2511299d8c1103cbfcae8674eab",
+    "id": "7c7e6799-3dd2-4009-bb7e-a8b1eaa71512",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:51:55.148Z",
+    "status": "succeeded",
+    "title": "Isolated 2D game character sprite of the EXACT same African Grey Parrot from the reference image, standing full-body on two grey parrot feet in side-three-quarter profile facing right. Keep the EXACT ",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-sprite-greybaby-adult"
+    },
+    "upstream": {
+      "node-ref-user-mimi-greybaby": "asset:asset-user-ref-mimi-greybaby"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "fdf30fbc-ae43-4dd6-b4c8-4df15c0e8d66",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T07:52:06.671Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "61c46f93-833f-4a7f-9445-b8a52993078d"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "3c355096-6bc1-486e-833e-7733232b3251",
+    "inputRevision": "def1ebf6d66435ca13b749f11e905b666fb544a204705eb68ee898758f5e47cd",
+    "id": "2f518e01-f7d4-47ac-9005-0e8d1d093b4d",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:51:55.048Z",
+    "status": "succeeded",
+    "title": "Warm 2D anime storybook portrait avatar of the EXACT same young woman Mimi from the reference image: voluminous dark chestnut-brown curly wavy hair, large bright warm brown eyes, gentle sweet smile, s",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-art-mimi-avatar"
+    },
+    "upstream": {
+      "node-ref-user-mimi-greybaby": "asset:asset-user-ref-mimi-greybaby"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "1f74af4f-f6c5-4f97-851d-204aa142b60e",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T07:52:08.915Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "bb7745e2-b047-4682-a9cb-eb1c6200b532"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "5c08afc2-d577-47f8-b0ba-fb4f433012a0",
+    "inputRevision": "87ef1bd83c03201266a07ae488fd2bfd603a24b129b8afca7cc5ff90be7c845a",
+    "id": "8b48c17a-48c2-4bbb-89dc-52ae0cab1ddf",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:18:15.397Z",
+    "status": "succeeded",
+    "title": "USER REQUEST: Warm cozy portrait avatar of the same gentle young East Asian woman Mimi from the reference image: soft shoulder-length chestnut brown hair, warm loving brown eyes, gentle sweet smile, l",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-art-mimi-avatar"
+    },
+    "upstream": {
+      "node-art-ending": "asset:d81b31fa-60e8-4a00-a161-f4cb3129a50f"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "6be6a3ff-57bc-402f-96ac-f590b602aa66",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T07:18:32.657Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "c022efcf-3b9b-4152-ae30-a86b1294879a"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "b630ecf7-bd95-488e-8659-57a80d9c5131",
+    "inputRevision": "302267d2819d587e1f11ba3e9f3f00002194e506dc37169f23c56f7ccf3e7fe5",
+    "id": "94729267-cc7f-4d0b-bb39-fe8ecc42e530",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:16:27.769Z",
+    "status": "succeeded",
+    "title": "USER REQUEST: Keep the exact same room architecture, wooden window frame, potted plants, honey-wood floor, round braided rug, and 2D hand-drawn watercolor storybook style as the reference image, chang",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-scene-night"
+    },
+    "upstream": {
+      "node-scene-morning": "asset:b87d8a50-b399-4cff-a816-668d14e6d020"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "03a7b2ba-d762-4eee-b9f8-8fcd46433289",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T07:16:44.255Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "776ecb3e-1c32-416d-a8e4-b5bb20c2f09a"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "7faad0ab-9b98-4ddb-a270-360949a826de",
+    "inputRevision": "f6c6914dffd6d62c1b8e2eca2bd52ae8d796b4fff9192909e6f3af7195510ff3",
+    "id": "06f1df73-d4a1-4610-868a-d84c77914b21",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:16:27.515Z",
+    "status": "succeeded",
+    "title": "USER REQUEST: Keep the exact same room architecture, wooden window frame, potted plants, honey-wood floor, round braided rug, and 2D hand-drawn watercolor storybook style as the reference image, chang",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-scene-sunset"
+    },
+    "upstream": {
+      "node-scene-morning": "asset:b87d8a50-b399-4cff-a816-668d14e6d020"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "cf623904-33bb-40f1-a0cd-c594a3b75511",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T07:16:45.259Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "969b80fc-242d-40e8-88ee-6013d4c63b08"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "d90473c9-dc54-4e65-b187-6eccaf3f8e3d",
+    "inputRevision": "f4ecceffdc964d4b488e25d89b6b7e01a4c0dc7925c04388342131527842e8a5",
+    "id": "1c9066cc-f470-4649-9069-267e09c05ce8",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:16:27.317Z",
+    "status": "succeeded",
+    "title": "USER REQUEST: Keep the exact same room architecture, wooden window frame, potted plants, honey-wood floor, round braided rug, and 2D hand-drawn watercolor storybook style as the reference image, chang",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-scene-rain"
+    },
+    "upstream": {
+      "node-scene-morning": "asset:b87d8a50-b399-4cff-a816-668d14e6d020"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "fd8cd028-817b-4457-badb-59211ea019cf",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T07:16:44.620Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "342b177b-bf39-4655-883d-2722df7f64f4"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "ad2aee74-f03a-4f0a-bd41-67572d6389f5",
+    "inputRevision": "80cea227bf2214f987aa854429c9a2942215ed137a6a94eafa3b71808b5a7fc7",
+    "id": "0c48aa1e-47a4-4094-b43d-4f9ea3bfe725",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:16:27.182Z",
+    "status": "succeeded",
+    "title": "USER REQUEST: Keep the exact same room architecture, wooden window frame, potted plants, honey-wood floor, round braided rug, and 2D hand-drawn watercolor storybook style as the reference image, chang",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-scene-afternoon"
+    },
+    "upstream": {
+      "node-scene-morning": "asset:b87d8a50-b399-4cff-a816-668d14e6d020"
+    },
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "ce1d0237-2dc5-408c-86c3-e3a0b2c7eb97",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T07:16:46.692Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "c8781eed-43eb-4fc0-8cd8-c42df01bd801"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "c9894236-acd1-460f-afc8-816364d260c5",
+    "inputRevision": "49fc893c62e4473172162d5197b63ff7d1fad3d7f70e26a1323e850d007298b1",
+    "id": "c527931f-2528-4194-b9bd-b47ff79e4ab7",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:15:35.852Z",
+    "status": "succeeded",
+    "title": "USER REQUEST: Warm 2D hand-drawn watercolor and gouache storybook illustration in the cozy Feather Land (鸟语森林) art style, soft warm brown ink outlines (#5A4637), golden sunlit forest cottage window ro",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-art-ending"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "5e22b843-4953-43e2-9aad-acddc7fb4a27",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T07:15:47.214Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "d81b31fa-60e8-4a00-a161-f4cb3129a50f"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "dcd10548-28a7-4f01-8f16-fedd39d1afb8",
+    "inputRevision": "309a3f18183f01454f3128f08c531b5cafe5d7da5f284e285a9ff17dc8008744",
+    "id": "ac596d1f-599c-4628-a46a-35bf0c72e5c7",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:15:35.837Z",
+    "status": "succeeded",
+    "title": "USER REQUEST: 2D hand-drawn watercolor and gouache picture-book game background inspired by Feather Land (鸟语森林), cozy forest cottage bird sanctuary interior seen straight-on, soft warm brown ink outli",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-scene-morning"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "run": {
+      "id": "597a9588-4091-4285-a46c-76bf142e0fa1",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "createdAt": "2026-12-02T07:15:57.355Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "b87d8a50-b399-4cff-a816-668d14e6d020"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "a6f30bf1-b5b9-4e8d-9706-70cd2a33fb52",
+    "inputRevision": "49fc893c62e4473172162d5197b63ff7d1fad3d7f70e26a1323e850d007298b1",
+    "id": "8f7a8048-f362-4c7c-8df3-0341d1ff2752",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:13:46.263Z",
+    "status": "failed",
+    "title": "USER REQUEST: Warm 2D hand-drawn watercolor and gouache storybook illustration in the cozy Feather Land (鸟语森林) art style, soft warm brown ink outlines (#5A4637), golden sunlit forest cottage window ro",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-art-ending"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "input": {
+      "prompt": "USER REQUEST: Warm 2D hand-drawn watercolor and gouache storybook illustration in the cozy Feather Land (鸟语森林) art style, soft warm brown ink outlines (#5A4637), golden sunlit forest cottage window room. A gentle young East Asian woman named Mimi with soft shoulder-length chestnut brown hair, warm loving smiling eyes, wearing a cozy cream knit sweater and sage-green linen apron, gently petting a healthy, radiant adult African Grey Parrot perched affectionately beside her on a smooth wooden perch by the sunlit window. The African Grey Parrot has sleek scalloped silver-grey feathers, bright vivid crimson-red tail feathers, gentle dark intelligent eyes, and tilts its head lovingly toward her hand. Warm golden sunbeams, floating delicate sparkle motes, lush green forest outside the wooden window. Pure healing warmth and affection. Strictly NO text, NO speech bubbles, NO watermarks, NO UI.\n\n**PIXEL DENSITY: CLASSIC PIXELS**\n\nDesign this single asset on a 160×160 logical scene canvas. If the requested composition uses another aspect ratio, expand the logical canvas to fit it while preserving square pixels and this subject detail budget.\n\nUse a classic 16-bit game grid with medium square pixels and compact clusters. Use 2–3 hard-edged tones per major material. Actively remove secondary detail, even from an already pixelated reference. Merge repeated patterns into a few readable marks. Do not reproduce a fine-pixel design with merely larger pixel blocks. Pixel construction takes priority over detail reduction: keep visible square-pixel clusters and stair-step contours on outer silhouettes, diagonals, curves, and internal color boundaries at this density. Simplified shapes must still be built from pixels; do not turn them into smooth flat vector shapes. Fine detail must also remain visibly pixel-built. Use no more than 16 colors across all artwork in the full output, plus one plain background color or transparency. Reuse the palette across every view and frame.\n\nLogical dimensions are design targets, not provider output dimensions. Enlarge the complete composition using one uniform nearest-neighbor scale. Derive visible block size from the complete logical canvas and actual output size, never from a fixed output-width example. Preserve square pixels; if the output aspect ratio differs, leave plain margins rather than stretching pixels or adding detail.\n\nENVIRONMENT DETAIL BUDGET: Preserve composition, perspective, major terrain boundaries, architecture, paths, and entrances. Merge foliage, masonry, and terrain texture into sparse clusters. Omit individual leaves, dense grass blades, tiny bricks, and repeated surface noise. Keep tile edges, corners, and transitions readable and compatible.\n\n**GLOBAL PIXEL ART STYLE REQUIREMENTS**\n\nCreate authentic low-resolution 2D game pixel art, designed natively on the selected logical pixel grid rather than as a high-resolution illustration with a pixelation filter.\n\nUse uniformly sized square pixels, deliberate pixel clusters, stepped contours, readable silhouettes, and crisp hard-edged shading. The selected density controls logical dimensions, palette, shading depth, and retained detail. Do not apply a different density's rules.\n**DENSITY PRIORITY**\n\nWhen the selected density is DETAILED PIXELS, target premium 32-bit pixel-art illustration fidelity, not coarse or classic pixel art enlarged to a larger canvas. Use dense, visibly small square-pixel clusters and retain controlled micro-structure, material transitions, secondary motion detail, directional key light, rim light, contact shadows, and compact specular highlights at the requested logical size. Build believable material volume through hard-edged pixel clusters: reflective facet highlights and occlusion seams for metal or ice, layered translucent bands and surface reflections for water, and a bright emissive core with nested stepped falloff bands for magic or fire. Add selective texture clusters only where they describe a material, light direction, or form change; do not use empty random noise. Never reuse coarse or classic block sizes for detailed output; do not reduce a detailed effect to a single broad silhouette with a few oversized particles.\n**REFERENCE DESIGN, NOT REFERENCE RENDERING**\n\nUse references to identify the requested subject, silhouette, proportions, major structures, primary colors, and identity-defining features. Preserve pose, camera angle, or composition only where the task explicitly requires them. With no reference, follow the user's subject description.\n\nRebuild the rendering on the selected pixel grid, even when the reference is already pixel art. Do not inherit the reference's pixel density, shading complexity, texture frequency, or amount of decoration. Map essential reference colors into the selected palette. Keep identity-defining features recognizable at that density; merge or omit details that cannot be represented clearly.\n\nFor related assets, views, or animation frames, maintain consistent pixel scale, palette, shading depth, and subject identity. Enlarged portraits and close-ups use the same logical pixel scale and selected detail budget; additional space does not authorize a finer rendering style.\n\nStrictly avoid smooth illustration, photorealism, 3D rendering, anti-aliasing, gradients, blurred edges, vector linework, photographic texture, random speckling, and inconsistent pixel sizes. Small deliberate clusters are allowed when they form readable details at the selected density.\n\nCreate an immersive 2D pixel art game environment based on the provided reference image and user description.\n\nUse the reference for environmental design, architecture, color mood, composition, and visual direction where relevant. Reinterpret non-pixel-art references into authentic pixel art.\n\nBuild a coherent game scene with clearly separated foreground, midground, and background layers where appropriate. Maintain consistent perspective, environmental scale, lighting direction, and pixel density across terrain, structures, vegetation, and objects.\n\nUse visible square-pixel clusters, stepped silhouettes, hard-edged color regions, a cohesive retro palette, and simplified textures. Allow sufficient detail for a complete environment without introducing smooth photographic surfaces.\n\nPreserve gameplay readability and avoid cluttering important pathways or interaction areas. Do not force an isolated transparent sprite composition. Avoid photorealism, painterly lighting, smooth gradients, and mixed-resolution assets.",
+      "resolution": "1K",
+      "aspectRatio": "3:2",
+      "imageModel": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "images": []
+    },
+    "error": "The parameter `output_format` specified in the request are not valid: must be one of: jpeg, png. Request id: 021796195626001773dd14f0c42e8f8f111dbca897f71d3eb385a"
+  },
+  {
+    "recoveryId": "a091d10a-f8cf-4f12-92ca-3ed4e307a4bb",
+    "inputRevision": "309a3f18183f01454f3128f08c531b5cafe5d7da5f284e285a9ff17dc8008744",
+    "id": "e8250ab3-f356-4743-805d-c2116c8cb13d",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:13:46.211Z",
+    "status": "failed",
+    "title": "USER REQUEST: 2D hand-drawn watercolor and gouache picture-book game background inspired by Feather Land (鸟语森林), cozy forest cottage bird sanctuary interior seen straight-on, soft warm brown ink outli",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-scene-morning"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seedream-5.5"
+    },
+    "input": {
+      "prompt": "USER REQUEST: 2D hand-drawn watercolor and gouache picture-book game background inspired by Feather Land (鸟语森林), cozy forest cottage bird sanctuary interior seen straight-on, soft warm brown ink outlines (#5A4637), low-saturation pastel storybook palette. Upper center features a large charming arched-corner wooden mullioned window overlooking misty layered sage-green forest hills, soft leafy tree canopies, gentle morning pastel blue-cream sky, and warm golden morning sunlight streaming diagonally into the room. Cozy cream-oatmeal walls (#FAF4E8) with subtle hand-painted wainscoting and trailing potted ivy vines along the upper edges, warm honey-oak wooden windowsill with tiny terracotta herb pots. Lower third of the frame is a clear, spacious warm honey-wood floor (#DFBE93) with a flat round cream-and-sage braided woven straw rug centered on the floor, leaving generous open space for interactive gameplay. Strictly NO birds, NO animals, NO people, NO cages, NO text, NO UI elements. Calm, healing, crisp hand-painted storybook aesthetic, clean edges.\n\n**PIXEL DENSITY: CLASSIC PIXELS**\n\nDesign this single asset on a 160×160 logical scene canvas. If the requested composition uses another aspect ratio, expand the logical canvas to fit it while preserving square pixels and this subject detail budget.\n\nUse a classic 16-bit game grid with medium square pixels and compact clusters. Use 2–3 hard-edged tones per major material. Actively remove secondary detail, even from an already pixelated reference. Merge repeated patterns into a few readable marks. Do not reproduce a fine-pixel design with merely larger pixel blocks. Pixel construction takes priority over detail reduction: keep visible square-pixel clusters and stair-step contours on outer silhouettes, diagonals, curves, and internal color boundaries at this density. Simplified shapes must still be built from pixels; do not turn them into smooth flat vector shapes. Fine detail must also remain visibly pixel-built. Use no more than 16 colors across all artwork in the full output, plus one plain background color or transparency. Reuse the palette across every view and frame.\n\nLogical dimensions are design targets, not provider output dimensions. Enlarge the complete composition using one uniform nearest-neighbor scale. Derive visible block size from the complete logical canvas and actual output size, never from a fixed output-width example. Preserve square pixels; if the output aspect ratio differs, leave plain margins rather than stretching pixels or adding detail.\n\nENVIRONMENT DETAIL BUDGET: Preserve composition, perspective, major terrain boundaries, architecture, paths, and entrances. Merge foliage, masonry, and terrain texture into sparse clusters. Omit individual leaves, dense grass blades, tiny bricks, and repeated surface noise. Keep tile edges, corners, and transitions readable and compatible.\n\n**GLOBAL PIXEL ART STYLE REQUIREMENTS**\n\nCreate authentic low-resolution 2D game pixel art, designed natively on the selected logical pixel grid rather than as a high-resolution illustration with a pixelation filter.\n\nUse uniformly sized square pixels, deliberate pixel clusters, stepped contours, readable silhouettes, and crisp hard-edged shading. The selected density controls logical dimensions, palette, shading depth, and retained detail. Do not apply a different density's rules.\n**DENSITY PRIORITY**\n\nWhen the selected density is DETAILED PIXELS, target premium 32-bit pixel-art illustration fidelity, not coarse or classic pixel art enlarged to a larger canvas. Use dense, visibly small square-pixel clusters and retain controlled micro-structure, material transitions, secondary motion detail, directional key light, rim light, contact shadows, and compact specular highlights at the requested logical size. Build believable material volume through hard-edged pixel clusters: reflective facet highlights and occlusion seams for metal or ice, layered translucent bands and surface reflections for water, and a bright emissive core with nested stepped falloff bands for magic or fire. Add selective texture clusters only where they describe a material, light direction, or form change; do not use empty random noise. Never reuse coarse or classic block sizes for detailed output; do not reduce a detailed effect to a single broad silhouette with a few oversized particles.\n**REFERENCE DESIGN, NOT REFERENCE RENDERING**\n\nUse references to identify the requested subject, silhouette, proportions, major structures, primary colors, and identity-defining features. Preserve pose, camera angle, or composition only where the task explicitly requires them. With no reference, follow the user's subject description.\n\nRebuild the rendering on the selected pixel grid, even when the reference is already pixel art. Do not inherit the reference's pixel density, shading complexity, texture frequency, or amount of decoration. Map essential reference colors into the selected palette. Keep identity-defining features recognizable at that density; merge or omit details that cannot be represented clearly.\n\nFor related assets, views, or animation frames, maintain consistent pixel scale, palette, shading depth, and subject identity. Enlarged portraits and close-ups use the same logical pixel scale and selected detail budget; additional space does not authorize a finer rendering style.\n\nStrictly avoid smooth illustration, photorealism, 3D rendering, anti-aliasing, gradients, blurred edges, vector linework, photographic texture, random speckling, and inconsistent pixel sizes. Small deliberate clusters are allowed when they form readable details at the selected density.\n\nCreate an immersive 2D pixel art game environment based on the provided reference image and user description.\n\nUse the reference for environmental design, architecture, color mood, composition, and visual direction where relevant. Reinterpret non-pixel-art references into authentic pixel art.\n\nBuild a coherent game scene with clearly separated foreground, midground, and background layers where appropriate. Maintain consistent perspective, environmental scale, lighting direction, and pixel density across terrain, structures, vegetation, and objects.\n\nUse visible square-pixel clusters, stepped silhouettes, hard-edged color regions, a cohesive retro palette, and simplified textures. Allow sufficient detail for a complete environment without introducing smooth photographic surfaces.\n\nPreserve gameplay readability and avoid cluttering important pathways or interaction areas. Do not force an isolated transparent sprite composition. Avoid photorealism, painterly lighting, smooth gradients, and mixed-resolution assets.",
+      "resolution": "1K",
+      "aspectRatio": "3:2",
+      "imageModel": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seedream-5.5"
+      },
+      "images": []
+    },
+    "error": "The parameter `output_format` specified in the request are not valid: must be one of: jpeg, png. Request id: 021796195625953f08cfc642d91a17e77e639628bf9631f971b90"
+  },
+  {
+    "recoveryId": "3e72be7d-408a-4b9c-9169-3f2801ae445c",
+    "inputRevision": "a0021c9e2a0ad59050ab93f75cd88a212b3c2e4b6baff46902dc534787c049b9",
+    "id": "e2772ced-9255-4e3d-a00a-bb5ff644f87d",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:10:10.478Z",
+    "status": "failed",
+    "title": "USER REQUEST: Warm 2D hand-drawn watercolor and gouache storybook illustration in the cozy Feather Land (鸟语森林) art style, soft warm brown ink outlines (#5A4637), golden sunlit forest cottage window ro",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-art-ending"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seed-2.1-pro"
+    },
+    "input": {
+      "prompt": "USER REQUEST: Warm 2D hand-drawn watercolor and gouache storybook illustration in the cozy Feather Land (鸟语森林) art style, soft warm brown ink outlines (#5A4637), golden sunlit forest cottage window room. A gentle young East Asian woman named Mimi with soft shoulder-length chestnut brown hair, warm loving smiling eyes, wearing a cozy cream knit sweater and sage-green linen apron, gently petting a healthy, radiant adult African Grey Parrot perched affectionately beside her on a smooth wooden perch by the sunlit window. The African Grey Parrot has sleek scalloped silver-grey feathers, bright vivid crimson-red tail feathers, gentle dark intelligent eyes, and tilts its head lovingly toward her hand. Warm golden sunbeams, floating delicate sparkle motes, lush green forest outside the wooden window. Pure healing warmth and affection. Strictly NO text, NO speech bubbles, NO watermarks, NO UI.\n\n**PIXEL DENSITY: CLASSIC PIXELS**\n\nDesign this single asset on a 160×160 logical scene canvas. If the requested composition uses another aspect ratio, expand the logical canvas to fit it while preserving square pixels and this subject detail budget.\n\nUse a classic 16-bit game grid with medium square pixels and compact clusters. Use 2–3 hard-edged tones per major material. Actively remove secondary detail, even from an already pixelated reference. Merge repeated patterns into a few readable marks. Do not reproduce a fine-pixel design with merely larger pixel blocks. Pixel construction takes priority over detail reduction: keep visible square-pixel clusters and stair-step contours on outer silhouettes, diagonals, curves, and internal color boundaries at this density. Simplified shapes must still be built from pixels; do not turn them into smooth flat vector shapes. Fine detail must also remain visibly pixel-built. Use no more than 16 colors across all artwork in the full output, plus one plain background color or transparency. Reuse the palette across every view and frame.\n\nLogical dimensions are design targets, not provider output dimensions. Enlarge the complete composition using one uniform nearest-neighbor scale. Derive visible block size from the complete logical canvas and actual output size, never from a fixed output-width example. Preserve square pixels; if the output aspect ratio differs, leave plain margins rather than stretching pixels or adding detail.\n\nENVIRONMENT DETAIL BUDGET: Preserve composition, perspective, major terrain boundaries, architecture, paths, and entrances. Merge foliage, masonry, and terrain texture into sparse clusters. Omit individual leaves, dense grass blades, tiny bricks, and repeated surface noise. Keep tile edges, corners, and transitions readable and compatible.\n\n**GLOBAL PIXEL ART STYLE REQUIREMENTS**\n\nCreate authentic low-resolution 2D game pixel art, designed natively on the selected logical pixel grid rather than as a high-resolution illustration with a pixelation filter.\n\nUse uniformly sized square pixels, deliberate pixel clusters, stepped contours, readable silhouettes, and crisp hard-edged shading. The selected density controls logical dimensions, palette, shading depth, and retained detail. Do not apply a different density's rules.\n**DENSITY PRIORITY**\n\nWhen the selected density is DETAILED PIXELS, target premium 32-bit pixel-art illustration fidelity, not coarse or classic pixel art enlarged to a larger canvas. Use dense, visibly small square-pixel clusters and retain controlled micro-structure, material transitions, secondary motion detail, directional key light, rim light, contact shadows, and compact specular highlights at the requested logical size. Build believable material volume through hard-edged pixel clusters: reflective facet highlights and occlusion seams for metal or ice, layered translucent bands and surface reflections for water, and a bright emissive core with nested stepped falloff bands for magic or fire. Add selective texture clusters only where they describe a material, light direction, or form change; do not use empty random noise. Never reuse coarse or classic block sizes for detailed output; do not reduce a detailed effect to a single broad silhouette with a few oversized particles.\n**REFERENCE DESIGN, NOT REFERENCE RENDERING**\n\nUse references to identify the requested subject, silhouette, proportions, major structures, primary colors, and identity-defining features. Preserve pose, camera angle, or composition only where the task explicitly requires them. With no reference, follow the user's subject description.\n\nRebuild the rendering on the selected pixel grid, even when the reference is already pixel art. Do not inherit the reference's pixel density, shading complexity, texture frequency, or amount of decoration. Map essential reference colors into the selected palette. Keep identity-defining features recognizable at that density; merge or omit details that cannot be represented clearly.\n\nFor related assets, views, or animation frames, maintain consistent pixel scale, palette, shading depth, and subject identity. Enlarged portraits and close-ups use the same logical pixel scale and selected detail budget; additional space does not authorize a finer rendering style.\n\nStrictly avoid smooth illustration, photorealism, 3D rendering, anti-aliasing, gradients, blurred edges, vector linework, photographic texture, random speckling, and inconsistent pixel sizes. Small deliberate clusters are allowed when they form readable details at the selected density.\n\nCreate an immersive 2D pixel art game environment based on the provided reference image and user description.\n\nUse the reference for environmental design, architecture, color mood, composition, and visual direction where relevant. Reinterpret non-pixel-art references into authentic pixel art.\n\nBuild a coherent game scene with clearly separated foreground, midground, and background layers where appropriate. Maintain consistent perspective, environmental scale, lighting direction, and pixel density across terrain, structures, vegetation, and objects.\n\nUse visible square-pixel clusters, stepped silhouettes, hard-edged color regions, a cohesive retro palette, and simplified textures. Allow sufficient detail for a complete environment without introducing smooth photographic surfaces.\n\nPreserve gameplay readability and avoid cluttering important pathways or interaction areas. Do not force an isolated transparent sprite composition. Avoid photorealism, painterly lighting, smooth gradients, and mixed-resolution assets.",
+      "resolution": "1K",
+      "aspectRatio": "3:2",
+      "imageModel": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seed-2.1-pro"
+      },
+      "images": []
+    },
+    "error": "The parameter `model` specified in the request is not valid: image generation is only supported by certain models. Request id: 021796195410207b37e7b1dcaa4b4afe477f3450315809fb2831b"
+  },
+  {
+    "recoveryId": "240e5255-3750-408c-8393-51d1196d341b",
+    "inputRevision": "1ac07523c14dc0d713db77fedab43fd30d5f0fc550641299d3d75db7d464a229",
+    "id": "a5ab0c65-43e7-4036-a3dd-f999ab6ed83f",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T07:10:10.434Z",
+    "status": "failed",
+    "title": "USER REQUEST: 2D hand-drawn watercolor and gouache picture-book game background inspired by Feather Land (鸟语森林), cozy forest cottage bird sanctuary interior seen straight-on, soft warm brown ink outli",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-scene-morning"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+      "id": "doubao-seed-2.1-pro"
+    },
+    "input": {
+      "prompt": "USER REQUEST: 2D hand-drawn watercolor and gouache picture-book game background inspired by Feather Land (鸟语森林), cozy forest cottage bird sanctuary interior seen straight-on, soft warm brown ink outlines (#5A4637), low-saturation pastel storybook palette. Upper center features a large charming arched-corner wooden mullioned window overlooking misty layered sage-green forest hills, soft leafy tree canopies, gentle morning pastel blue-cream sky, and warm golden morning sunlight streaming diagonally into the room. Cozy cream-oatmeal walls (#FAF4E8) with subtle hand-painted wainscoting and trailing potted ivy vines along the upper edges, warm honey-oak wooden windowsill with tiny terracotta herb pots. Lower third of the frame is a clear, spacious warm honey-wood floor (#DFBE93) with a flat round cream-and-sage braided woven straw rug centered on the floor, leaving generous open space for interactive gameplay. Strictly NO birds, NO animals, NO people, NO cages, NO text, NO UI elements. Calm, healing, crisp hand-painted storybook aesthetic, clean edges.\n\n**PIXEL DENSITY: CLASSIC PIXELS**\n\nDesign this single asset on a 160×160 logical scene canvas. If the requested composition uses another aspect ratio, expand the logical canvas to fit it while preserving square pixels and this subject detail budget.\n\nUse a classic 16-bit game grid with medium square pixels and compact clusters. Use 2–3 hard-edged tones per major material. Actively remove secondary detail, even from an already pixelated reference. Merge repeated patterns into a few readable marks. Do not reproduce a fine-pixel design with merely larger pixel blocks. Pixel construction takes priority over detail reduction: keep visible square-pixel clusters and stair-step contours on outer silhouettes, diagonals, curves, and internal color boundaries at this density. Simplified shapes must still be built from pixels; do not turn them into smooth flat vector shapes. Fine detail must also remain visibly pixel-built. Use no more than 16 colors across all artwork in the full output, plus one plain background color or transparency. Reuse the palette across every view and frame.\n\nLogical dimensions are design targets, not provider output dimensions. Enlarge the complete composition using one uniform nearest-neighbor scale. Derive visible block size from the complete logical canvas and actual output size, never from a fixed output-width example. Preserve square pixels; if the output aspect ratio differs, leave plain margins rather than stretching pixels or adding detail.\n\nENVIRONMENT DETAIL BUDGET: Preserve composition, perspective, major terrain boundaries, architecture, paths, and entrances. Merge foliage, masonry, and terrain texture into sparse clusters. Omit individual leaves, dense grass blades, tiny bricks, and repeated surface noise. Keep tile edges, corners, and transitions readable and compatible.\n\n**GLOBAL PIXEL ART STYLE REQUIREMENTS**\n\nCreate authentic low-resolution 2D game pixel art, designed natively on the selected logical pixel grid rather than as a high-resolution illustration with a pixelation filter.\n\nUse uniformly sized square pixels, deliberate pixel clusters, stepped contours, readable silhouettes, and crisp hard-edged shading. The selected density controls logical dimensions, palette, shading depth, and retained detail. Do not apply a different density's rules.\n**DENSITY PRIORITY**\n\nWhen the selected density is DETAILED PIXELS, target premium 32-bit pixel-art illustration fidelity, not coarse or classic pixel art enlarged to a larger canvas. Use dense, visibly small square-pixel clusters and retain controlled micro-structure, material transitions, secondary motion detail, directional key light, rim light, contact shadows, and compact specular highlights at the requested logical size. Build believable material volume through hard-edged pixel clusters: reflective facet highlights and occlusion seams for metal or ice, layered translucent bands and surface reflections for water, and a bright emissive core with nested stepped falloff bands for magic or fire. Add selective texture clusters only where they describe a material, light direction, or form change; do not use empty random noise. Never reuse coarse or classic block sizes for detailed output; do not reduce a detailed effect to a single broad silhouette with a few oversized particles.\n**REFERENCE DESIGN, NOT REFERENCE RENDERING**\n\nUse references to identify the requested subject, silhouette, proportions, major structures, primary colors, and identity-defining features. Preserve pose, camera angle, or composition only where the task explicitly requires them. With no reference, follow the user's subject description.\n\nRebuild the rendering on the selected pixel grid, even when the reference is already pixel art. Do not inherit the reference's pixel density, shading complexity, texture frequency, or amount of decoration. Map essential reference colors into the selected palette. Keep identity-defining features recognizable at that density; merge or omit details that cannot be represented clearly.\n\nFor related assets, views, or animation frames, maintain consistent pixel scale, palette, shading depth, and subject identity. Enlarged portraits and close-ups use the same logical pixel scale and selected detail budget; additional space does not authorize a finer rendering style.\n\nStrictly avoid smooth illustration, photorealism, 3D rendering, anti-aliasing, gradients, blurred edges, vector linework, photographic texture, random speckling, and inconsistent pixel sizes. Small deliberate clusters are allowed when they form readable details at the selected density.\n\nCreate an immersive 2D pixel art game environment based on the provided reference image and user description.\n\nUse the reference for environmental design, architecture, color mood, composition, and visual direction where relevant. Reinterpret non-pixel-art references into authentic pixel art.\n\nBuild a coherent game scene with clearly separated foreground, midground, and background layers where appropriate. Maintain consistent perspective, environmental scale, lighting direction, and pixel density across terrain, structures, vegetation, and objects.\n\nUse visible square-pixel clusters, stepped silhouettes, hard-edged color regions, a cohesive retro palette, and simplified textures. Allow sufficient detail for a complete environment without introducing smooth photographic surfaces.\n\nPreserve gameplay readability and avoid cluttering important pathways or interaction areas. Do not force an isolated transparent sprite composition. Avoid photorealism, painterly lighting, smooth gradients, and mixed-resolution assets.",
+      "resolution": "1K",
+      "aspectRatio": "3:2",
+      "imageModel": {
+        "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+        "id": "doubao-seed-2.1-pro"
+      },
+      "images": []
+    },
+    "error": "The parameter `model` specified in the request is not valid: image generation is only supported by certain models. Request id: 0217961954102098808fc7e9ca3b6569f64b75b5a4eb61e80d51a"
+  },
+  {
+    "recoveryId": "13298584-8941-4c0d-9d89-94ed8b775600",
+    "inputRevision": "c74bae7d73730a70024d0fe7d3b609fc8371b65666ff04461b341a0b51a5c91f",
+    "id": "a0dbf943-54fb-444e-9f74-566f7821175c",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T05:49:55.258Z",
+    "status": "failed",
+    "title": "USER REQUEST: Warm 2D hand-drawn watercolor and gouache storybook illustration in the cozy Feather Land (鸟语森林) art style, soft warm brown ink outlines (#5A4637), golden sunlit forest cottage window ro",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-art-ending"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "custom-7e49f010-3275-447a-b5dc-e0589db8b5cc",
+      "id": "gemini-4-neon"
+    },
+    "input": {
+      "prompt": "USER REQUEST: Warm 2D hand-drawn watercolor and gouache storybook illustration in the cozy Feather Land (鸟语森林) art style, soft warm brown ink outlines (#5A4637), golden sunlit forest cottage window room. A gentle young East Asian woman named Mimi with soft shoulder-length chestnut brown hair, warm loving smiling eyes, wearing a cozy cream knit sweater and sage-green linen apron, gently petting a healthy, radiant adult African Grey Parrot perched affectionately beside her on a smooth wooden perch by the sunlit window. The African Grey Parrot has sleek scalloped silver-grey feathers, bright vivid crimson-red tail feathers, gentle dark intelligent eyes, and tilts its head lovingly toward her hand. Warm golden sunbeams, floating delicate sparkle motes, lush green forest outside the wooden window. Pure healing warmth and affection. Strictly NO text, NO speech bubbles, NO watermarks, NO UI.\n\n**PIXEL DENSITY: CLASSIC PIXELS**\n\nDesign this single asset on a 160×160 logical scene canvas. If the requested composition uses another aspect ratio, expand the logical canvas to fit it while preserving square pixels and this subject detail budget.\n\nUse a classic 16-bit game grid with medium square pixels and compact clusters. Use 2–3 hard-edged tones per major material. Actively remove secondary detail, even from an already pixelated reference. Merge repeated patterns into a few readable marks. Do not reproduce a fine-pixel design with merely larger pixel blocks. Pixel construction takes priority over detail reduction: keep visible square-pixel clusters and stair-step contours on outer silhouettes, diagonals, curves, and internal color boundaries at this density. Simplified shapes must still be built from pixels; do not turn them into smooth flat vector shapes. Fine detail must also remain visibly pixel-built. Use no more than 16 colors across all artwork in the full output, plus one plain background color or transparency. Reuse the palette across every view and frame.\n\nLogical dimensions are design targets, not provider output dimensions. Enlarge the complete composition using one uniform nearest-neighbor scale. Derive visible block size from the complete logical canvas and actual output size, never from a fixed output-width example. Preserve square pixels; if the output aspect ratio differs, leave plain margins rather than stretching pixels or adding detail.\n\nENVIRONMENT DETAIL BUDGET: Preserve composition, perspective, major terrain boundaries, architecture, paths, and entrances. Merge foliage, masonry, and terrain texture into sparse clusters. Omit individual leaves, dense grass blades, tiny bricks, and repeated surface noise. Keep tile edges, corners, and transitions readable and compatible.\n\n**GLOBAL PIXEL ART STYLE REQUIREMENTS**\n\nCreate authentic low-resolution 2D game pixel art, designed natively on the selected logical pixel grid rather than as a high-resolution illustration with a pixelation filter.\n\nUse uniformly sized square pixels, deliberate pixel clusters, stepped contours, readable silhouettes, and crisp hard-edged shading. The selected density controls logical dimensions, palette, shading depth, and retained detail. Do not apply a different density's rules.\n**DENSITY PRIORITY**\n\nWhen the selected density is DETAILED PIXELS, target premium 32-bit pixel-art illustration fidelity, not coarse or classic pixel art enlarged to a larger canvas. Use dense, visibly small square-pixel clusters and retain controlled micro-structure, material transitions, secondary motion detail, directional key light, rim light, contact shadows, and compact specular highlights at the requested logical size. Build believable material volume through hard-edged pixel clusters: reflective facet highlights and occlusion seams for metal or ice, layered translucent bands and surface reflections for water, and a bright emissive core with nested stepped falloff bands for magic or fire. Add selective texture clusters only where they describe a material, light direction, or form change; do not use empty random noise. Never reuse coarse or classic block sizes for detailed output; do not reduce a detailed effect to a single broad silhouette with a few oversized particles.\n**REFERENCE DESIGN, NOT REFERENCE RENDERING**\n\nUse references to identify the requested subject, silhouette, proportions, major structures, primary colors, and identity-defining features. Preserve pose, camera angle, or composition only where the task explicitly requires them. With no reference, follow the user's subject description.\n\nRebuild the rendering on the selected pixel grid, even when the reference is already pixel art. Do not inherit the reference's pixel density, shading complexity, texture frequency, or amount of decoration. Map essential reference colors into the selected palette. Keep identity-defining features recognizable at that density; merge or omit details that cannot be represented clearly.\n\nFor related assets, views, or animation frames, maintain consistent pixel scale, palette, shading depth, and subject identity. Enlarged portraits and close-ups use the same logical pixel scale and selected detail budget; additional space does not authorize a finer rendering style.\n\nStrictly avoid smooth illustration, photorealism, 3D rendering, anti-aliasing, gradients, blurred edges, vector linework, photographic texture, random speckling, and inconsistent pixel sizes. Small deliberate clusters are allowed when they form readable details at the selected density.\n\nCreate an immersive 2D pixel art game environment based on the provided reference image and user description.\n\nUse the reference for environmental design, architecture, color mood, composition, and visual direction where relevant. Reinterpret non-pixel-art references into authentic pixel art.\n\nBuild a coherent game scene with clearly separated foreground, midground, and background layers where appropriate. Maintain consistent perspective, environmental scale, lighting direction, and pixel density across terrain, structures, vegetation, and objects.\n\nUse visible square-pixel clusters, stepped silhouettes, hard-edged color regions, a cohesive retro palette, and simplified textures. Allow sufficient detail for a complete environment without introducing smooth photographic surfaces.\n\nPreserve gameplay readability and avoid cluttering important pathways or interaction areas. Do not force an isolated transparent sprite composition. Avoid photorealism, painterly lighting, smooth gradients, and mixed-resolution assets.",
+      "resolution": "1K",
+      "aspectRatio": "3:2",
+      "imageModel": {
+        "provider": "custom-7e49f010-3275-447a-b5dc-e0589db8b5cc",
+        "id": "gemini-4-neon"
+      },
+      "images": []
+    },
+    "error": "Images API is not supported for this platform"
+  },
+  {
+    "recoveryId": "de9beadd-0d28-46d1-bbee-c4b4a4496133",
+    "inputRevision": "11cd6369d8d0e6556ca67a624a501d06a05dc32df8eab51397b30c0e790e35b1",
+    "id": "38aaf2b1-9149-4ce5-95bb-d9ebf8d63ac4",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T05:49:55.204Z",
+    "status": "failed",
+    "title": "USER REQUEST: 2D hand-drawn watercolor and gouache picture-book game background inspired by Feather Land (鸟语森林), cozy forest cottage bird sanctuary interior seen straight-on, soft warm brown ink outli",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-scene-morning"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "custom-7e49f010-3275-447a-b5dc-e0589db8b5cc",
+      "id": "gemini-4-neon"
+    },
+    "input": {
+      "prompt": "USER REQUEST: 2D hand-drawn watercolor and gouache picture-book game background inspired by Feather Land (鸟语森林), cozy forest cottage bird sanctuary interior seen straight-on, soft warm brown ink outlines (#5A4637), low-saturation pastel storybook palette. Upper center features a large charming arched-corner wooden mullioned window overlooking misty layered sage-green forest hills, soft leafy tree canopies, gentle morning pastel blue-cream sky, and warm golden morning sunlight streaming diagonally into the room. Cozy cream-oatmeal walls (#FAF4E8) with subtle hand-painted wainscoting and trailing potted ivy vines along the upper edges, warm honey-oak wooden windowsill with tiny terracotta herb pots. Lower third of the frame is a clear, spacious warm honey-wood floor (#DFBE93) with a flat round cream-and-sage braided woven straw rug centered on the floor, leaving generous open space for interactive gameplay. Strictly NO birds, NO animals, NO people, NO cages, NO text, NO UI elements. Calm, healing, crisp hand-painted storybook aesthetic, clean edges.\n\n**PIXEL DENSITY: CLASSIC PIXELS**\n\nDesign this single asset on a 160×160 logical scene canvas. If the requested composition uses another aspect ratio, expand the logical canvas to fit it while preserving square pixels and this subject detail budget.\n\nUse a classic 16-bit game grid with medium square pixels and compact clusters. Use 2–3 hard-edged tones per major material. Actively remove secondary detail, even from an already pixelated reference. Merge repeated patterns into a few readable marks. Do not reproduce a fine-pixel design with merely larger pixel blocks. Pixel construction takes priority over detail reduction: keep visible square-pixel clusters and stair-step contours on outer silhouettes, diagonals, curves, and internal color boundaries at this density. Simplified shapes must still be built from pixels; do not turn them into smooth flat vector shapes. Fine detail must also remain visibly pixel-built. Use no more than 16 colors across all artwork in the full output, plus one plain background color or transparency. Reuse the palette across every view and frame.\n\nLogical dimensions are design targets, not provider output dimensions. Enlarge the complete composition using one uniform nearest-neighbor scale. Derive visible block size from the complete logical canvas and actual output size, never from a fixed output-width example. Preserve square pixels; if the output aspect ratio differs, leave plain margins rather than stretching pixels or adding detail.\n\nENVIRONMENT DETAIL BUDGET: Preserve composition, perspective, major terrain boundaries, architecture, paths, and entrances. Merge foliage, masonry, and terrain texture into sparse clusters. Omit individual leaves, dense grass blades, tiny bricks, and repeated surface noise. Keep tile edges, corners, and transitions readable and compatible.\n\n**GLOBAL PIXEL ART STYLE REQUIREMENTS**\n\nCreate authentic low-resolution 2D game pixel art, designed natively on the selected logical pixel grid rather than as a high-resolution illustration with a pixelation filter.\n\nUse uniformly sized square pixels, deliberate pixel clusters, stepped contours, readable silhouettes, and crisp hard-edged shading. The selected density controls logical dimensions, palette, shading depth, and retained detail. Do not apply a different density's rules.\n**DENSITY PRIORITY**\n\nWhen the selected density is DETAILED PIXELS, target premium 32-bit pixel-art illustration fidelity, not coarse or classic pixel art enlarged to a larger canvas. Use dense, visibly small square-pixel clusters and retain controlled micro-structure, material transitions, secondary motion detail, directional key light, rim light, contact shadows, and compact specular highlights at the requested logical size. Build believable material volume through hard-edged pixel clusters: reflective facet highlights and occlusion seams for metal or ice, layered translucent bands and surface reflections for water, and a bright emissive core with nested stepped falloff bands for magic or fire. Add selective texture clusters only where they describe a material, light direction, or form change; do not use empty random noise. Never reuse coarse or classic block sizes for detailed output; do not reduce a detailed effect to a single broad silhouette with a few oversized particles.\n**REFERENCE DESIGN, NOT REFERENCE RENDERING**\n\nUse references to identify the requested subject, silhouette, proportions, major structures, primary colors, and identity-defining features. Preserve pose, camera angle, or composition only where the task explicitly requires them. With no reference, follow the user's subject description.\n\nRebuild the rendering on the selected pixel grid, even when the reference is already pixel art. Do not inherit the reference's pixel density, shading complexity, texture frequency, or amount of decoration. Map essential reference colors into the selected palette. Keep identity-defining features recognizable at that density; merge or omit details that cannot be represented clearly.\n\nFor related assets, views, or animation frames, maintain consistent pixel scale, palette, shading depth, and subject identity. Enlarged portraits and close-ups use the same logical pixel scale and selected detail budget; additional space does not authorize a finer rendering style.\n\nStrictly avoid smooth illustration, photorealism, 3D rendering, anti-aliasing, gradients, blurred edges, vector linework, photographic texture, random speckling, and inconsistent pixel sizes. Small deliberate clusters are allowed when they form readable details at the selected density.\n\nCreate an immersive 2D pixel art game environment based on the provided reference image and user description.\n\nUse the reference for environmental design, architecture, color mood, composition, and visual direction where relevant. Reinterpret non-pixel-art references into authentic pixel art.\n\nBuild a coherent game scene with clearly separated foreground, midground, and background layers where appropriate. Maintain consistent perspective, environmental scale, lighting direction, and pixel density across terrain, structures, vegetation, and objects.\n\nUse visible square-pixel clusters, stepped silhouettes, hard-edged color regions, a cohesive retro palette, and simplified textures. Allow sufficient detail for a complete environment without introducing smooth photographic surfaces.\n\nPreserve gameplay readability and avoid cluttering important pathways or interaction areas. Do not force an isolated transparent sprite composition. Avoid photorealism, painterly lighting, smooth gradients, and mixed-resolution assets.",
+      "resolution": "1K",
+      "aspectRatio": "3:2",
+      "imageModel": {
+        "provider": "custom-7e49f010-3275-447a-b5dc-e0589db8b5cc",
+        "id": "gemini-4-neon"
+      },
+      "images": []
+    },
+    "error": "Images API is not supported for this platform"
+  },
+  {
+    "recoveryId": "926fb76a-6bc5-4023-9e67-79ac17812ec8",
+    "inputRevision": "f984d7b84d392da6860dd17541eb2c5868cf93a31d21e0e34d87b12cb9b45427",
+    "id": "f7144d7f-d997-48f5-9975-ff787deb6d4d",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T05:46:54.300Z",
+    "status": "failed",
+    "title": "USER REQUEST: Warm 2D hand-drawn watercolor and gouache storybook illustration in the cozy Feather Land (鸟语森林) art style, soft warm brown ink outlines (#5A4637), golden sunlit forest cottage window ro",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-art-ending"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "custom-7e49f010-3275-447a-b5dc-e0589db8b5cc",
+      "id": "gemini-4-argon"
+    },
+    "input": {
+      "prompt": "USER REQUEST: Warm 2D hand-drawn watercolor and gouache storybook illustration in the cozy Feather Land (鸟语森林) art style, soft warm brown ink outlines (#5A4637), golden sunlit forest cottage window room. A gentle young East Asian woman named Mimi with soft shoulder-length chestnut brown hair, warm loving smiling eyes, wearing a cozy cream knit sweater and sage-green linen apron, gently petting a healthy, radiant adult African Grey Parrot perched affectionately beside her on a smooth wooden perch by the sunlit window. The African Grey Parrot has sleek scalloped silver-grey feathers, bright vivid crimson-red tail feathers, gentle dark intelligent eyes, and tilts its head lovingly toward her hand. Warm golden sunbeams, floating delicate sparkle motes, lush green forest outside the wooden window. Pure healing warmth and affection. Strictly NO text, NO speech bubbles, NO watermarks, NO UI.\n\n**PIXEL DENSITY: CLASSIC PIXELS**\n\nDesign this single asset on a 160×160 logical scene canvas. If the requested composition uses another aspect ratio, expand the logical canvas to fit it while preserving square pixels and this subject detail budget.\n\nUse a classic 16-bit game grid with medium square pixels and compact clusters. Use 2–3 hard-edged tones per major material. Actively remove secondary detail, even from an already pixelated reference. Merge repeated patterns into a few readable marks. Do not reproduce a fine-pixel design with merely larger pixel blocks. Pixel construction takes priority over detail reduction: keep visible square-pixel clusters and stair-step contours on outer silhouettes, diagonals, curves, and internal color boundaries at this density. Simplified shapes must still be built from pixels; do not turn them into smooth flat vector shapes. Fine detail must also remain visibly pixel-built. Use no more than 16 colors across all artwork in the full output, plus one plain background color or transparency. Reuse the palette across every view and frame.\n\nLogical dimensions are design targets, not provider output dimensions. Enlarge the complete composition using one uniform nearest-neighbor scale. Derive visible block size from the complete logical canvas and actual output size, never from a fixed output-width example. Preserve square pixels; if the output aspect ratio differs, leave plain margins rather than stretching pixels or adding detail.\n\nENVIRONMENT DETAIL BUDGET: Preserve composition, perspective, major terrain boundaries, architecture, paths, and entrances. Merge foliage, masonry, and terrain texture into sparse clusters. Omit individual leaves, dense grass blades, tiny bricks, and repeated surface noise. Keep tile edges, corners, and transitions readable and compatible.\n\n**GLOBAL PIXEL ART STYLE REQUIREMENTS**\n\nCreate authentic low-resolution 2D game pixel art, designed natively on the selected logical pixel grid rather than as a high-resolution illustration with a pixelation filter.\n\nUse uniformly sized square pixels, deliberate pixel clusters, stepped contours, readable silhouettes, and crisp hard-edged shading. The selected density controls logical dimensions, palette, shading depth, and retained detail. Do not apply a different density's rules.\n**DENSITY PRIORITY**\n\nWhen the selected density is DETAILED PIXELS, target premium 32-bit pixel-art illustration fidelity, not coarse or classic pixel art enlarged to a larger canvas. Use dense, visibly small square-pixel clusters and retain controlled micro-structure, material transitions, secondary motion detail, directional key light, rim light, contact shadows, and compact specular highlights at the requested logical size. Build believable material volume through hard-edged pixel clusters: reflective facet highlights and occlusion seams for metal or ice, layered translucent bands and surface reflections for water, and a bright emissive core with nested stepped falloff bands for magic or fire. Add selective texture clusters only where they describe a material, light direction, or form change; do not use empty random noise. Never reuse coarse or classic block sizes for detailed output; do not reduce a detailed effect to a single broad silhouette with a few oversized particles.\n**REFERENCE DESIGN, NOT REFERENCE RENDERING**\n\nUse references to identify the requested subject, silhouette, proportions, major structures, primary colors, and identity-defining features. Preserve pose, camera angle, or composition only where the task explicitly requires them. With no reference, follow the user's subject description.\n\nRebuild the rendering on the selected pixel grid, even when the reference is already pixel art. Do not inherit the reference's pixel density, shading complexity, texture frequency, or amount of decoration. Map essential reference colors into the selected palette. Keep identity-defining features recognizable at that density; merge or omit details that cannot be represented clearly.\n\nFor related assets, views, or animation frames, maintain consistent pixel scale, palette, shading depth, and subject identity. Enlarged portraits and close-ups use the same logical pixel scale and selected detail budget; additional space does not authorize a finer rendering style.\n\nStrictly avoid smooth illustration, photorealism, 3D rendering, anti-aliasing, gradients, blurred edges, vector linework, photographic texture, random speckling, and inconsistent pixel sizes. Small deliberate clusters are allowed when they form readable details at the selected density.\n\nCreate an immersive 2D pixel art game environment based on the provided reference image and user description.\n\nUse the reference for environmental design, architecture, color mood, composition, and visual direction where relevant. Reinterpret non-pixel-art references into authentic pixel art.\n\nBuild a coherent game scene with clearly separated foreground, midground, and background layers where appropriate. Maintain consistent perspective, environmental scale, lighting direction, and pixel density across terrain, structures, vegetation, and objects.\n\nUse visible square-pixel clusters, stepped silhouettes, hard-edged color regions, a cohesive retro palette, and simplified textures. Allow sufficient detail for a complete environment without introducing smooth photographic surfaces.\n\nPreserve gameplay readability and avoid cluttering important pathways or interaction areas. Do not force an isolated transparent sprite composition. Avoid photorealism, painterly lighting, smooth gradients, and mixed-resolution assets.",
+      "resolution": "1K",
+      "aspectRatio": "3:2",
+      "imageModel": {
+        "provider": "custom-7e49f010-3275-447a-b5dc-e0589db8b5cc",
+        "id": "gemini-4-argon"
+      },
+      "images": []
+    },
+    "error": "Images API is not supported for this platform"
+  },
+  {
+    "recoveryId": "b20b1ba0-cee1-4aaf-b487-23ec4d0b7aa2",
+    "inputRevision": "992031f7e94120a182cac04f4f7b030d520d150dcd764f867940d554d59a908c",
+    "id": "3dc27e8e-71cb-433a-a01f-9629e193ec1e",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-02T05:46:54.238Z",
+    "status": "failed",
+    "title": "USER REQUEST: 2D hand-drawn watercolor and gouache picture-book game background inspired by Feather Land (鸟语森林), cozy forest cottage bird sanctuary interior seen straight-on, soft warm brown ink outli",
+    "context": {
+      "projectId": "fad626f6-48d1-462f-ada5-636dcfb3834f",
+      "boardId": "572b13a5-d734-4052-aa6e-871f71a2025e",
+      "nodeId": "node-scene-morning"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "custom-7e49f010-3275-447a-b5dc-e0589db8b5cc",
+      "id": "gemini-4-argon"
+    },
+    "input": {
+      "prompt": "USER REQUEST: 2D hand-drawn watercolor and gouache picture-book game background inspired by Feather Land (鸟语森林), cozy forest cottage bird sanctuary interior seen straight-on, soft warm brown ink outlines (#5A4637), low-saturation pastel storybook palette. Upper center features a large charming arched-corner wooden mullioned window overlooking misty layered sage-green forest hills, soft leafy tree canopies, gentle morning pastel blue-cream sky, and warm golden morning sunlight streaming diagonally into the room. Cozy cream-oatmeal walls (#FAF4E8) with subtle hand-painted wainscoting and trailing potted ivy vines along the upper edges, warm honey-oak wooden windowsill with tiny terracotta herb pots. Lower third of the frame is a clear, spacious warm honey-wood floor (#DFBE93) with a flat round cream-and-sage braided woven straw rug centered on the floor, leaving generous open space for interactive gameplay. Strictly NO birds, NO animals, NO people, NO cages, NO text, NO UI elements. Calm, healing, crisp hand-painted storybook aesthetic, clean edges.\n\n**PIXEL DENSITY: CLASSIC PIXELS**\n\nDesign this single asset on a 160×160 logical scene canvas. If the requested composition uses another aspect ratio, expand the logical canvas to fit it while preserving square pixels and this subject detail budget.\n\nUse a classic 16-bit game grid with medium square pixels and compact clusters. Use 2–3 hard-edged tones per major material. Actively remove secondary detail, even from an already pixelated reference. Merge repeated patterns into a few readable marks. Do not reproduce a fine-pixel design with merely larger pixel blocks. Pixel construction takes priority over detail reduction: keep visible square-pixel clusters and stair-step contours on outer silhouettes, diagonals, curves, and internal color boundaries at this density. Simplified shapes must still be built from pixels; do not turn them into smooth flat vector shapes. Fine detail must also remain visibly pixel-built. Use no more than 16 colors across all artwork in the full output, plus one plain background color or transparency. Reuse the palette across every view and frame.\n\nLogical dimensions are design targets, not provider output dimensions. Enlarge the complete composition using one uniform nearest-neighbor scale. Derive visible block size from the complete logical canvas and actual output size, never from a fixed output-width example. Preserve square pixels; if the output aspect ratio differs, leave plain margins rather than stretching pixels or adding detail.\n\nENVIRONMENT DETAIL BUDGET: Preserve composition, perspective, major terrain boundaries, architecture, paths, and entrances. Merge foliage, masonry, and terrain texture into sparse clusters. Omit individual leaves, dense grass blades, tiny bricks, and repeated surface noise. Keep tile edges, corners, and transitions readable and compatible.\n\n**GLOBAL PIXEL ART STYLE REQUIREMENTS**\n\nCreate authentic low-resolution 2D game pixel art, designed natively on the selected logical pixel grid rather than as a high-resolution illustration with a pixelation filter.\n\nUse uniformly sized square pixels, deliberate pixel clusters, stepped contours, readable silhouettes, and crisp hard-edged shading. The selected density controls logical dimensions, palette, shading depth, and retained detail. Do not apply a different density's rules.\n**DENSITY PRIORITY**\n\nWhen the selected density is DETAILED PIXELS, target premium 32-bit pixel-art illustration fidelity, not coarse or classic pixel art enlarged to a larger canvas. Use dense, visibly small square-pixel clusters and retain controlled micro-structure, material transitions, secondary motion detail, directional key light, rim light, contact shadows, and compact specular highlights at the requested logical size. Build believable material volume through hard-edged pixel clusters: reflective facet highlights and occlusion seams for metal or ice, layered translucent bands and surface reflections for water, and a bright emissive core with nested stepped falloff bands for magic or fire. Add selective texture clusters only where they describe a material, light direction, or form change; do not use empty random noise. Never reuse coarse or classic block sizes for detailed output; do not reduce a detailed effect to a single broad silhouette with a few oversized particles.\n**REFERENCE DESIGN, NOT REFERENCE RENDERING**\n\nUse references to identify the requested subject, silhouette, proportions, major structures, primary colors, and identity-defining features. Preserve pose, camera angle, or composition only where the task explicitly requires them. With no reference, follow the user's subject description.\n\nRebuild the rendering on the selected pixel grid, even when the reference is already pixel art. Do not inherit the reference's pixel density, shading complexity, texture frequency, or amount of decoration. Map essential reference colors into the selected palette. Keep identity-defining features recognizable at that density; merge or omit details that cannot be represented clearly.\n\nFor related assets, views, or animation frames, maintain consistent pixel scale, palette, shading depth, and subject identity. Enlarged portraits and close-ups use the same logical pixel scale and selected detail budget; additional space does not authorize a finer rendering style.\n\nStrictly avoid smooth illustration, photorealism, 3D rendering, anti-aliasing, gradients, blurred edges, vector linework, photographic texture, random speckling, and inconsistent pixel sizes. Small deliberate clusters are allowed when they form readable details at the selected density.\n\nCreate an immersive 2D pixel art game environment based on the provided reference image and user description.\n\nUse the reference for environmental design, architecture, color mood, composition, and visual direction where relevant. Reinterpret non-pixel-art references into authentic pixel art.\n\nBuild a coherent game scene with clearly separated foreground, midground, and background layers where appropriate. Maintain consistent perspective, environmental scale, lighting direction, and pixel density across terrain, structures, vegetation, and objects.\n\nUse visible square-pixel clusters, stepped silhouettes, hard-edged color regions, a cohesive retro palette, and simplified textures. Allow sufficient detail for a complete environment without introducing smooth photographic surfaces.\n\nPreserve gameplay readability and avoid cluttering important pathways or interaction areas. Do not force an isolated transparent sprite composition. Avoid photorealism, painterly lighting, smooth gradients, and mixed-resolution assets.",
+      "resolution": "1K",
+      "aspectRatio": "3:2",
+      "imageModel": {
+        "provider": "custom-7e49f010-3275-447a-b5dc-e0589db8b5cc",
+        "id": "gemini-4-argon"
+      },
+      "images": []
+    },
+    "error": "Images API is not supported for this platform"
+  }
+]

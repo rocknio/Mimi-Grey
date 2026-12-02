@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "id": "levels-mimi-greybaby",
+  "title": "《蜜蜜与灰宝宝》十道疾病关卡配置与成长映射表",
+  "columns": [
+    { "id": "level", "title": "关卡", "type": "number", "width": 80 },
+    { "id": "title", "title": "关卡名称", "type": "text", "width": 200 },
+    { "id": "disease", "title": "对应常见病", "type": "text", "width": 140 },
+    { "id": "story", "title": "关卡剧情与病症", "type": "text", "width": 280 },
+    { "id": "correctOption", "title": "正确操作", "type": "text", "width": 260 },
+    { "id": "wrongOption1", "title": "错误操作 A", "type": "text", "width": 220 },
+    { "id": "wrongOption2", "title": "错误操作 B", "type": "text", "width": 220 },
+    { "id": "passFeedback", "title": "通关反馈", "type": "text", "width": 220 },
+    { "id": "mimiThanks", "title": "蜜蜜感谢语", "type": "text", "width": 260 },
+    { "id": "mimiEncourage", "title": "失败鼓励语", "type": "text", "width": 260 },
+    { "id": "scienceTip", "title": "错误科普提示", "type": "text", "width": 280 },
+    { "id": "growthReward", "title": "外观升级与解锁摆件", "type": "text", "width": 240 }
+  ],
+  "rows": [
+    {
+      "id": "lv1",
+      "cells": {
+        "level": 1,
+        "title": "守护雏鸟·治愈嗉囊炎",
+        "disease": "嗉囊炎",
+        "story": "刚出生不久的灰宝宝食欲变差，嗉囊鼓鼓胀胀、积食发酵，偶尔轻微呕吐、精神蔫蔫的。",
+        "correctOption": "暂停乱喂食、及时保温静养，科学冲洗护理加专用抑菌药物",
+        "wrongOption1": "强行喂食大量粮食，让小鸟吃饱恢复体力",
+        "wrongOption2": "直接喂人用肠胃药快速消炎",
+        "passFeedback": "灰宝宝肠胃恢复，主动进食，元气满满！",
+        "mimiThanks": "谢谢你帮灰宝宝止住了难受，它终于肯吃东西啦，你真懂怎么照顾小宝宝！",
+        "mimiEncourage": "没关系没关系，我们再想想别的办法，灰宝宝还要靠你一起照顾呢！",
+        "scienceTip": "强行喂食会加重嗉囊负担；人用肠胃药对鹦鹉有毒，不能乱用。",
+        "growthReward": "绒毛蓬松、小肚子平复｜解锁「恒温小暖灯」"
+      }
+    },
+    {
+      "id": "lv2",
+      "cells": {
+        "level": 2,
+        "title": "洁净羽毛·根除疥螨鳞皮病",
+        "disease": "疥螨鳞皮病",
+        "story": "灰宝宝的嘴巴、脚爪长出白色结痂硬皮，有点瘙痒，经常挠自己，羽毛黯淡无光。",
+        "correctOption": "专用鸟类驱虫护理，彻底消毒鸟笼栖杆",
+        "wrongOption1": "用家用杀虫喷雾喷洒小鸟身体除螨",
+        "wrongOption2": "用手强行抠掉表面结痂",
+        "passFeedback": "螨虫彻底清除，灰宝宝羽毛顺滑干净！",
+        "mimiThanks": "你把灰宝宝的小脚丫和小嘴都照顾好了，它现在不再痒痒啦，多亏有你！",
+        "mimiEncourage": "别灰心，我们慢慢来，一定能帮灰宝宝把小疙瘩弄干净的！",
+        "scienceTip": "家用杀虫喷雾会让鹦鹉中毒；硬抠结痂会弄伤皮肤，造成二次感染。",
+        "growthReward": "喙与脚爪洁净光润、浅灰绒羽舒展｜解锁「天然苹果木栖杆」"
+      }
+    },
+    {
+      "id": "lv3",
+      "cells": {
+        "level": 3,
+        "title": "防护守护·抵御鹦鹉热",
+        "disease": "鹦鹉热（衣原体）",
+        "story": "灰宝宝精神萎靡、呼吸不畅，排泄异常，疑似感染衣原体鹦鹉热。",
+        "correctOption": "立刻隔离静养，使用鸟类专用合规药物疗程治疗",
+        "wrongOption1": "放任不管，开窗吹风自愈",
+        "wrongOption2": "喂人类感冒药缓解症状",
+        "passFeedback": "病毒彻底清除，灰宝宝呼吸顺畅，恢复活力！",
+        "mimiThanks": "你及时把灰宝宝保护起来，它终于不喘啦，谢谢你守住了我的小宝贝！",
+        "mimiEncourage": "不要紧，我们重新选一次，灰宝宝会好起来的，再试试好不好？",
+        "scienceTip": "鹦鹉热无法自愈，拖延会加重病情；人用感冒药对鹦鹉有剧毒。",
+        "growthReward": "体型微长、呼吸平稳、胸羽齐整｜解锁「清新空气绿植盆栽」"
+      }
+    },
+    {
+      "id": "lv4",
+      "cells": {
+        "level": 4,
+        "title": "口腔养护·治愈念珠菌真菌病",
+        "disease": "念珠菌真菌病",
+        "story": "灰宝宝口腔出现白斑、轻微流口水，不愿意进食，免疫力大幅下降。",
+        "correctOption": "改善笼舍干燥通风，使用专用抗真菌药物护理",
+        "wrongOption1": "多喂水冲刷口腔即可痊愈",
+        "wrongOption2": "喂食甜食、水果滋养身体",
+        "passFeedback": "真菌感染痊愈，小鸟主动啄食、状态稳定！",
+        "mimiThanks": "灰宝宝嘴里的白斑消下去了，又能开心啄谷子了，你的办法真管用！",
+        "mimiEncourage": "别着急，咱们换个方式照顾它，一定能把白斑治好的！",
+        "scienceTip": "清水无法杀灭真菌；甜食会滋生更多真菌，加重口腔感染。",
+        "growthReward": "眼神清亮有神、爱主动啄食｜解锁「手绘陶瓷食盆与清水碗」"
+      }
+    },
+    {
+      "id": "lv5",
+      "cells": {
+        "level": 5,
+        "title": "科学饮食·改善脂肪肝肥胖症",
+        "disease": "脂肪肝肥胖症",
+        "story": "长期喂食瓜子油料粮食，灰宝宝体态肥胖、精神慵懒，出现肝脏负担过重问题。",
+        "correctOption": "调整食谱，减少高脂种子，搭配蔬菜谷物、增加活动",
+        "wrongOption1": "继续多喂瓜子零食，哄小鸟开心",
+        "wrongOption2": "快速节食断食，帮助减肥",
+        "passFeedback": "体态恢复健康，肝脏状态好转，活泼爱动！",
+        "mimiThanks": "现在灰宝宝蹦来蹦去轻快多啦，谢谢你帮它吃出健康身体！",
+        "mimiEncourage": "没关系，我们再调整一下食谱，慢慢就能让灰宝宝变健康！",
+        "scienceTip": "瓜子等高脂种子会加重脂肪肝；断食节食会损伤鹦鹉肝脏和肠胃。",
+        "growthReward": "体型匀称轻快、爱在小窝蹦跳｜解锁「彩色蔬果串挂饰」"
+      }
+    },
+    {
+      "id": "lv6",
+      "cells": {
+        "level": 6,
+        "title": "健康筛查·防范喙羽症PBFD",
+        "disease": "喙羽症（PBFD）",
+        "story": "灰宝宝出现羽毛脱落、羽毛杂乱畸形，免疫力极低，存在病毒感染风险。",
+        "correctOption": "隔离养护、专业筛查，精细化静养护理，杜绝交叉感染",
+        "wrongOption1": "修剪掉坏羽毛即可恢复",
+        "wrongOption2": "和其他宠物近距离混养",
+        "passFeedback": "病毒风险解除，羽毛慢慢新生，体质稳步提升！",
+        "mimiThanks": "灰宝宝长出新绒毛啦，谢谢你细心排查风险，把它护得好好的！",
+        "mimiEncourage": "别难过，我们再检查看看，好好照顾灰宝宝，它会慢慢好起来的！",
+        "scienceTip": "修剪坏羽毛无法根治病毒；混养会造成病毒交叉传染。",
+        "growthReward": "翼羽浮现浅银鳞片状羽纹｜解锁「窗边日光小风铃」"
+      }
+    },
+    {
+      "id": "lv7",
+      "cells": {
+        "level": 7,
+        "title": "呼吸净化·根治气囊螨",
+        "disease": "气囊螨",
+        "story": "灰宝宝呼吸有轻微咔哒声，偶尔张嘴喘气，尾羽随呼吸摆动，环境粉尘导致气囊螨滋生。",
+        "correctOption": "改善通风、清理笼舍粉尘，专用驱虫护理治疗",
+        "wrongOption1": "密闭鸟笼保暖，减少通风",
+        "wrongOption2": "频繁抓握小鸟，安抚情绪",
+        "passFeedback": "呼吸彻底通畅，摆脱咳喘困扰！",
+        "mimiThanks": "现在灰宝宝呼吸清清爽爽，再也不咔咔喘气了，真的太谢谢你！",
+        "mimiEncourage": "我们再试一次，把笼子打扫干净，灰宝宝就不会难受啦！",
+        "scienceTip": "密闭环境会堆积粉尘，加重呼吸道螨虫；频繁抓握会让鹦鹉应激，呼吸困难加剧。",
+        "growthReward": "尾羽显现柔和珊瑚红、胸膛挺拔｜解锁「窗台微风小纱帘」"
+      }
+    },
+    {
+      "id": "lv8",
+      "cells": {
+        "level": 8,
+        "title": "饮食调控·治愈痛风肾病",
+        "disease": "痛风肾病",
+        "story": "饮水不足、饮食不当，灰宝宝出现尿酸沉积，轻微关节不适、代谢紊乱。",
+        "correctOption": "充足洁净饮水，调整低蛋白饮食，专业护肾调理",
+        "wrongOption1": "大量喂食高蛋白粮食补身体",
+        "wrongOption2": "忽略症状，等待自行恢复",
+        "passFeedback": "代谢恢复正常，肾脏健康，彻底痊愈！",
+        "mimiThanks": "灰宝宝的小关节不疼啦，又能站在栖杆上跳来跳去，你帮了大忙！",
+        "mimiEncourage": "别灰心，我们调整饮食、多给它准备清水，慢慢就能养好肾脏！",
+        "scienceTip": "高蛋白食物会加重尿酸沉积；痛风肾病无法自行恢复，拖延会损伤脏器。",
+        "growthReward": "爪步稳健有力、优雅站立高枝｜解锁「流动山泉小饮水器」"
+      }
+    },
+    {
+      "id": "lv9",
+      "cells": {
+        "level": 9,
+        "title": "心灵治愈·改善啄羽拔羽症",
+        "disease": "啄羽拔羽症",
+        "story": "灰宝宝经常啄自己的羽毛，局部羽毛稀疏，情绪焦躁、无聊压抑。",
+        "correctOption": "排查皮肤健康，增加玩具互动、光照陪伴，安抚情绪",
+        "wrongOption1": "打骂制止小鸟啄羽行为",
+        "wrongOption2": "给小鸟套束缚装备强制禁止",
+        "passFeedback": "情绪治愈，不再啄羽，羽毛逐渐丰盈漂亮！",
+        "mimiThanks": "灰宝宝不再咬自己羽毛啦，它心情好多了，谢谢你懂它的小情绪！",
+        "mimiEncourage": "没关系，我们多陪陪它，给它玩玩具，灰宝宝就不会烦闷啦！",
+        "scienceTip": "打骂会加重鹦鹉焦虑；束缚装备会造成外伤，加剧情绪问题。",
+        "growthReward": "全身羽衣丰盈蓬松、开心歪头卖萌｜解锁「手编原木彩珠秋千玩具」"
+      }
+    },
+    {
+      "id": "lv10",
+      "cells": {
+        "level": 10,
+        "title": "肠胃修护·解决PDD胃扩张病",
+        "disease": "PDD胃扩张病",
+        "story": "灰宝宝持续消瘦、偶尔反流积食，肠胃消化停滞，体质虚弱。",
+        "correctOption": "喂食易消化粮食，抗炎护胃、减少应激静养养护",
+        "wrongOption1": "大量投喂硬粮补充营养",
+        "wrongOption2": "频繁挪动鸟笼、打扰小鸟休息",
+        "passFeedback": "肠胃功能完全修复，身体彻底康复！",
+        "mimiThanks": "灰宝宝终于长胖一点、有精神了，谢谢你陪我一路把它治好！",
+        "mimiEncourage": "别放弃，我们让灰宝宝安安静静养肠胃，慢慢就能恢复体力啦！",
+        "scienceTip": "硬粮会加重肠胃停滞；频繁打扰会让鹦鹉应激，阻碍肠胃恢复。",
+        "growthReward": "成年羽衣油亮、尾羽鲜红｜解锁「金色纪念相框」与终极彩蛋结局"
+      }
+    }
+  ]
+}

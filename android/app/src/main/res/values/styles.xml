@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MimiGreyBaby" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/warm_oat</item>
+        <item name="android:statusBarColor">@color/warm_oat</item>
+        <item name="android:navigationBarColor">@color/warm_oat</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <color name="warm_oat">#FAF4E8</color>
+</resources>

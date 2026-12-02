@@ -1,0 +1,24 @@
+# Dependencies & Web build output
+node_modules/
+dist/
+.vite/
+
+# OhMyGame local workspace cache & references
+.ohmygame/
+
+# Android local SDK path, Gradle cache & intermediate builds
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+android/app/src/main/assets/www/
+*.jks
+*.keystore
+
+# Local env, secrets & OS files
+.env
+.env.*
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "nodes": [
+    {
+      "id": "group-design-core",
+      "type": "group",
+      "data": {
+        "name": "蜜蜜与灰宝宝 · 治愈养成设计方案"
+      },
+      "title": "设计方案核心区",
+      "description": "《蜜蜜与灰宝宝》主设计文档、视觉与 UI 交互复刻要点以及 10 道疾病关卡完整配置表。"
+    },
+    {
+      "id": "node-gdd-main",
+      "type": "document",
+      "data": {
+        "documentId": "gdd-mimi-greybaby"
+      },
+      "parentId": "group-design-core",
+      "title": "主设计文档：《蜜蜜与灰宝宝》",
+      "description": "融合《鸟语森林》手绘绘本画风、极简悬浮 UI 与陪伴式轻养成的完整游戏设计方案。"
+    },
+    {
+      "id": "node-style-guide",
+      "type": "text",
+      "data": {
+        "text": "【画面质感】2D 手绘水彩绘本风、暖棕细描边(#5A4637)、低饱和燕麦纸底(#FAF4E8)与森系绿(#7FA97B)；静画场景 + 小鸟鲜活动作。\n【UI 交互】85%+ 视野留给小窝；左上轻量成长胶囊、右上天气/白噪音/手账/隐藏UI圆钮、底部浮岛工具栏（喂食/轻抚/布置/闯关）；诊疗浮卡不黑屏。\n【零挫败情感闭环】11 阶段可视化成长 + 每关解锁小窝摆件 + 选错 3 秒温柔鼓励与科普 + 10 关圆满解锁灰宝宝清脆语音彩蛋《蜜蜜是世界上最漂亮的妈妈！》。",
+        "instruction": ""
+      },
+      "parentId": "group-design-core",
+      "title": "《鸟语森林》风格复刻要点",
+      "description": "画面、色彩与 UI 交互复刻的核心设计准则速查卡。"
+    },
+    {
+      "id": "node-levels-table",
+      "type": "table",
+      "data": {
+        "tableId": "levels-mimi-greybaby"
+      },
+      "parentId": "group-design-core",
+      "title": "十道疾病关卡配置与成长映射表",
+      "description": "100% 保留原文案 10 种鹦鹉常见病、剧情、选项、蜜蜜感谢/鼓励语、科普提示与解锁摆件映射。"
+    },
+    {
+      "id": "group-sanctuary-scenes",
+      "type": "group",
+      "data": {
+        "name": "《鸟语森林》风复刻场景与结局插画（生产资产）"
+      },
+      "title": "复刻场景生产资产区",
+      "description": "对标《鸟语森林》（Feather Land）2D 手绘水彩绘本风格的 5 时段同构图栖息地背景、清晨微动氛围视频与终极彩蛋同框插画。"
+    },
+    {
+      "id": "node-scene-morning",
+      "type": "image",
+      "data": {
+        "prompt": "2D hand-drawn watercolor and gouache picture-book game background inspired by Feather Land (鸟语森林), cozy forest cottage bird sanctuary interior seen straight-on, soft warm brown ink outlines (#5A4637), low-saturation pastel storybook palette. Upper center features a large charming arched-corner wooden mullioned window overlooking misty layered sage-green forest hills, soft leafy tree canopies, gentle morning pastel blue-cream sky, and warm golden morning sunlight streaming diagonally into the room. Cozy cream-oatmeal walls (#FAF4E8) with subtle hand-painted wainscoting and trailing potted ivy vines along the upper edges, warm honey-oak wooden windowsill with tiny terracotta herb pots. Lower third of the frame is a clear, spacious warm honey-wood floor (#DFBE93) with a flat round cream-and-sage braided woven straw rug centered on the floor, leaving generous open space for interactive gameplay. Strictly NO birds, NO animals, NO people, NO cages, NO text, NO UI elements. Calm, healing, crisp hand-painted storybook aesthetic, clean edges.",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [],
+        "assetId": "b87d8a50-b399-4cff-a816-668d14e6d020"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 栖息地主场景（清晨微光）",
+      "description": "对标《鸟语森林》的 2D 手绘水彩林间木屋窗边小窝基准图（空场景，无鸟无人无文字，底部留出宽敞木地板与编织地毯作为灰宝宝活动与喂食区）。"
+    },
+    {
+      "id": "node-scene-afternoon",
+      "type": "image",
+      "data": {
+        "prompt": "Keep the exact same room architecture, wooden window frame, potted plants, honey-wood floor, round braided rug, and 2D hand-drawn watercolor storybook style as the reference image, changing only the time of day and lighting to a bright, clear early afternoon. Outside the window: crisp sky blue with soft fluffy white clouds, vibrant sunlit sage and emerald forest hills. Inside the room: brighter cheerful warm natural daylight, gentle dappled leaf shadows dancing on the cream wall and honey-wood floor. Strictly NO birds, NO animals, NO people, NO text, NO UI.",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "node-scene-morning"
+          }
+        ],
+        "assetId": "c8781eed-43eb-4fc0-8cd8-c42df01bd801"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 栖息地场景（林间午后）",
+      "description": "以清晨主场景为构图参考生成的午后晴朗变体，保持房间建筑、窗户与木地板地毯位置完全一致，光影转为明媚清爽午后。"
+    },
+    {
+      "id": "node-scene-rain",
+      "type": "image",
+      "data": {
+        "prompt": "Keep the exact same room architecture, wooden window frame, potted plants, honey-wood floor, round braided rug, and 2D hand-drawn watercolor storybook style as the reference image, changing only the weather and lighting to a cozy rainy afternoon. Outside the window: soft silver-blue overcast sky, misty muted slate-green forest hills, delicate hand-painted rain streaks and tiny glistening rain droplets on the window glass. Inside the room: calm diffused cool-warm ambient light, cozy dry wood interior shelter feeling, no harsh sunbeams. Strictly NO birds, NO animals, NO people, NO text, NO UI.",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "node-scene-morning"
+          }
+        ],
+        "assetId": "342b177b-bf39-4655-883d-2722df7f64f4"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 栖息地场景（窗外细雨）",
+      "description": "以清晨主场景为构图参考生成的细雨绵绵变体，窗外朦胧细雨与蓝灰树影，室内保持温暖干爽的木屋包裹感。"
+    },
+    {
+      "id": "node-scene-sunset",
+      "type": "image",
+      "data": {
+        "prompt": "Keep the exact same room architecture, wooden window frame, potted plants, honey-wood floor, round braided rug, and 2D hand-drawn watercolor storybook style as the reference image, changing only the time of day and lighting to a warm golden sunset dusk. Outside the window: glowing apricot-peach and rose-gold evening sky, low warm sun behind silhouette forest hills. Inside the room: long rich amber-honey sunset rays spilling diagonally across the cream walls, wooden floor, and woven rug with tender warm shadows. Strictly NO birds, NO animals, NO people, NO text, NO UI.",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "node-scene-morning"
+          }
+        ],
+        "assetId": "969b80fc-242d-40e8-88ee-6013d4c63b08"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 栖息地场景（落日黄昏）",
+      "description": "以清晨主场景为构图参考生成的暖橘黄昏变体，窗外晚霞与金橘斜阳洒满编织地毯与木地板。"
+    },
+    {
+      "id": "node-scene-night",
+      "type": "image",
+      "data": {
+        "prompt": "Keep the exact same room architecture, wooden window frame, potted plants, honey-wood floor, round braided rug, and 2D hand-drawn watercolor storybook style as the reference image, changing only the time of day and lighting to a peaceful starry night. Outside the window: deep muted indigo-blue night sky with a soft glowing cream crescent moon, delicate twinkling stars, and dark tranquil pine forest silhouettes. Inside the room: quiet cozy dim twilight bathed in a gentle warm amber-candlelight glow so the woven rug and wooden floor remain inviting and clearly legible. Strictly NO birds, NO animals, NO people, NO text, NO UI.",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "node-scene-morning"
+          }
+        ],
+        "assetId": "776ecb3e-1c32-416d-a8e4-b5bb20c2f09a"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 栖息地场景（静谧星夜）",
+      "description": "以清晨主场景为构图参考生成的星夜微光变体，窗外弯月繁星，室内柔和暖光静谧安眠。"
+    },
+    {
+      "id": "node-video-morning",
+      "type": "video",
+      "data": {
+        "prompt": "Completely locked static camera, zero camera pan, zero zoom, zero tilt, seamless tranquil ambient animation of the reference 2D watercolor storybook cottage room. Only very gentle subtle environmental motion: green forest tree canopies and ivy leaves outside the window swaying softly in a light morning breeze, delicate golden sunlight dust motes floating lazily through the diagonal sunbeams, soft warm light shimmer on the wooden floor. Keep the room walls, window frame, floor, and braided rug completely steady and still. Strictly NO birds, NO animals, NO people appearing.",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "720p",
+        "aspectRatio": "16:9",
+        "duration": 6,
+        "references": [
+          {
+            "type": "node",
+            "nodeId": "node-scene-morning"
+          }
+        ],
+        "referenceMode": "reference"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 栖息地微动氛围视频（清晨微风与光斑）",
+      "description": "基于清晨主场景生成的固定镜头微动循环氛围视频：仅窗外树叶微晃、浮尘光斑缓动，摄像头完全静止，无缝铺设于前景交互层下方。"
+    },
+    {
+      "id": "node-art-ending",
+      "type": "image",
+      "data": {
+        "prompt": "Warm 2D hand-drawn watercolor and gouache storybook illustration in the cozy Feather Land (鸟语森林) art style, soft warm brown ink outlines (#5A4637), golden sunlit forest cottage window room. A gentle young East Asian woman named Mimi with soft shoulder-length chestnut brown hair, warm loving smiling eyes, wearing a cozy cream knit sweater and sage-green linen apron, gently petting a healthy, radiant adult African Grey Parrot perched affectionately beside her on a smooth wooden perch by the sunlit window. The African Grey Parrot has sleek scalloped silver-grey feathers, bright vivid crimson-red tail feathers, gentle dark intelligent eyes, and tilts its head lovingly toward her hand. Warm golden sunbeams, floating delicate sparkle motes, lush green forest outside the wooden window. Pure healing warmth and affection. Strictly NO text, NO speech bubbles, NO watermarks, NO UI.",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [],
+        "assetId": "d81b31fa-60e8-4a00-a161-f4cb3129a50f"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 终极彩蛋结局插画（蜜蜜与成年灰宝宝）",
+      "description": "通关第 10 关后展示的温馨手绘同框插画：阳光森林窗边，温柔的蜜蜜轻抚羽毛油亮、尾羽鲜红的成年非洲灰鹦鹉灰宝宝（无文字）。"
+    },
+    {
+      "id": "node-art-mimi-avatar",
+      "type": "image",
+      "data": {
+        "prompt": "Warm 2D anime storybook portrait avatar of the EXACT same young woman Mimi from the reference image: voluminous dark chestnut-brown curly wavy hair, large bright warm brown eyes, gentle sweet smile, soft rosy blush, thin gold hoop earrings, off-shoulder cream linen top with dark charcoal botanical floral print. Centered head-and-shoulders solo portrait facing slightly right, against a soft sunlit warm cream-and-sage forest window bokeh background. Keep the EXACT same clean 2D anime illustration style, shading, and warm dark-brown ink linework as the reference image. Strictly solo portrait of Mimi ONLY: NO parrot, NO birds, NO hands, NO text, NO borders, NO watermarks, NO UI.",
+        "presetId": "free",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "1:1",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "node-ref-user-mimi-greybaby"
+          }
+        ],
+        "assetId": "bb7745e2-b047-4682-a9cb-eb1c6200b532"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 蜜蜜头像（对话与引导立绘）",
+      "description": "基于用户提供参考图中的蜜蜜形象（深棕大波浪卷发、大圆耳环、暖甜微笑、灰白花纹一字肩上衣）生成的纯净 1:1 人物头像立绘。"
+    },
+    {
+      "id": "node-ref-user-mimi-greybaby",
+      "type": "asset",
+      "data": {
+        "assetId": "asset-user-ref-mimi-greybaby",
+        "mediaType": "image"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "用户指定基准图 · 蜜蜜与非洲灰鹦鹉（结局同框原图）",
+      "description": "用户上传指定的蜜蜜与非洲灰鹦鹉形象基准图（已裁去外白框与水印），直接用作通关结局同框插画，并作为提取蜜蜜头像与灰鹦鹉游戏精灵的唯一参考源。"
+    },
+    {
+      "id": "node-sprite-greybaby-adult",
+      "type": "image",
+      "data": {
+        "prompt": "Isolated 2D game character sprite of the EXACT same African Grey Parrot from the reference image, standing full-body on two grey parrot feet in side-three-quarter profile facing right. Keep the EXACT same anime hand-drawn illustration style, clean dark brown-black ink outlines, layered scalloped silver-grey neck and breast feathers, smooth soft-grey folded wing with dark charcoal primary wingtips, bright pure white facial eye patch, glossy black curved parrot beak, adorable round dark eye with tiny white highlight, and vibrant crimson-red tail feathers. Full bird visible from crown to toes and tail tip with comfortable margin around edges. Placed alone on a completely flat, solid, uniform bright chroma-key neon green background (#00FF00) with ZERO shadows, ZERO floor, ZERO perch, ZERO plants, ZERO human hands, ZERO gradients, ZERO lighting tint on the background, NO text, NO UI.",
+        "presetId": "free",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "1:1",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "node-ref-user-mimi-greybaby"
+          }
+        ],
+        "assetId": "61c46f93-833f-4a7f-9445-b8a52993078d"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 灰鹦鹉完整角色精灵（成鸟态 · 纯绿幕）",
+      "description": "严格复刻用户参考图中非洲灰鹦鹉的画风与外形（浅灰鳞纹羽衣、白色面颊、黑弯喙、乌亮圆眼、黑灰翼尖、鲜红尾羽、双爪站立），置于纯净无阴影亮绿背景上以便精准抠出透明精灵。"
+    },
+    {
+      "id": "node-sprite-greybaby-chick",
+      "type": "image",
+      "data": {
+        "prompt": "Isolated 2D game character sprite of a cute baby fledgling version of the EXACT same African Grey Parrot from the reference image, standing full-body on two small grey feet in side-three-quarter profile facing right. Keep the EXACT same anime hand-drawn illustration style and clean dark ink outlines as the reference image, but younger, rounder, fluffier baby proportions: soft puffy pale-grey downy feathers with tiny fluffy head tufts, slightly larger bright round dark eyes with white sparkle, pale white eye patch, smaller cute black curved baby beak, plump round tummy, and short soft grey-coral fledgling tail. Full baby bird visible from head tuft to toes with comfortable margin around edges. Placed alone on a completely flat, solid, uniform bright chroma-key neon green background (#00FF00) with ZERO shadows, ZERO floor, ZERO perch, ZERO plants, ZERO human hands, ZERO gradients, NO text, NO UI.",
+        "presetId": "free",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "1:1",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "node-ref-user-mimi-greybaby"
+          }
+        ],
+        "assetId": "632d2efc-9094-4f06-ad13-946fd6baeabf"
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · 灰鹦鹉幼雏角色精灵（初生绒球态 · 纯绿幕）",
+      "description": "同用户参考图非洲灰鹦鹉同一画风的幼雏版本（圆润蓬松浅灰绒毛、更大更萌的黑圆眼、短萌尾羽），用于破壳与成长前期的可视化过渡。"
+    }
+  ],
+  "edges": [],
+  "id": "572b13a5-d734-4052-aa6e-871f71a2025e"
+}
