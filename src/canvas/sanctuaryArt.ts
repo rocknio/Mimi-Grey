@@ -206,6 +206,13 @@ export function drawRoundedRect(
  * Cover-fit helper for drawing full-bleed hand-drawn sanctuary backdrops while keeping
  * the focal window and braided floor rug centered nicely on both wide and portrait screens.
  */
+/**
+ * Draw the illustrated room adapted to the current frame:
+ *  · landscape / tablet  → classic "cover": the whole room fills the frame
+ *  · portrait phone      → the same cover fit, but the crop window is kept on the
+ *    room's centre (window + rug) and biased so Grey Baby's walking line stays on
+ *    the rug; the painted lighting always fills the frame edge to edge.
+ */
 function drawCoverImage(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
@@ -219,14 +226,21 @@ function drawCoverImage(
   const drawW = iw * scale;
   const drawH = ih * scale;
   const drawX = (w - drawW) / 2;
-  // Bias slightly toward showing the cozy braided rug & floor nicely on tall screens
-  const drawY = (h - drawH) * 0.56;
+
+  // How much of the painting is horizontally hidden by the crop (0 = none, 1 = all).
+  // On tall phones we slide slightly toward the room centre so the window and the
+  // braided rug stay visible instead of the far left / right walls.
+  const cropRatio = Math.min(1, Math.max(0, 1 - w / drawW));
+  const verticalBias = 0.56 - cropRatio * 0.1;
+  const drawY = (h - drawH) * verticalBias;
+
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(img, drawX, drawY, drawW, drawH);
   ctx.restore();
+
   return { drawX, drawY, drawW, drawH };
 }
 
@@ -269,19 +283,7 @@ export function drawIllustratedSanctuaryBackdrop(
   drawRoundedRect(ctx, winX, winY, winW, winH, Math.min(winW, winH) * 0.22);
   ctx.clip();
 
-  if (weather === 'rain') {
-    // Soft live diagonal rain outside the window panes
-    ctx.strokeStyle = 'rgba(232, 244, 252, 0.52)';
-    ctx.lineWidth = 1.4;
-    for (let i = 0; i < 46; i++) {
-      const rx = winX + ((i * 59 + time * 42) % winW);
-      const ry = winY + ((i * 41 + time * 235) % winH);
-      ctx.beginPath();
-      ctx.moveTo(rx, ry);
-      ctx.lineTo(rx - 7, ry + 20);
-      ctx.stroke();
-    }
-  } else if (weather === 'night') {
+  if (weather === 'night') {
     // Gentle twinkling starlight sparkles in the night sky
     for (let i = 0; i < 16; i++) {
       const sx = winX + ((i * 67 + 19) % 100) * 0.01 * winW;
@@ -292,7 +294,7 @@ export function drawIllustratedSanctuaryBackdrop(
       ctx.arc(sx, sy, 1.2 + (i % 2) * 0.7, 0, Math.PI * 2);
       ctx.fill();
     }
-  } else {
+  } else if (weather !== 'rain') {
     // Distant tiny birds gently gliding past the sunlit forest window
     const birdCycle = (time * 0.068) % 1;
     const bx = winX - 24 + birdCycle * (winW + 48);
@@ -1464,17 +1466,26 @@ function drawIllustratedGreyBaby(
   const srcFrameH = activeStrip ? activeStrip.naturalHeight : idleImg.naturalHeight;
   const srcX = activeStrip ? frameIndex * srcFrameW : 0;
 
-  // Fly frames have wider wingspan inside the 512x512 cell so boost slightly to keep torso scale identical
+  // Every strip is normalised so the bird reads at the same size as the idle sprite:
+  // the walk art sits lower in its 512 cell (short legs), and the fly art is compact
+  // (wings out) — both are compensated here so Grey Baby never changes size between
+  // standing, walking, eating and flying.
   const stripSizeBoost =
     stripKind === 'fly'
       ? isChickSprite
-        ? 1.18
-        : 1.24
+        ? 1.32
+        : 1.36
       : stripKind === 'eat'
-        ? 1.05
+        ? isChickSprite
+          ? 1.08
+          : 1.11
         : stripKind === 'walk'
-          ? 1.04
-          : 1.0;
+          ? isChickSprite
+            ? 0.86
+            : 1.07
+          : isChickSprite
+            ? 0.84
+            : 0.8;
   const drawH = baseSize * 1.48 * spriteScale * stripSizeBoost;
   const drawW = drawH * (srcFrameW / srcFrameH);
 
@@ -1833,795 +1844,21 @@ export function drawParticle(ctx: CanvasRenderingContext2D, p: FloatingParticle)
   ctx.restore();
 }
 
+
 // =============================================================================
-// Interactive Sanctuary Habitat Fixtures:
-// 1) Wooden Perch Stand (站架)
-// 2) Aerial Hanging Swing with pendulum physics (空中秋千)
-// 3) Cozy Open-Door Birdcage with Food & Water Bowls (鸟笼 + 吃食/喝水)
+// Habitat fixtures now live in a dedicated module:
+//   faux branch tree + hidden vine swing + luxury hanging birdcage + perch stand
+// Re-exported here so existing imports keep working.
 // =============================================================================
 
-export interface SanctuaryFixtureLayout {
-  stand: {
-    baseX: number;
-    baseY: number;
-    perchX: number; // pixel center of T-bar perch
-    perchY: number; // pixel top surface of T-bar where bird feet land
-    barHalfW: number;
-    hitRect: { x: number; y: number; w: number; h: number };
-  };
-  swing: {
-    anchorX: number;
-    anchorY: number;
-    ropeLen: number;
-    barHalfW: number;
-    barX: number; // dynamic rotated center X
-    barY: number; // dynamic rotated center Y (where bird feet land)
-    angle: number;
-    hitRadius: number;
-  };
-  cage: {
-    cx: number;
-    baseY: number;
-    w: number;
-    h: number;
-    floorY: number; // inner tray floor where bowls & bird sit
-    doorCenterX: number;
-    doorCenterY: number;
-    foodBowlX: number;
-    foodBowlY: number;
-    waterBowlX: number;
-    waterBowlY: number;
-    eatStandX: number;
-    drinkStandX: number;
-    bowlHitRadius: number;
-    hitRect: { x: number; y: number; w: number; h: number };
-  };
-}
-
-/**
- * Compute responsive pixel geometry for the Perch Stand, Aerial Swing, and Birdcage
- * so they integrate harmoniously into the arched window cottage on both desktop (16:9)
- * and narrow mobile (9:16) frames without clipping or crowding the center rug.
- */
-export function getSanctuaryFixtureLayout(
-  w: number,
-  h: number,
-  swingAngle: number
-): SanctuaryFixtureLayout {
-  const unit = Math.min(w, h);
-  const isCompact = w < 640;
-
-  // 1. Perch Stand (站架) — left mid-floor beside the braided rug
-  const standBaseX = w * (isCompact ? 0.17 : 0.19);
-  const standBaseY = h * (isCompact ? 0.77 : 0.79);
-  const standH = Math.max(92, Math.min(168, unit * (isCompact ? 0.28 : 0.235)));
-  const standBarHalfW = Math.max(38, Math.min(68, unit * 0.088));
-  const standPerchY = standBaseY - standH;
-
-  // 2. Aerial Hanging Swing (空中秋千) — centered inside upper arched window
-  const swingAnchorX = w * 0.50;
-  const swingAnchorY = h * (isCompact ? 0.08 : 0.075);
-  const swingRopeLen = Math.max(96, Math.min(188, h * (isCompact ? 0.21 : 0.245)));
-  const swingBarHalfW = Math.max(40, Math.min(70, unit * 0.095));
-  const swingBarX = swingAnchorX + Math.sin(swingAngle) * swingRopeLen;
-  const swingBarY = swingAnchorY + Math.cos(swingAngle) * swingRopeLen;
-
-  // 3. Cozy Open-Door Birdcage (鸟笼) — right side resting on a warm wooden side table
-  const cageW = Math.max(118, Math.min(204, unit * (isCompact ? 0.31 : 0.272)));
-  const cageH = cageW * 1.24;
-  const cageCx = w * (isCompact ? 0.79 : 0.81);
-  const cageBaseY = h * (isCompact ? 0.748 : 0.775);
-  const cageFloorY = cageBaseY - cageH * 0.105;
-  const foodBowlX = cageCx - cageW * 0.23;
-  const waterBowlX = cageCx + cageW * 0.23;
-  const bowlY = cageFloorY - cageH * 0.015;
-
-  return {
-    stand: {
-      baseX: standBaseX,
-      baseY: standBaseY,
-      perchX: standBaseX,
-      perchY: standPerchY,
-      barHalfW: standBarHalfW,
-      hitRect: {
-        x: standBaseX - standBarHalfW - 14,
-        y: standPerchY - 34,
-        w: (standBarHalfW + 14) * 2,
-        h: standH + 46,
-      },
-    },
-    swing: {
-      anchorX: swingAnchorX,
-      anchorY: swingAnchorY,
-      ropeLen: swingRopeLen,
-      barHalfW: swingBarHalfW,
-      barX: swingBarX,
-      barY: swingBarY,
-      angle: swingAngle,
-      hitRadius: Math.max(54, swingBarHalfW * 1.25),
-    },
-    cage: {
-      cx: cageCx,
-      baseY: cageBaseY,
-      w: cageW,
-      h: cageH,
-      floorY: cageFloorY,
-      doorCenterX: cageCx - cageW * 0.32,
-      doorCenterY: cageFloorY - cageH * 0.28,
-      foodBowlX,
-      foodBowlY: bowlY,
-      waterBowlX,
-      waterBowlY: bowlY,
-      eatStandX: foodBowlX + cageW * 0.13,
-      drinkStandX: waterBowlX - cageW * 0.13,
-      bowlHitRadius: Math.max(24, cageW * 0.22),
-      hitRect: {
-        x: cageCx - cageW * 0.56,
-        y: cageBaseY - cageH * 1.06,
-        w: cageW * 1.12,
-        h: cageH * 1.16,
-      },
-    },
-  };
-}
-
-/**
- * Draw the permanent natural apple-wood Perch Stand (站架) with a woven rope wrap,
- * small wooden climbing rung, and warm storybook outlines.
- */
-export function drawPerchStand(
-  ctx: CanvasRenderingContext2D,
-  layout: SanctuaryFixtureLayout['stand'],
-  highlight = false
-): void {
-  const { baseX, baseY, perchY, barHalfW } = layout;
-  const poleH = baseY - perchY;
-  const ink = PALETTE.ink;
-
-  ctx.save();
-  ctx.lineJoin = 'round';
-  ctx.lineCap = 'round';
-
-  // Soft floor contact shadow beneath circular wooden base
-  ctx.fillStyle = 'rgba(78, 56, 38, 0.24)';
-  ctx.beginPath();
-  ctx.ellipse(baseX, baseY + 5, barHalfW * 0.92, barHalfW * 0.24, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Gentle interactive highlight ring when active/hovered
-  if (highlight) {
-    ctx.strokeStyle = 'rgba(233, 186, 99, 0.7)';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.ellipse(baseX, perchY, barHalfW * 1.05, 16, 0, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-
-  // Thick round wooden base platter
-  const baseGrad = ctx.createLinearGradient(baseX - barHalfW, baseY - 12, baseX + barHalfW, baseY + 12);
-  baseGrad.addColorStop(0, '#E3C296');
-  baseGrad.addColorStop(0.55, '#CFA36E');
-  baseGrad.addColorStop(1, '#AE7E4B');
-  ctx.fillStyle = baseGrad;
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 2.2;
-  ctx.beginPath();
-  ctx.ellipse(baseX, baseY - 2, barHalfW * 0.78, barHalfW * 0.2, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // Base top inner ring detail
-  ctx.strokeStyle = 'rgba(255, 245, 224, 0.45)';
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.ellipse(baseX, baseY - 4, barHalfW * 0.62, barHalfW * 0.13, 0, Math.PI * 1.08, Math.PI * 1.92);
-  ctx.stroke();
-
-  // Vertical natural apple-wood trunk pole
-  const poleW = Math.max(9, barHalfW * 0.21);
-  const poleGrad = ctx.createLinearGradient(baseX - poleW / 2, 0, baseX + poleW / 2, 0);
-  poleGrad.addColorStop(0, '#9A7045');
-  poleGrad.addColorStop(0.45, '#D4AC79');
-  poleGrad.addColorStop(1, '#8C623B');
-  ctx.fillStyle = poleGrad;
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 2.1;
-  drawRoundedRect(ctx, baseX - poleW / 2, perchY + 4, poleW, poleH - 6, poleW * 0.4);
-  ctx.fill();
-  ctx.stroke();
-
-  // Small diagonal side twig with two tiny fresh leaves for Feather Land charm
-  const twigY = baseY - poleH * 0.42;
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.moveTo(baseX + poleW * 0.3, twigY);
-  ctx.quadraticCurveTo(baseX + barHalfW * 0.48, twigY - 8, baseX + barHalfW * 0.66, twigY - 20);
-  ctx.stroke();
-  ctx.strokeStyle = '#B88959';
-  ctx.lineWidth = 2.6;
-  ctx.stroke();
-
-  // Two cute sage leaves on the side twig
-  ctx.fillStyle = '#89B483';
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.ellipse(baseX + barHalfW * 0.72, twigY - 24, 8, 4.5, -0.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = '#A8CE9D';
-  ctx.beginPath();
-  ctx.ellipse(baseX + barHalfW * 0.56, twigY - 19, 6.5, 3.8, -1.1, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // Little hanging wooden chewing toy charm under left side of T-bar
-  const charmX = baseX - barHalfW * 0.68;
-  ctx.strokeStyle = '#B59B76';
-  ctx.lineWidth = 1.8;
-  ctx.beginPath();
-  ctx.moveTo(charmX, perchY + 7);
-  ctx.lineTo(charmX, perchY + 26);
-  ctx.stroke();
-  const beadColors = ['#E9BA63', '#E59472', '#7FA97B'];
-  beadColors.forEach((c, idx) => {
-    ctx.fillStyle = c;
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(charmX, perchY + 14 + idx * 7, 3.8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-  });
-
-  // Main horizontal T-bar perch (slightly organic natural wood cylinder)
-  const barH = Math.max(10, barHalfW * 0.22);
-  const barGrad = ctx.createLinearGradient(0, perchY - barH * 0.4, 0, perchY + barH * 0.7);
-  barGrad.addColorStop(0, '#E9CAA0');
-  barGrad.addColorStop(0.55, '#C89B67');
-  barGrad.addColorStop(1, '#986C42');
-  ctx.fillStyle = barGrad;
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 2.2;
-  drawRoundedRect(ctx, baseX - barHalfW, perchY - barH * 0.35, barHalfW * 2, barH, barH * 0.5);
-  ctx.fill();
-  ctx.stroke();
-
-  // Woven sisal rope grip wrapping the center joint
-  ctx.strokeStyle = '#E8DAC1';
-  ctx.lineWidth = 2.2;
-  for (let i = -2; i <= 2; i++) {
-    ctx.beginPath();
-    ctx.moveTo(baseX + i * 4.2, perchY - barH * 0.35);
-    ctx.lineTo(baseX + i * 4.2 - 2, perchY + barH * 0.62);
-    ctx.stroke();
-  }
-
-  // Top warm specular sheen on perch bar
-  ctx.strokeStyle = 'rgba(255, 250, 236, 0.55)';
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.moveTo(baseX - barHalfW * 0.84, perchY - barH * 0.14);
-  ctx.lineTo(baseX + barHalfW * 0.84, perchY - barH * 0.14);
-  ctx.stroke();
-
-  ctx.restore();
-}
-
-/**
- * Draw the Aerial Hanging Swing (空中秋千) suspended from the arched window top.
- * Uses real pendulum angle so both ropes, colorful wooden beads, and the perch bar swing together.
- */
-export function drawAerialSwing(
-  ctx: CanvasRenderingContext2D,
-  layout: SanctuaryFixtureLayout['swing'],
-  highlight = false
-): void {
-  const { anchorX, anchorY, ropeLen, barHalfW, angle } = layout;
-  const ink = PALETTE.ink;
-
-  ctx.save();
-  ctx.lineJoin = 'round';
-  ctx.lineCap = 'round';
-
-  // Brass ceiling/window hook ring at anchor
-  ctx.fillStyle = '#E6B95E';
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(anchorX, anchorY, 5.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // Rotate the entire pendulum assembly cleanly around the anchor
-  ctx.translate(anchorX, anchorY);
-  ctx.rotate(-angle);
-
-  const ropeTopSpread = barHalfW * 0.22;
-  const ropeBotSpread = barHalfW * 0.84;
-
-  // Soft highlight halo when hovering / calling bird to swing
-  if (highlight) {
-    ctx.strokeStyle = 'rgba(233, 186, 99, 0.72)';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.ellipse(0, ropeLen, barHalfW * 1.08, 16, 0, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-
-  // Two braided natural hemp ropes
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 4.6;
-  ctx.beginPath();
-  ctx.moveTo(-ropeTopSpread, 4);
-  ctx.lineTo(-ropeBotSpread, ropeLen);
-  ctx.moveTo(ropeTopSpread, 4);
-  ctx.lineTo(ropeBotSpread, ropeLen);
-  ctx.stroke();
-
-  ctx.strokeStyle = '#DFC9A4';
-  ctx.lineWidth = 2.4;
-  ctx.stroke();
-
-  // Cute pastel wooden beads along both swing ropes
-  const beads = [
-    { t: 0.36, color: '#E9BA63', r: 4.5 },
-    { t: 0.56, color: '#7FA97B', r: 5 },
-    { t: 0.76, color: '#E59472', r: 4.6 },
-  ];
-  beads.forEach((bead) => {
-    const lx = -ropeTopSpread + (-ropeBotSpread + ropeTopSpread) * bead.t;
-    const rx = ropeTopSpread + (ropeBotSpread - ropeTopSpread) * bead.t;
-    const by = 4 + (ropeLen - 4) * bead.t;
-    ctx.fillStyle = bead.color;
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.arc(lx, by, bead.r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(rx, by, bead.r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-  });
-
-  // Top decorative arched wood spreader bar near the hook
-  ctx.fillStyle = '#D3A974';
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 1.8;
-  drawRoundedRect(ctx, -ropeTopSpread - 6, 3, (ropeTopSpread + 6) * 2, 7, 3.5);
-  ctx.fill();
-  ctx.stroke();
-
-  // Main wooden swing perch bar (bird feet land at y = ropeLen)
-  const barH = Math.max(10, barHalfW * 0.22);
-  const barGrad = ctx.createLinearGradient(0, ropeLen - 3, 0, ropeLen + barH);
-  barGrad.addColorStop(0, '#EED2A9');
-  barGrad.addColorStop(0.55, '#CA9D69');
-  barGrad.addColorStop(1, '#986C42');
-  ctx.fillStyle = barGrad;
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 2.2;
-  drawRoundedRect(ctx, -barHalfW, ropeLen - 2, barHalfW * 2, barH, barH * 0.5);
-  ctx.fill();
-  ctx.stroke();
-
-  // Tiny brass bell dangling underneath center of the swing bar
-  const bellY = ropeLen + barH + 2;
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.moveTo(0, ropeLen + barH - 2);
-  ctx.lineTo(0, bellY + 4);
-  ctx.stroke();
-  ctx.fillStyle = '#F2CA69';
-  ctx.beginPath();
-  ctx.arc(0, bellY + 8, 5, Math.PI, 0);
-  ctx.lineTo(6, bellY + 12);
-  ctx.lineTo(-6, bellY + 12);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.restore();
-}
-
-/**
- * Draw the BACK layer of the cozy Open-Door Birdcage (鸟笼后层 + 内部食盆/水碗),
- * rendered BEFORE the bird so when Grey Baby enters the cage it naturally sits inside.
- */
-export function drawBirdcageBack(
-  ctx: CanvasRenderingContext2D,
-  layout: SanctuaryFixtureLayout['cage'],
-  foodLevel: number,
-  waterLevel: number,
-  time: number
-): void {
-  const { cx, baseY, w: cw, h: ch, floorY, foodBowlX, foodBowlY, waterBowlX, waterBowlY } = layout;
-  const ink = PALETTE.ink;
-  const left = cx - cw / 2;
-  const top = baseY - ch;
-  const domeR = cw / 2;
-  const domeCy = top + domeR;
-
-  ctx.save();
-  ctx.lineJoin = 'round';
-  ctx.lineCap = 'round';
-
-  // Soft shadow on floor beneath the wooden cage table/base
-  ctx.fillStyle = 'rgba(72, 52, 36, 0.24)';
-  ctx.beginPath();
-  ctx.ellipse(cx, baseY + ch * 0.14, cw * 0.58, cw * 0.14, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Short sturdy wooden table legs supporting the birdcage
-  ctx.fillStyle = '#B88958';
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 2;
-  const legW = Math.max(8, cw * 0.075);
-  const legH = ch * 0.14;
-  drawRoundedRect(ctx, left + cw * 0.12, baseY - 2, legW, legH, 3);
-  ctx.fill();
-  ctx.stroke();
-  drawRoundedRect(ctx, left + cw * 0.88 - legW, baseY - 2, legW, legH, 3);
-  ctx.fill();
-  ctx.stroke();
-
-  // Warm translucent cream interior glow behind the cage bars so the silhouette reads cleanly
-  ctx.fillStyle = 'rgba(255, 249, 236, 0.28)';
-  ctx.beginPath();
-  ctx.arc(cx, domeCy, domeR, Math.PI, 0);
-  ctx.lineTo(left + cw, floorY + 8);
-  ctx.lineTo(left, floorY + 8);
-  ctx.closePath();
-  ctx.fill();
-
-  // Back wire bars (softer, slightly recessed opacity for authentic 3D cage depth)
-  ctx.strokeStyle = 'rgba(138, 108, 72, 0.42)';
-  ctx.lineWidth = 1.6;
-  const backBarFractions = [-0.72, -0.44, -0.16, 0.16, 0.44, 0.72];
-  backBarFractions.forEach((frac) => {
-    const bx = cx + frac * (cw * 0.48);
-    const domeTopY = domeCy - Math.sqrt(Math.max(0, domeR * domeR - (bx - cx) * (bx - cx)));
-    ctx.beginPath();
-    ctx.moveTo(bx, domeTopY + 3);
-    ctx.lineTo(bx, floorY);
-    ctx.stroke();
-  });
-
-  // Back horizontal brass ring
-  ctx.strokeStyle = 'rgba(155, 118, 74, 0.48)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(left + 4, domeCy + 4);
-  ctx.lineTo(left + cw - 4, domeCy + 4);
-  ctx.stroke();
-
-  // Small interior rest perch bar inside upper-back of cage
-  const innerPerchY = floorY - ch * 0.44;
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 6.5;
-  ctx.beginPath();
-  ctx.moveTo(left + cw * 0.14, innerPerchY);
-  ctx.lineTo(left + cw * 0.86, innerPerchY);
-  ctx.stroke();
-  ctx.strokeStyle = '#CFA36E';
-  ctx.lineWidth = 3.5;
-  ctx.stroke();
-
-  // Warm wooden tray floor inside cage
-  const trayH = baseY - floorY + 6;
-  const trayGrad = ctx.createLinearGradient(left, floorY, left, baseY + 6);
-  trayGrad.addColorStop(0, '#E8CA9F');
-  trayGrad.addColorStop(0.55, '#CFA06A');
-  trayGrad.addColorStop(1, '#A47545');
-  ctx.fillStyle = trayGrad;
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 2.2;
-  drawRoundedRect(ctx, left - 6, floorY - 3, cw + 12, trayH, 8);
-  ctx.fill();
-  ctx.stroke();
-
-  // --- Interior Food Bowl (食盆 — left side inside cage) ---
-  const bowlRx = Math.max(15, cw * 0.145);
-  const bowlRy = bowlRx * 0.56;
-  const foodRatio = Math.max(0, Math.min(1, foodLevel / 100));
-
-  // Bowl ceramic body
-  ctx.fillStyle = '#FAF3E4';
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(foodBowlX - bowlRx, foodBowlY - bowlRy * 0.5);
-  ctx.quadraticCurveTo(foodBowlX - bowlRx * 0.88, foodBowlY + bowlRy * 1.15, foodBowlX, foodBowlY + bowlRy * 1.15);
-  ctx.quadraticCurveTo(foodBowlX + bowlRx * 0.88, foodBowlY + bowlRy * 1.15, foodBowlX + bowlRx, foodBowlY - bowlRy * 0.5);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  // Warm sage decorative stripe on food bowl
-  ctx.strokeStyle = PALETTE.sage;
-  ctx.lineWidth = 2.4;
-  ctx.beginPath();
-  ctx.moveTo(foodBowlX - bowlRx * 0.72, foodBowlY + bowlRy * 0.35);
-  ctx.quadraticCurveTo(foodBowlX, foodBowlY + bowlRy * 0.65, foodBowlX + bowlRx * 0.72, foodBowlY + bowlRy * 0.35);
-  ctx.stroke();
-
-  // Bowl rim interior
-  ctx.fillStyle = '#E5D5BC';
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 1.8;
-  ctx.beginPath();
-  ctx.ellipse(foodBowlX, foodBowlY - bowlRy * 0.45, bowlRx, bowlRy * 0.55, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // Dynamic grain/seed mound proportional to foodLevel
-  if (foodRatio > 0.04) {
-    const moundH = bowlRy * (0.28 + foodRatio * 0.88);
-    ctx.fillStyle = '#E6B75F';
-    ctx.strokeStyle = '#9D7434';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(foodBowlX - bowlRx * 0.82, foodBowlY - bowlRy * 0.35);
-    ctx.quadraticCurveTo(foodBowlX, foodBowlY - bowlRy * 0.45 - moundH, foodBowlX + bowlRx * 0.82, foodBowlY - bowlRy * 0.35);
-    ctx.quadraticCurveTo(foodBowlX, foodBowlY - bowlRy * 0.02, foodBowlX - bowlRx * 0.82, foodBowlY - bowlRy * 0.35);
-    ctx.fill();
-    ctx.stroke();
-
-    // Cute colorful grain & veggie flecks on top
-    const speckCount = Math.max(2, Math.round(foodRatio * 7));
-    const speckColors = ['#F7DE98', '#EE965B', '#7FA97B', '#D49E48'];
-    for (let i = 0; i < speckCount; i++) {
-      const frac = speckCount === 1 ? 0 : (i / (speckCount - 1) - 0.5) * 1.2;
-      const sx = foodBowlX + frac * bowlRx * 0.9;
-      const sy = foodBowlY - bowlRy * 0.42 - (1 - Math.abs(frac) * 0.7) * moundH * 0.55;
-      ctx.fillStyle = speckColors[i % speckColors.length];
-      ctx.beginPath();
-      ctx.arc(sx, sy, 2.2, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // --- Interior Water Bowl (水碗 — right side inside cage) ---
-  const waterRatio = Math.max(0, Math.min(1, waterLevel / 100));
-
-  ctx.fillStyle = '#FAF3E4';
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(waterBowlX - bowlRx, waterBowlY - bowlRy * 0.5);
-  ctx.quadraticCurveTo(waterBowlX - bowlRx * 0.88, waterBowlY + bowlRy * 1.15, waterBowlX, waterBowlY + bowlRy * 1.15);
-  ctx.quadraticCurveTo(waterBowlX + bowlRx * 0.88, waterBowlY + bowlRy * 1.15, waterBowlX + bowlRx, waterBowlY - bowlRy * 0.5);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  // Sky-blue decorative wave stripe on water bowl
-  ctx.strokeStyle = '#73B9D4';
-  ctx.lineWidth = 2.4;
-  ctx.beginPath();
-  ctx.moveTo(waterBowlX - bowlRx * 0.72, waterBowlY + bowlRy * 0.35);
-  ctx.quadraticCurveTo(waterBowlX, waterBowlY + bowlRy * 0.65, waterBowlX + bowlRx * 0.72, waterBowlY + bowlRy * 0.35);
-  ctx.stroke();
-
-  // Water bowl rim interior
-  ctx.fillStyle = '#D9E5E8';
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 1.8;
-  ctx.beginPath();
-  ctx.ellipse(waterBowlX, waterBowlY - bowlRy * 0.45, bowlRx, bowlRy * 0.55, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // Dynamic shimmering clean water fill proportional to waterLevel
-  if (waterRatio > 0.04) {
-    const waterScale = 0.45 + waterRatio * 0.44;
-    const ripple = Math.sin(time * 3.4) * 1.2;
-    ctx.fillStyle = '#8FD0E6';
-    ctx.beginPath();
-    ctx.ellipse(
-      waterBowlX,
-      waterBowlY - bowlRy * (0.34 + waterRatio * 0.16),
-      bowlRx * waterScale,
-      bowlRy * 0.42 * waterScale,
-      0,
-      0,
-      Math.PI * 2
-    );
-    ctx.fill();
-    // Shimmer highlight
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.ellipse(
-      waterBowlX - bowlRx * 0.18 + ripple * 0.4,
-      waterBowlY - bowlRy * (0.38 + waterRatio * 0.16),
-      bowlRx * waterScale * 0.36,
-      bowlRy * 0.12,
-      -0.1,
-      0,
-      Math.PI * 2
-    );
-    ctx.stroke();
-  }
-
-  ctx.restore();
-}
-
-/**
- * Draw the FRONT layer of the Open-Door Birdcage (前层栏杆、敞开的温馨小门、顶环与底部微缩食量/水量指示),
- * rendered AFTER the bird when the bird is inside the cage, creating real depth.
- */
-export function drawBirdcageFront(
-  ctx: CanvasRenderingContext2D,
-  layout: SanctuaryFixtureLayout['cage'],
-  foodLevel: number,
-  waterLevel: number,
-  time: number,
-  highlight = false
-): void {
-  const { cx, baseY, w: cw, h: ch, floorY } = layout;
-  const ink = PALETTE.ink;
-  const left = cx - cw / 2;
-  const top = baseY - ch;
-  const domeR = cw / 2;
-  const domeCy = top + domeR;
-
-  ctx.save();
-  ctx.lineJoin = 'round';
-  ctx.lineCap = 'round';
-
-  // Top hanging finial ring
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 4.2;
-  ctx.beginPath();
-  ctx.arc(cx, top - 8, 7, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.strokeStyle = '#E5B85B';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  // Front vertical bars — leave a wide arched open doorway in the lower-left/center so bird & bowls stay super clear
-  const doorLeft = cx - cw * 0.32;
-  const doorRight = cx + cw * 0.16;
-  const doorTop = floorY - ch * 0.5;
-
-  const frontBarFractions = [-0.88, -0.58, -0.28, 0.0, 0.28, 0.58, 0.88];
-  frontBarFractions.forEach((frac) => {
-    const bx = cx + frac * (cw * 0.48);
-    const domeTopY = domeCy - Math.sqrt(Math.max(0, domeR * domeR - (bx - cx) * (bx - cx)));
-    const insideDoor = bx > doorLeft + 3 && bx < doorRight - 3;
-
-    ctx.strokeStyle = '#8F6A42';
-    ctx.lineWidth = 2.1;
-    ctx.beginPath();
-    ctx.moveTo(bx, domeTopY + 1);
-    ctx.lineTo(bx, insideDoor ? doorTop : floorY - 2);
-    ctx.stroke();
-  });
-
-  // Outer arched dome frame & side pillars (warm antique brass with brown ink outline)
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 5.2;
-  ctx.beginPath();
-  ctx.moveTo(left, floorY - 2);
-  ctx.lineTo(left, domeCy);
-  ctx.arc(cx, domeCy, domeR, Math.PI, 0);
-  ctx.lineTo(left + cw, floorY - 2);
-  ctx.stroke();
-
-  ctx.strokeStyle = '#DDB061';
-  ctx.lineWidth = 2.6;
-  ctx.stroke();
-
-  // Horizontal mid-arch brass band
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 4.2;
-  ctx.beginPath();
-  ctx.moveTo(left, domeCy);
-  ctx.lineTo(left + cw, domeCy);
-  ctx.stroke();
-  ctx.strokeStyle = '#E3B96A';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  // Open doorway arched frame
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 3.2;
-  ctx.beginPath();
-  ctx.moveTo(doorLeft, floorY - 2);
-  ctx.lineTo(doorLeft, doorTop + 10);
-  ctx.quadraticCurveTo((doorLeft + doorRight) / 2, doorTop - 8, doorRight, doorTop + 10);
-  ctx.lineTo(doorRight, floorY - 2);
-  ctx.stroke();
-  ctx.strokeStyle = '#E6BE70';
-  ctx.lineWidth = 1.6;
-  ctx.stroke();
-
-  // Swung-open little cage door panel on the left hinge (inviting open entrance!)
-  const openDoorW = (doorRight - doorLeft) * 0.54;
-  ctx.fillStyle = 'rgba(255, 248, 232, 0.22)';
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 2.4;
-  ctx.beginPath();
-  ctx.moveTo(doorLeft, floorY - 4);
-  ctx.lineTo(doorLeft - openDoorW, floorY + 2);
-  ctx.lineTo(doorLeft - openDoorW, doorTop + 10);
-  ctx.lineTo(doorLeft, doorTop + 8);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-  // Door vertical mini-wire
-  ctx.strokeStyle = '#9D774B';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(doorLeft - openDoorW * 0.5, doorTop + 9);
-  ctx.lineTo(doorLeft - openDoorW * 0.5, floorY - 1);
-  ctx.stroke();
-
-  // Soft golden outline when highlighted
-  if (highlight) {
-    ctx.strokeStyle = 'rgba(233, 186, 99, 0.78)';
-    ctx.lineWidth = 3;
-    drawRoundedRect(ctx, left - 8, top - 6, cw + 16, ch + 14, 18);
-    ctx.stroke();
-  }
-
-  // Compact storybook status badges directly beneath the cage base: Food % & Water %
-  const pillY = baseY + ch * 0.065;
-  const pillW = Math.max(54, cw * 0.44);
-  const pillH = 18;
-  const drawMiniMeter = (
-    x: number,
-    ratio: number,
-    fillColor: string,
-    iconKind: 'food' | 'water'
-  ) => {
-    const low = ratio <= 0.25;
-    const pulse = low ? 0.85 + Math.sin(time * 5.2) * 0.15 : 1;
-    ctx.save();
-    ctx.globalAlpha = pulse;
-    ctx.fillStyle = low ? '#FFF1E8' : 'rgba(250, 244, 232, 0.94)';
-    ctx.strokeStyle = low ? PALETTE.peach : ink;
-    ctx.lineWidth = 1.6;
-    drawRoundedRect(ctx, x - pillW / 2, pillY, pillW, pillH, 9);
-    ctx.fill();
-    ctx.stroke();
-
-    // Mini icon dot
-    ctx.fillStyle = fillColor;
-    ctx.beginPath();
-    if (iconKind === 'food') {
-      ctx.arc(x - pillW / 2 + 8.5, pillY + pillH / 2, 3.6, 0, Math.PI * 2);
-    } else {
-      ctx.moveTo(x - pillW / 2 + 8.5, pillY + 4.5);
-      ctx.bezierCurveTo(x - pillW / 2 + 12.2, pillY + 9, x - pillW / 2 + 11.8, pillY + 13.5, x - pillW / 2 + 8.5, pillY + 13.5);
-      ctx.bezierCurveTo(x - pillW / 2 + 5.2, pillY + 13.5, x - pillW / 2 + 4.8, pillY + 9, x - pillW / 2 + 8.5, pillY + 4.5);
-    }
-    ctx.fill();
-
-    // Bar track
-    const barX = x - pillW / 2 + 16;
-    const barW = pillW - 22;
-    const barY = pillY + 6;
-    const barH = 6;
-    ctx.fillStyle = '#E4D8C3';
-    drawRoundedRect(ctx, barX, barY, barW, barH, 3);
-    ctx.fill();
-    if (ratio > 0.01) {
-      ctx.fillStyle = low ? PALETTE.peach : fillColor;
-      drawRoundedRect(ctx, barX, barY, Math.max(4, barW * ratio), barH, 3);
-      ctx.fill();
-    }
-    ctx.restore();
-  };
-
-  drawMiniMeter(cx - cw * 0.25, Math.max(0, Math.min(1, foodLevel / 100)), '#E6B24E', 'food');
-  drawMiniMeter(cx + cw * 0.25, Math.max(0, Math.min(1, waterLevel / 100)), '#64B5D4', 'water');
-
-  ctx.restore();
-}
-
+export {
+  HABITAT_FIXTURES_VISIBLE,
+  getSanctuaryFixtureLayout,
+  drawSanctuaryTree,
+  drawTreeForegroundAccents,
+  drawPerchStand,
+  drawAerialSwing,
+  drawBirdcageBack,
+  drawBirdcageFront,
+} from './treeHabitat';
+export type { SanctuaryFixtureLayout, PropImages, Rect } from './treeHabitat';

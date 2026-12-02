@@ -53,7 +53,7 @@ class CozyAudioEngine {
     this.masterGain.connect(ctx.destination);
 
     this.musicGain = ctx.createGain();
-    this.musicGain.gain.value = this.ambience.music * 0.32;
+    this.musicGain.gain.value = this.ambience.music * 1.15;
     this.musicGain.connect(this.masterGain);
 
     this.birdsGain = ctx.createGain();
@@ -127,38 +127,147 @@ class CozyAudioEngine {
     if (!this.ctx || !this.masterGain) return;
     const now = this.ctx.currentTime;
     this.masterGain.gain.setTargetAtTime(next.muted ? 0 : 0.85, now, 0.08);
-    this.musicGain?.gain.setTargetAtTime(next.music * 0.32, now, 0.1);
+    this.musicGain?.gain.setTargetAtTime(next.music * 1.15, now, 0.1);
     this.birdsGain?.gain.setTargetAtTime(next.birds * 0.35, now, 0.1);
     this.rainGain?.gain.setTargetAtTime(next.rain * 0.42, now, 0.15);
     this.windGain?.gain.setTargetAtTime(next.wind * 0.45, now, 0.15);
     this.fireGain?.gain.setTargetAtTime(next.fire * 0.65, now, 0.15);
   }
 
+  /**
+   * Healing generative BGM: a slow 4-bar progression (Fmaj7 -> C -> Dm7 -> Bb) played by
+   * three soft layers — a breathing pad, a sparse music-box melody drawn from the
+   * F-major pentatonic scale, and a warm low bass note — all sent through a long, airy
+   * convolution reverb so the whole loop feels like it drifts through the room.
+   */
   private startMusicLoop(): void {
-    // Gentle F-major / D-minor cozy lullaby motif
-    const melody = [
-      349.23, 440.0, 523.25, 0, 587.33, 523.25, 440.0, 392.0,
-      349.23, 0, 440.0, 523.25, 659.25, 587.33, 523.25, 0,
-      293.66, 349.23, 440.0, 523.25, 440.0, 392.0, 349.23, 0,
-      329.63, 392.0, 440.0, 0, 392.0, 349.23, 0, 0,
+    const ctx = this.ctx;
+    if (!ctx || !this.musicGain) return;
+
+    // ---- airy reverb bus -------------------------------------------------
+    const convolver = ctx.createConvolver();
+    const irLen = Math.floor(ctx.sampleRate * 3.2);
+    const ir = ctx.createBuffer(2, irLen, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = ir.getChannelData(ch);
+      for (let i = 0; i < irLen; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / irLen, 2.8);
+      }
+    }
+    convolver.buffer = ir;
+
+    const wet = ctx.createGain();
+    wet.gain.value = 0.4;
+    const dry = ctx.createGain();
+    dry.gain.value = 0.7;
+    convolver.connect(wet);
+    wet.connect(this.musicGain);
+    dry.connect(this.musicGain);
+
+    const musicBus = ctx.createGain();
+    musicBus.gain.value = 1;
+    musicBus.connect(dry);
+    musicBus.connect(convolver);
+
+    // ---- warm pad voice --------------------------------------------------
+    const playPadNote = (freq: number, start: number, dur: number, peak: number) => {
+      const osc = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      osc.type = 'sine';
+      osc2.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, start);
+      osc2.frequency.setValueAtTime(freq * 1.002, start);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1400, start);
+      filter.Q.value = 0.4;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(peak, start + dur * 0.42);
+      gain.gain.linearRampToValueAtTime(0.0001, start + dur);
+      osc.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      gain.connect(musicBus);
+      osc.start(start);
+      osc2.start(start);
+      osc.stop(start + dur + 0.05);
+      osc2.stop(start + dur + 0.05);
+    };
+
+    // ---- music-box bell --------------------------------------------------
+    const playBell = (freq: number, start: number, peak: number) => {
+      const osc = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc2.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      osc2.frequency.setValueAtTime(freq * 2.01, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(peak, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 2.1);
+      const g2 = ctx.createGain();
+      g2.gain.value = 0.3;
+      osc.connect(gain);
+      osc2.connect(g2);
+      g2.connect(gain);
+      gain.connect(musicBus);
+      osc.start(start);
+      osc2.start(start);
+      osc.stop(start + 2.2);
+      osc2.stop(start + 2.2);
+    };
+
+    // ---- score ------------------------------------------------------------
+    // 4 bars, 8 steps each (~740ms per step => a lazy 40 BPM feel)
+    const chords: number[][] = [
+      [174.61, 220.0, 261.63, 329.63], // Fmaj7
+      [130.81, 196.0, 261.63, 329.63], // C
+      [146.83, 174.61, 220.0, 261.63], // Dm7
+      [116.54, 146.83, 174.61, 220.0], // Bb
     ];
-    const bass = [
-      174.61, 0, 0, 0, 146.83, 0, 0, 0,
-      196.0, 0, 0, 0, 130.81, 0, 0, 0,
-      146.83, 0, 0, 0, 116.54, 0, 0, 0,
-      130.81, 0, 0, 0, 174.61, 0, 0, 0,
-    ];
+    const bassRoots = [87.31, 65.41, 73.42, 58.27];
+    const pentatonic = [349.23, 392.0, 440.0, 523.25, 587.33, 698.46, 783.99];
+    const melodyPattern = [1, 0, 3, 0, 2, 0, 4, 0, 3, 0, 1, 0, 2, 0, 0, 0];
+
+    const STEP_MS = 740;
+    let stepCount = 0;
 
     const step = () => {
-      if (this.ctx && this.musicGain && !this.ambience.muted && this.ambience.music > 0.01 && this.ctx.state === 'running') {
-        const idx = this.noteIndex % melody.length;
-        const freq = melody[idx];
-        const bassFreq = bass[idx];
-        if (freq > 0) this.playSoftTone(freq, 1.35, 0.28, 'sine', this.musicGain);
-        if (bassFreq > 0) this.playSoftTone(bassFreq, 2.2, 0.16, 'triangle', this.musicGain);
-        this.noteIndex++;
+      if (
+        this.ctx &&
+        this.musicGain &&
+        !this.ambience.muted &&
+        this.ambience.music > 0.01 &&
+        this.ctx.state === 'running'
+      ) {
+        const now = this.ctx.currentTime;
+        const barIndex = Math.floor(stepCount / 8) % chords.length;
+        const inBar = stepCount % 8;
+
+        // pad + bass at the top of each bar
+        if (inBar === 0) {
+          const chord = chords[barIndex];
+          chord.forEach((f, i) => playPadNote(f, now + i * 0.09, 6.4, 0.105));
+          playPadNote(bassRoots[barIndex], now, 6.6, 0.17);
+        }
+
+        // sparse music-box melody
+        const patIdx = stepCount % melodyPattern.length;
+        if (melodyPattern[patIdx] > 0 && Math.random() < 0.78) {
+          const base = melodyPattern[patIdx];
+          const octaveShift = Math.random() < 0.18 ? 12 : 0;
+          const note = pentatonic[Math.min(pentatonic.length - 1, base + (octaveShift ? 2 : 0))];
+          playBell(note, now + Math.random() * 0.06, 0.1 + Math.random() * 0.04);
+        } else if (Math.random() < 0.12) {
+          // occasional gentle sparkle high above
+          playBell(pentatonic[5 + Math.floor(Math.random() * 2)], now + 0.2, 0.03);
+        }
+
+        stepCount++;
       }
-      this.musicTimer = window.setTimeout(step, 740);
+      this.musicTimer = window.setTimeout(step, STEP_MS);
     };
     step();
   }

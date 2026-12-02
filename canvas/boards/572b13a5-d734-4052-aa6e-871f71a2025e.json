@@ -438,6 +438,101 @@
       "parentId": "group-sanctuary-scenes",
       "title": "生产资产 · 灰宝宝幼雏飞行 4 帧精灵表（2x2 绿幕）",
       "description": "基于幼雏灰宝宝角色精灵生成的 2x2 四帧萌系扑棱振翅飞行循环动画精灵表，严格保持圆萌绒球幼雏比例与短粉红尾羽。"
+    },
+    {
+      "id": "node-prop-tree-trunk",
+      "type": "image",
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · tree-trunk.png",
+      "description": "仿真假树主干：干燥树枝立柱，带树皮沟纹、苔藓与两根小枝，底端切平立于地面。",
+      "data": {
+        "prompt": "2D hand-drawn watercolor picture-book game prop: a single thick tapered dried tree branch used as an indoor decorative trunk...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [],
+        "assetId": "asset-prop-tree-trunk"
+      }
+    },
+    {
+      "id": "node-prop-tree-bough",
+      "type": "image",
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · tree-bough.png",
+      "description": "仿真假树横枝：横贯画面的粗壮树枝，带叶簇、白花、红浆果与两条垂蔓，用于悬吊秋千与鸟笼。",
+      "data": {
+        "prompt": "2D hand-drawn watercolor picture-book game prop: a single long thick tree bough spanning the entire width...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [],
+        "assetId": "asset-prop-tree-bough"
+      }
+    },
+    {
+      "id": "node-prop-birdcage",
+      "type": "image",
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · birdcage.png",
+      "description": "豪华拟物黄铜悬挂鸟笼：穹顶卷草镂空、珠饰镶边、绞花立柱、敞开笼门、木托盘与褶皱防撒裙、双陶碗与吊链。",
+      "data": {
+        "prompt": "2D hand-drawn watercolor picture-book game prop: an ornate luxurious Victorian hanging birdcage...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [],
+        "assetId": "asset-prop-birdcage"
+      }
+    },
+    {
+      "id": "node-prop-perch-stand",
+      "type": "image",
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · perch-stand.png",
+      "description": "树枝站架：车木圆底盘、天然树枝立柱与横杆、麻绳缠绕与彩珠啃咬挂饰。",
+      "data": {
+        "prompt": "2D hand-drawn watercolor picture-book game prop: a small natural apple-wood bird perch stand...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [],
+        "assetId": "asset-prop-perch-stand"
+      }
+    },
+    {
+      "id": "node-prop-vine-swing",
+      "type": "image",
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · vine-swing.png",
+      "description": "藤蔓暗秋千：顶端麻绳结垂下两条活藤与细叶，兜住一根苔藓弯曲小枝，与树冠融为一体。",
+      "data": {
+        "prompt": "2D hand-drawn watercolor picture-book game prop: a tiny rustic swing meant to be hidden among foliage...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [],
+        "assetId": "asset-prop-vine-swing"
+      }
     }
   ],
   "edges": [],

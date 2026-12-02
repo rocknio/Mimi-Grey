@@ -47,6 +47,7 @@ import {
 } from './data/levels';
 import { clearSaveData, createDefaultSave, loadSaveData, persistSaveData } from './storage/save';
 import { audioEngine } from './audio/soundscape';
+import { HABITAT_FIXTURES_VISIBLE } from './canvas/sanctuaryArt';
 import { SanctuaryCanvas, SanctuaryCanvasHandle } from './components/SanctuaryCanvas';
 import { HatchOverlay } from './components/HatchOverlay';
 import { LevelCareOverlay } from './components/LevelCareOverlay';
@@ -378,7 +379,7 @@ export default function App() {
     setToolMode('pet');
     setActivePopover('none');
     canvasRef.current?.triggerFlightTour();
-    showToast('灰宝宝展翅飞起来啦！轻点空中、站架、秋千或鸟笼也能互动哦~');
+    showToast('灰宝宝展翅飞起来啦！轻点空中、树枝暗秋千或树上的吊笼都能互动哦~');
   };
 
   const handleSendToSwing = () => {
@@ -386,7 +387,7 @@ export default function App() {
     setToolMode('pet');
     setActivePopover('none');
     canvasRef.current?.sendToSwing();
-    showToast('灰宝宝展翅飞向空中秋千，准备快乐荡秋千啦~');
+    showToast('灰宝宝飞进藤蔓间，原来藏着一个小小的暗秋千~');
   };
 
   const handleSendToStand = () => {
@@ -394,7 +395,7 @@ export default function App() {
     setToolMode('pet');
     setActivePopover('none');
     canvasRef.current?.sendToStand();
-    showToast('灰宝宝飞到原木站架上歇脚看风景啦~');
+    showToast('灰宝宝飞到树枝站架上歇脚看风景啦~');
   };
 
   const handleSendToCage = (action?: 'eat' | 'drink') => {
@@ -473,7 +474,8 @@ export default function App() {
     }
   };
 
-  const unlockedDecorList = DECOR_LIST.filter((d) => save.clearedLevels.includes(d.unlockLevel));
+  const visibleDecorList = DECOR_LIST.filter((d) => d.id !== 'lamp');
+  const unlockedDecorList = visibleDecorList.filter((d) => save.clearedLevels.includes(d.unlockLevel));
 
   const dailyTasks = useMemo(
     () => [
@@ -511,8 +513,8 @@ export default function App() {
       },
       {
         id: 'aerial-swing',
-        title: '飞上空中秋千荡秋千',
-        desc: `点击窗前空中秋千或按钮，让灰宝宝快乐晃悠（已玩 ${save.careTasks.swingPlayCount} 次）`,
+        title: '飞进藤蔓间的暗秋千',
+        desc: `点击树枝藤蔓里的暗秋千或按钮，让灰宝宝随枝摇曳（已玩 ${save.careTasks.swingPlayCount} 次）`,
         done: save.careTasks.swingPlayCount >= 1,
         count: save.careTasks.swingPlayCount,
         actionLabel: '去荡秋千',
@@ -521,8 +523,8 @@ export default function App() {
       },
       {
         id: 'perch-stand',
-        title: '停上原木站架歇脚',
-        desc: `点击左侧原木站架，让灰宝宝站高看风景（已停靠 ${save.careTasks.perchRestCount} 次）`,
+        title: '停上树枝站架歇脚',
+        desc: `点击左侧树枝站架，让灰宝宝站高看风景（已停靠 ${save.careTasks.perchRestCount} 次）`,
         done: save.careTasks.perchRestCount >= 1,
         count: save.careTasks.perchRestCount,
         actionLabel: '飞上站架',
@@ -533,7 +535,11 @@ export default function App() {
     [save.cageFood, save.cageWater, save.careTasks, handleRefillCageFood, handleRefillCageWater]
   );
 
-  const completedDailyTaskCount = dailyTasks.filter((t) => t.done).length;
+  const activeDailyTasks = HABITAT_FIXTURES_VISIBLE
+    ? dailyTasks
+    : dailyTasks.filter((t) => t.id === 'cage-refill-food' || t.id === 'refill-food' || t.id === 'refill-water');
+
+  const completedDailyTaskCount = activeDailyTasks.filter((t) => t.done).length;
   const needsCageRefill = save.cageFood <= 25 || save.cageWater <= 25;
 
   return (
@@ -660,23 +666,25 @@ export default function App() {
 
           {/* Top-Right: Minimalist Feather Land circular icon tools */}
           <div className="hud-top-right">
-            <button
-              type="button"
-              className={`icon-circle-btn tasks-pill-btn ${activePopover === 'tasks' ? 'active' : ''} ${needsCageRefill ? 'needs-care' : ''}`}
-              onClick={() => {
-                audioEngine.playClick();
-                setActivePopover((p) => (p === 'tasks' ? 'none' : 'tasks'));
-              }}
-              data-testid="tasks-btn"
-              title="日常照护任务（加食、加水、秋千、站架）"
-              aria-label="日常照护任务"
-            >
-              <ClipboardList size={16} />
-              <span className="tasks-pill-label">
-                任务 {completedDailyTaskCount}/{dailyTasks.length}
-              </span>
-              {needsCageRefill && <span className="tasks-alert-dot" />}
-            </button>
+            {HABITAT_FIXTURES_VISIBLE && (
+              <button
+                type="button"
+                className={`icon-circle-btn tasks-pill-btn ${activePopover === 'tasks' ? 'active' : ''} ${needsCageRefill ? 'needs-care' : ''}`}
+                onClick={() => {
+                  audioEngine.playClick();
+                  setActivePopover((p) => (p === 'tasks' ? 'none' : 'tasks'));
+                }}
+                data-testid="tasks-btn"
+                title="日常照护任务（加食、加水、秋千、站架）"
+                aria-label="日常照护任务"
+              >
+                <ClipboardList size={16} />
+                <span className="tasks-pill-label">
+                  任务 {completedDailyTaskCount}/{activeDailyTasks.length}
+                </span>
+                {needsCageRefill && <span className="tasks-alert-dot" />}
+              </button>
+            )}
 
             <button
               type="button"
@@ -867,7 +875,7 @@ export default function App() {
             <div className="popover-header">
               <span>
                 <ClipboardList size={16} style={{ verticalAlign: '-2px', marginRight: 6 }} />
-                日常照护任务 ({completedDailyTaskCount}/{dailyTasks.length})
+                日常照护任务 ({completedDailyTaskCount}/{activeDailyTasks.length})
               </span>
               <button type="button" className="close-mini" onClick={() => setActivePopover('none')} aria-label="关闭">
                 <X size={16} />
@@ -952,7 +960,7 @@ export default function App() {
             </div>
 
             <div className="daily-tasks-list">
-              {dailyTasks.map((task) => (
+              {activeDailyTasks.map((task) => (
                 <div
                   key={task.id}
                   className={`daily-task-row ${task.done ? 'done' : ''}`}
@@ -1119,7 +1127,7 @@ export default function App() {
             </div>
             <p className="panel-sub-note">每通关 1 道疾病守护关即可获得 1 件专属手绘摆件。启用后可直接在本界面外拖拽调整位置。</p>
             <div className="decor-grid">
-              {DECOR_LIST.map((item) => {
+              {visibleDecorList.map((item) => {
                 const unlocked = save.clearedLevels.includes(item.unlockLevel);
                 const enabled = save.enabledDecor.includes(item.id);
                 return (

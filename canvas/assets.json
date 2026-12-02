@@ -101,6 +101,36 @@
       "path": ".ohmygame/media/imported/2D-game-animation-sprite-sheet-arranged-6.png",
       "libraryAssetId": "67706f72-106d-4f90-95b7-95be84ec53ba",
       "prompt": "2D game animation sprite sheet arranged in an EXACT 2x2 uniform grid (2 columns, 2 rows, 4 equal square cells, NO grid lines, NO borders, NO frames, NO text, NO numbers) of the EXACT same chubby baby African Grey Parrot chick from the reference image pecking and eating food from the ground facing right in side-three-quarter profile. Strictly preserve the EXACT baby chick proportions from the reference image: round plump fluffy pale-grey downy body, cute oversized round head, huge sparkling dark round baby eyes inside white eye patch, small black curved baby beak, short fluffy wings, and short soft coral-pink baby tail feathers (DO NOT turn it into a slender adult parrot). Identical character size and planted feet ground baseline across all 4 cells. Top-left cell (frame 1): tipping round head down curiously toward the ground in front of feet. Top-right cell (frame 2): leaning plump body down to peck the floor near front feet, tiny black beak slightly open at ground level, short coral tail tipped slightly up for balance. Bottom-left cell (frame 3): lifting chubby head back up with adorable happy closed-crescent smiling eye, chewing happily with puffed cheeks. Bottom-right cell (frame 4): upright satisfied cute baby pose with big sparkling eye, ready to loop smoothly. Strictly NO food pellets drawn on the ground, NO bowls, placed on a completely flat, solid, uniform bright chroma-key neon green background (#00FF00) with ZERO shadows, ZERO floor, ZERO divider lines, ZERO text."
+    },
+    "asset-prop-tree-trunk": {
+      "name": "tree-trunk.png",
+      "path": ".ohmygame/media/generated/image-7fa8d5b9-f118-49c8-af25-2aaf667399d1.png",
+      "description": "仿真假树主干：干燥树枝立柱，带树皮沟纹、苔藓与两根小枝，底端切平立于地面。",
+      "prompt": "2D hand-drawn watercolor picture-book game prop: a single thick tapered dried tree branch used as an indoor decorative trunk..."
+    },
+    "asset-prop-tree-bough": {
+      "name": "tree-bough.png",
+      "path": ".ohmygame/media/generated/image-fd7745ba-be47-423b-ad22-fd91c2a57d59.png",
+      "description": "仿真假树横枝：横贯画面的粗壮树枝，带叶簇、白花、红浆果与两条垂蔓，用于悬吊秋千与鸟笼。",
+      "prompt": "2D hand-drawn watercolor picture-book game prop: a single long thick tree bough spanning the entire width..."
+    },
+    "asset-prop-birdcage": {
+      "name": "birdcage.png",
+      "path": ".ohmygame/media/generated/image-f8e4a3a2-a4a5-40cc-b2de-5a72f01bda1b.png",
+      "description": "豪华拟物黄铜悬挂鸟笼：穹顶卷草镂空、珠饰镶边、绞花立柱、敞开笼门、木托盘与褶皱防撒裙、双陶碗与吊链。",
+      "prompt": "2D hand-drawn watercolor picture-book game prop: an ornate luxurious Victorian hanging birdcage..."
+    },
+    "asset-prop-perch-stand": {
+      "name": "perch-stand.png",
+      "path": ".ohmygame/media/generated/image-2143fad4-c00e-4038-84bf-c77fe67ac68b.png",
+      "description": "树枝站架：车木圆底盘、天然树枝立柱与横杆、麻绳缠绕与彩珠啃咬挂饰。",
+      "prompt": "2D hand-drawn watercolor picture-book game prop: a small natural apple-wood bird perch stand..."
+    },
+    "asset-prop-vine-swing": {
+      "name": "vine-swing.png",
+      "path": ".ohmygame/media/generated/image-c5137a07-1d6e-45d8-b8e8-9d6508a88411.png",
+      "description": "藤蔓暗秋千：顶端麻绳结垂下两条活藤与细叶，兜住一根苔藓弯曲小枝，与树冠融为一体。",
+      "prompt": "2D hand-drawn watercolor picture-book game prop: a tiny rustic swing meant to be hidden among foliage..."
     }
   }
 }

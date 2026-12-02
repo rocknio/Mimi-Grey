@@ -13,10 +13,14 @@ import {
   drawParticle,
   drawPerchStand,
   drawSanctuaryBackground,
+  drawSanctuaryTree,
+  drawTreeForegroundAccents,
+  PropImages,
   FloatingParticle,
   FoodPellet,
   getSanctuaryFixtureLayout,
   GreyBabySprites,
+  HABITAT_FIXTURES_VISIBLE,
   PALETTE,
 } from '../canvas/sanctuaryArt';
 
@@ -37,6 +41,17 @@ const BIRD_SPRITE_PATHS = {
   walkStrip: './assets/greybaby-walk-strip.png',
   eatStrip: './assets/greybaby-eat-strip.png',
   flyStrip: './assets/greybaby-fly-strip.png',
+} as const;
+
+/** Decor props temporarily retired from the room. */
+const HIDDEN_DECOR_IDS: DecorId[] = ['lamp'];
+
+const PROP_IMAGE_PATHS = {
+  trunk: './assets/tree-trunk.png',
+  bough: './assets/tree-bough.png',
+  cage: './assets/birdcage.png',
+  stand: './assets/perch-stand.png',
+  swing: './assets/vine-swing.png',
 } as const;
 
 export type BirdActivityZone =
@@ -200,6 +215,9 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
       activity: BirdActivityZone;
       airHopsLeft: number;
       roamCountSinceFlight: number;
+      flightPath: { x: number; y: number }[];
+      flightWobblePhase: number;
+      prevHeading: number;
       actionElapsed: number;
       cageActionTick: number;
     }>({
@@ -211,6 +229,9 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
       roamCountSinceFlight: 0,
       actionElapsed: 0,
       cageActionTick: 0,
+      flightPath: [],
+      flightWobblePhase: 0,
+      prevHeading: Number.NaN,
     });
 
     // Smooth pendulum state for the aerial hanging swing
@@ -232,6 +253,7 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
     const draggingDecorRef = useRef<DecorId | null>(null);
     const sceneImagesRef = useRef<Partial<Record<WeatherMode, HTMLImageElement>>>({});
     const birdSpritesRef = useRef<GreyBabySprites>({});
+    const propImagesRef = useRef<PropImages>({});
     const weatherFadeRef = useRef<{ current: WeatherMode; prev: WeatherMode; alpha: number }>({
       current: weather,
       prev: weather,
@@ -253,6 +275,13 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
         img.decoding = 'async';
         img.src = BIRD_SPRITE_PATHS[key];
         birdSpritesRef.current[key] = img;
+      });
+      (Object.keys(PROP_IMAGE_PATHS) as (keyof typeof PROP_IMAGE_PATHS)[]).forEach((key) => {
+        if (propImagesRef.current[key]) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = PROP_IMAGE_PATHS[key];
+        propImagesRef.current[key] = img;
       });
     }, []);
 
@@ -302,7 +331,80 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
       };
     };
 
+    const clampNorm = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+
+    /**
+     * Random flight-choreography planner. Picks one of several arcs (sweeping pass,
+     * climbing arc, low swoop, full loop, zig-zag or tightening spiral) and emits a
+     * short list of waypoints inside the air space; the bird then flies through them
+     * with a sinusoidal lateral wobble and banks into the turns.
+     */
+    const planFlightPath = (fromX: number, fromY: number, targetX?: number, targetY?: number) => {
+      const tp = targetPosRef.current;
+      const AX0 = 0.15;
+      const AX1 = 0.85;
+      const AY0 = 0.2;
+      const AY1 = 0.6;
+      const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+      const push = (x: number, y: number) =>
+        pts.push({ x: clampNorm(x, AX0, AX1), y: clampNorm(y, AY0, AY1) });
+
+      const pts: { x: number; y: number }[] = [];
+      const farX = fromX < 0.5 ? rnd(0.6, 0.84) : rnd(0.16, 0.4);
+      const shapes = ['sweep', 'arc', 'swoop', 'loop', 'zigzag', 'spiral'];
+      const shape = shapes[Math.floor(Math.random() * shapes.length)];
+
+      if (shape === 'sweep') {
+        push((fromX + farX) * 0.5, clampNorm(fromY - rnd(0.06, 0.2), AY0, AY1));
+        push(farX, rnd(AY0 + 0.02, AY1 - 0.1));
+      } else if (shape === 'arc') {
+        push(fromX + (farX - fromX) * 0.3, AY0 + 0.02);
+        push(fromX + (farX - fromX) * 0.72, AY0 + 0.07);
+        push(farX, rnd(AY0 + 0.08, AY1 - 0.1));
+      } else if (shape === 'swoop') {
+        push(fromX + (farX - fromX) * 0.45, AY1 - rnd(0, 0.05));
+        push(farX, rnd(AY0 + 0.03, AY0 + 0.16));
+      } else if (shape === 'loop') {
+        const lcx = clampNorm((fromX + farX) / 2, AX0 + 0.09, AX1 - 0.09);
+        const lcy = clampNorm((fromY + AY0) / 2 + 0.06, AY0 + 0.08, AY1 - 0.08);
+        const r = rnd(0.07, 0.1);
+        const dir = Math.random() < 0.5 ? 1 : -1;
+        for (let i = 1; i <= 6; i++) {
+          const a = (i / 6) * Math.PI * 2 * dir;
+          push(lcx + Math.cos(a) * r, lcy + Math.sin(a) * r * 0.72);
+        }
+        push(farX, rnd(AY0 + 0.04, AY1 - 0.12));
+      } else if (shape === 'zigzag') {
+        const px = farX;
+        push(fromX + (px - fromX) * 0.33, AY0 + rnd(0.02, 0.08));
+        push(fromX + (px - fromX) * 0.66, AY1 - rnd(0.04, 0.12));
+        push(px, rnd(AY0 + 0.06, AY1 - 0.14));
+      } else {
+        const scx = clampNorm(farX, AX0 + 0.1, AX1 - 0.1);
+        const scy = clampNorm((AY0 + AY1) / 2, AY0 + 0.09, AY1 - 0.09);
+        for (let i = 0; i < 5; i++) {
+          const a = (i / 4) * Math.PI * 1.5;
+          const r = 0.11 - i * 0.018;
+          push(scx + Math.cos(a) * r, scy + Math.sin(a) * r * 0.8);
+        }
+      }
+
+      if (typeof targetX === 'number' && typeof targetY === 'number') {
+        push(targetX, targetY);
+      }
+
+      tp.flightPath = pts;
+      tp.flightWobblePhase = Math.random() * Math.PI * 2;
+      tp.prevHeading = Number.NaN;
+      tp.activity = 'air';
+      tp.waitTimer = 0;
+      tp.airHopsLeft = 0;
+      tp.roamCountSinceFlight = 0;
+      return pts;
+    };
+
     const sendBirdToStandInternal = () => {
+      if (!HABITAT_FIXTURES_VISIBLE) return;
       const { w, h } = getCanvasDims();
       const layout = getSanctuaryFixtureLayout(w, h, swingPhysicsRef.current.angle);
       const target = footPxToBirdNorm(layout.stand.perchX, layout.stand.perchY, w, h);
@@ -322,6 +424,7 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
     };
 
     const sendBirdToSwingInternal = () => {
+      if (!HABITAT_FIXTURES_VISIBLE) return;
       const { w, h } = getCanvasDims();
       const layout = getSanctuaryFixtureLayout(w, h, swingPhysicsRef.current.angle);
       const target = footPxToBirdNorm(layout.swing.barX, layout.swing.barY, w, h);
@@ -341,6 +444,7 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
     };
 
     const sendBirdToCageInternal = (preferred?: 'eat' | 'drink') => {
+      if (!HABITAT_FIXTURES_VISIBLE) return;
       const { w, h } = getCanvasDims();
       const { cageFood: curFood, cageWater: curWater } = propsRef.current;
       let action: 'eat' | 'drink' | null = null;
@@ -445,12 +549,7 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
           typeof targetY === 'number'
             ? Math.max(0.24, Math.min(0.56, targetY))
             : 0.30 + Math.random() * 0.18;
-        tp.activity = 'air';
-        tp.x = nx;
-        tp.y = ny;
-        tp.airHopsLeft = 1;
-        tp.waitTimer = 0;
-        tp.roamCountSinceFlight = 0;
+        planFlightPath(b.x, b.y, nx, ny);
         b.mood = 'fly';
         b.facing = nx >= b.x ? 1 : -1;
         propsRef.current.onBirdFly?.();
@@ -564,7 +663,7 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
         const w = canvas.clientWidth || window.innerWidth;
         const h = canvas.clientHeight || window.innerHeight;
         const unit = Math.min(w, h);
-        const showFixtures = !curLevel;
+        const showFixtures = !curLevel && HABITAT_FIXTURES_VISIBLE;
 
         // Update aerial swing pendulum physics
         const sp = swingPhysicsRef.current;
@@ -648,9 +747,20 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
             // If pellets are dropped on the floor while resting on stand/swing, swoop down to eat them!
             tp.activity = 'floor';
             const nearest = pellets[0];
+            // Stand so the BEAK (not the body centre) lands on the food: the sprite's beak
+            // tip sits roughly 0.3 x birdSize to the facing side of the feet anchor.
+            const chickNow = b.growthStage <= 4;
+            const eatSpriteScale = chickNow
+              ? 0.94 + b.growthStage * 0.058
+              : 1.18 + (b.growthStage - 5) * 0.064;
+            const eatBirdPx = Math.max(66, Math.min(118, Math.min(w, h) * 0.155));
+            const eatDrawH = eatBirdPx * 1.48 * eatSpriteScale * (chickNow ? 1.08 : 1.11);
+            const beakCellDx = chickNow ? 176 : 182; // measured from the eat sprite frames
             const sideDir = b.x <= nearest.x ? -1 : 1;
-            const eatStandX = Math.max(0.14, Math.min(0.86, nearest.x + sideDir * 0.048));
-            const eatStandY = nearest.y;
+            const beakReach = ((beakCellDx / 512) * eatDrawH) / w;
+            const eatStandX = Math.max(0.14, Math.min(0.86, nearest.x + sideDir * beakReach));
+            // tiny bit closer to the food line so the low head really dips onto it
+            const eatStandY = Math.max(0.2, nearest.y - 0.004);
             const dx = eatStandX - b.x;
             const dy = eatStandY - b.y;
             const dist = Math.hypot(dx, dy);
@@ -918,42 +1028,54 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
                 }
               }
             } else if (tp.activity === 'air') {
-              // Graceful mid-air flight across the sunlit sanctuary window & upper room
-              const dx = tp.x - b.x;
-              const dy = tp.y - b.y;
+              // Free flight along a randomly choreographed path
+              if (tp.flightPath.length === 0) {
+                planFlightPath(b.x, b.y);
+              }
+              const node = tp.flightPath[0];
+              const dx = node.x - b.x;
+              const dy = node.y - b.y;
               const dist = Math.hypot(dx, dy);
-              if (dist > 0.024) {
-                const flySpeed = 0.24;
-                if (Math.abs(dx) > 0.005) b.facing = dx >= 0 ? 1 : -1;
-                b.x += (dx / dist) * flySpeed * dt;
-                b.y += (dy / dist) * flySpeed * dt;
+
+              if (dist <= 0.022) {
+                tp.flightPath.shift();
+                if (tp.flightPath.length === 0) {
+                  // Tour finished -> glide down to the rug
+                  tp.activity = 'floor';
+                  tp.x = 0.32 + Math.random() * 0.36;
+                  tp.y = 0.76 + Math.random() * 0.08;
+                  tp.waitTimer = 2.2 + Math.random() * 2.6;
+                }
+              } else {
+                const inv = 1 / Math.max(0.001, dist);
+                const nx = dx * inv;
+                const ny = dy * inv;
+                // organic lateral wobble so the route curves instead of running straight
+                const wobble = Math.sin(time * 2.4 + tp.flightWobblePhase) * 0.22;
+                const cruise = 0.2 + Math.min(0.1, dist * 0.4);
+                b.x = clampNorm(b.x + (nx - ny * wobble) * cruise * dt, 0.12, 0.88);
+                b.y = clampNorm(b.y + (ny + nx * wobble) * cruise * dt, 0.19, 0.66);
                 b.mood = 'fly';
                 b.altitude = Math.max(0, (groundShadowY - b.y) * h);
-                const verticalRatio = dy / Math.max(0.04, dist);
-                b.flightTilt = Math.max(-0.24, Math.min(0.24, verticalRatio * 0.28));
+                if (Math.abs(dx) > 0.005) b.facing = dx >= 0 ? 1 : -1;
+
+                // bank into turns: use the heading change rate as a pitch/lean hint
+                const heading = Math.atan2(dy, dx);
+                if (!Number.isNaN(tp.prevHeading)) {
+                  let dh = heading - tp.prevHeading;
+                  while (dh > Math.PI) dh -= Math.PI * 2;
+                  while (dh < -Math.PI) dh += Math.PI * 2;
+                  const targetTilt = clampNorm(dh * 1.8 + ny * 0.2, -0.3, 0.3);
+                  b.flightTilt += (targetTilt - b.flightTilt) * Math.min(1, dt * 7);
+                }
+                tp.prevHeading = heading;
                 b.headTilt = 0;
+
                 if (flapSfxCooldownRef.current <= 0) {
                   flapSfxCooldownRef.current = 0.46;
                   if (Math.random() < 0.35) {
                     spawnParticles(b.x * w, b.y * h + 10, 1, 'sparkle', ['#FAF4E8', '#F4D99B'], 18);
                   }
-                }
-              } else if (tp.airHopsLeft > 0) {
-                tp.airHopsLeft -= 1;
-                tp.x = b.x < 0.5 ? 0.58 + Math.random() * 0.16 : 0.24 + Math.random() * 0.16;
-                tp.y = 0.28 + Math.random() * 0.22;
-              } else {
-                // After mid-air tour, smoothly land on the swing, perch stand, or braided rug!
-                const landRoll = Math.random();
-                if (landRoll < 0.42 && curWeather !== 'night') {
-                  sendBirdToSwingInternal();
-                } else if (landRoll < 0.7) {
-                  sendBirdToStandInternal();
-                } else {
-                  tp.activity = 'floor';
-                  tp.x = 0.32 + Math.random() * 0.36;
-                  tp.y = 0.76 + Math.random() * 0.08;
-                  tp.waitTimer = 2.4 + Math.random() * 2.8;
                 }
               }
             } else {
@@ -999,12 +1121,9 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
                     } else if (pick < 0.86 && (curCageFood > 0 || curCageWater > 0)) {
                       sendBirdToCageInternal();
                     } else {
-                      tp.activity = 'air';
-                      tp.x = b.x < 0.5 ? 0.58 + Math.random() * 0.16 : 0.24 + Math.random() * 0.16;
-                      tp.y = 0.28 + Math.random() * 0.18;
-                      tp.airHopsLeft = 1;
-                      tp.roamCountSinceFlight = 0;
-                      b.facing = tp.x >= b.x ? 1 : -1;
+                      const path = planFlightPath(b.x, b.y);
+                      const firstNode = path[0] ?? { x: b.x, y: b.y };
+                      b.facing = firstNode.x >= b.x ? 1 : -1;
                       propsRef.current.onBirdFly?.();
                     }
                   } else {
@@ -1066,11 +1185,12 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
 
         // Background/wall/window/hanging decor behind bird
         const decorScale = Math.max(46, Math.min(84, unit * 0.11));
-        const backDecors = curDecor.filter((id) => {
+        const visibleDecor = curDecor.filter((id) => !HIDDEN_DECOR_IDS.includes(id));
+        const backDecors = visibleDecor.filter((id) => {
           const m = DECOR_LIST.find((d) => d.id === id);
           return m && m.zone !== 'floor';
         });
-        const floorDecors = curDecor.filter((id) => {
+        const floorDecors = visibleDecor.filter((id) => {
           const m = DECOR_LIST.find((d) => d.id === id);
           return m && m.zone === 'floor';
         });
@@ -1080,11 +1200,32 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
           drawDecorItem(ctx, id, pos.x * w, pos.y * h, decorScale, time, curWeather, curTool === 'decor');
         });
 
-        // Permanent habitat fixtures: Aerial Swing (behind bird so feet perch cleanly on bar), Perch Stand, & Birdcage Back Layer
+        // Permanent habitat fixtures: faux branch tree (boughs that hold everything),
+        // the hidden vine swing, the perch stand, and the luxury hanging cage back layer.
         if (showFixtures) {
-          drawAerialSwing(ctx, fixtures.swing, fixtureHighlightRef.current.kind === 'swing');
-          drawPerchStand(ctx, fixtures.stand, fixtureHighlightRef.current.kind === 'stand');
-          drawBirdcageBack(ctx, fixtures.cage, curCageFood, curCageWater, time);
+          drawSanctuaryTree(ctx, fixtures.tree, propImagesRef.current, time);
+          drawAerialSwing(
+            ctx,
+            fixtures.swing,
+            propImagesRef.current.swing,
+            fixtureHighlightRef.current.kind === 'swing',
+            time
+          );
+          drawTreeForegroundAccents(ctx, fixtures.tree, time);
+          drawPerchStand(
+            ctx,
+            fixtures.stand,
+            propImagesRef.current.stand,
+            fixtureHighlightRef.current.kind === 'stand'
+          );
+          drawBirdcageBack(
+            ctx,
+            fixtures.cage,
+            curCageFood,
+            curCageWater,
+            time,
+            propImagesRef.current.cage
+          );
         }
 
         // Show subtle anchor hints when in decor mode
@@ -1094,7 +1235,7 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
           ctx.strokeStyle = PALETTE.sage;
           ctx.lineWidth = 1.5;
           DECOR_LIST.forEach((d) => {
-            if (!curDecor.includes(d.id)) return;
+            if (!curDecor.includes(d.id) || HIDDEN_DECOR_IDS.includes(d.id)) return;
             const pos = getDecorPos(d.id);
             ctx.beginPath();
             ctx.arc(pos.x * w, pos.y * h + decorScale * 0.52, 5, 0, Math.PI * 2);
@@ -1127,8 +1268,28 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
           ctx.restore();
         }
 
-        // Food pellets
-        pelletsRef.current.forEach((pellet) => drawFoodPellet(ctx, pellet, w, h));
+        // Food pellets — the crumb currently being pecked is drawn right at the beak tip
+        {
+          const chickNow = b.growthStage <= 4;
+          const eatSpriteScale = chickNow
+            ? 0.94 + b.growthStage * 0.058
+            : 1.18 + (b.growthStage - 5) * 0.064;
+          const eatBirdPx = Math.max(66, Math.min(118, unit * 0.155));
+          const eatDrawH = eatBirdPx * 1.48 * eatSpriteScale * (chickNow ? 1.08 : 1.11);
+          const beakCellDx = chickNow ? 176 : 182;
+          const beakCellDy = chickNow ? -122 : -112;
+          const feetY = b.y * h + eatBirdPx * 0.54;
+          const peckingId = b.mood === 'peck' && eatStartRef.current ? eatStartRef.current.pelletId : null;
+          pelletsRef.current.forEach((pellet) => {
+            if (pellet.id === peckingId) {
+              const bx = b.x * w + b.facing * (beakCellDx / 512) * eatDrawH;
+              const by = feetY + (beakCellDy / 512) * eatDrawH;
+              drawFoodPellet(ctx, { ...pellet, x: bx / w, y: by / h }, w, h);
+            } else {
+              drawFoodPellet(ctx, pellet, w, h);
+            }
+          });
+        }
 
         const birdInCage =
           tp.activity === 'in_cage_eat' || tp.activity === 'in_cage_drink';
@@ -1141,7 +1302,8 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
             curCageFood,
             curCageWater,
             time,
-            fixtureHighlightRef.current.kind === 'cage'
+            fixtureHighlightRef.current.kind === 'cage',
+            propImagesRef.current.cage
           );
         }
 
@@ -1160,7 +1322,8 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
             curCageFood,
             curCageWater,
             time,
-            fixtureHighlightRef.current.kind === 'cage'
+            fixtureHighlightRef.current.kind === 'cage',
+            propImagesRef.current.cage
           );
         }
 
@@ -1210,6 +1373,7 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
         const hitRadius = Math.max(44, Math.min(w, h) * 0.08);
         for (let i = curDecor.length - 1; i >= 0; i--) {
           const id = curDecor[i];
+          if (HIDDEN_DECOR_IDS.includes(id)) continue;
           const meta = DECOR_LIST.find((d) => d.id === id);
           const pos = curPos[id] || (meta ? { x: meta.defaultX, y: meta.defaultY } : { x: 0.5, y: 0.5 });
           if (Math.hypot(px - pos.x * w, py - pos.y * h) <= hitRadius) {
@@ -1277,6 +1441,8 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
 
       // Interactive sanctuary fixtures in normal habitat mode
       if (curTool === 'pet' && !curLevel) {
+        // Fixture hit tests only exist while the painted props are shown
+        if (HABITAT_FIXTURES_VISIBLE) {
         // 1) Aerial Swing hit test -> beckon Grey Baby to fly up & swing!
         if (Math.hypot(px - fixtures.swing.barX, py - fixtures.swing.barY) <= fixtures.swing.hitRadius) {
           sendBirdToSwingInternal();
@@ -1320,17 +1486,14 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
           return;
         }
 
+        }
+
         // 4) Open air or cozy floor tap -> free flight or stroll
         const tp = targetPosRef.current;
         if (ny >= 0.18 && ny <= 0.62) {
           const flyX = Math.max(0.16, Math.min(0.84, nx));
           const flyY = Math.max(0.24, Math.min(0.56, ny));
-          tp.activity = 'air';
-          tp.x = flyX;
-          tp.y = flyY;
-          tp.airHopsLeft = 1;
-          tp.waitTimer = 0;
-          tp.roamCountSinceFlight = 0;
+          planFlightPath(b.x, b.y, flyX, flyY);
           b.facing = flyX >= b.x ? 1 : -1;
           spawnParticles(flyX * w, flyY * h, 5, 'sparkle', ['#FAF4E8', '#F4C96B'], 36);
           propsRef.current.onBirdFly?.();
