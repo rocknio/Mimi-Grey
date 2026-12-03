@@ -1,4 +1,4 @@
-import { AmbienceState, CareTasksState, DecorId, SaveData, WeatherMode } from '../types/game';
+import { AmbienceState, CareTasksState, DecorId, SaveData, SceneThemeMode, WeatherMode } from '../types/game';
 
 const STORAGE_KEY = 'mimi_greybaby_cozy_save_v1';
 
@@ -27,6 +27,7 @@ export function createDefaultSave(): SaveData {
     clearedLevels: [],
     endingWatched: false,
     weather: 'morning',
+    sceneTheme: 'forest',
     ambience: { ...DEFAULT_AMBIENCE },
     enabledDecor: [],
     decorPositions: {},
@@ -53,6 +54,8 @@ export function loadSaveData(): SaveData {
     const weatherValid: WeatherMode[] = ['morning', 'afternoon', 'rain', 'sunset', 'night'];
     const weather: WeatherMode =
       parsed.weather && weatherValid.includes(parsed.weather) ? parsed.weather : def.weather;
+    const sceneTheme: SceneThemeMode =
+      parsed.sceneTheme === 'cottage' || parsed.sceneTheme === 'forest' ? parsed.sceneTheme : 'forest';
     const enabledDecor = Array.isArray(parsed.enabledDecor)
       ? (parsed.enabledDecor.filter((d) => typeof d === 'string') as DecorId[])
       : [];
@@ -62,6 +65,7 @@ export function loadSaveData(): SaveData {
       clearedLevels: cleared,
       endingWatched: Boolean(parsed.endingWatched),
       weather,
+      sceneTheme,
       ambience: {
         ...DEFAULT_AMBIENCE,
         ...(parsed.ambience || {}),

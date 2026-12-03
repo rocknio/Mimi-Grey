@@ -442,9 +442,6 @@
     {
       "id": "node-prop-tree-trunk",
       "type": "image",
-      "parentId": "group-sanctuary-scenes",
-      "title": "生产资产 · tree-trunk.png",
-      "description": "仿真假树主干：干燥树枝立柱，带树皮沟纹、苔藓与两根小枝，底端切平立于地面。",
       "data": {
         "prompt": "2D hand-drawn watercolor picture-book game prop: a single thick tapered dried tree branch used as an indoor decorative trunk...",
         "presetId": "scene",
@@ -456,14 +453,14 @@
         "aspectRatio": "3:2",
         "images": [],
         "assetId": "asset-prop-tree-trunk"
-      }
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · tree-trunk.png",
+      "description": "仿真假树主干：干燥树枝立柱，带树皮沟纹、苔藓与两根小枝，底端切平立于地面。"
     },
     {
       "id": "node-prop-tree-bough",
       "type": "image",
-      "parentId": "group-sanctuary-scenes",
-      "title": "生产资产 · tree-bough.png",
-      "description": "仿真假树横枝：横贯画面的粗壮树枝，带叶簇、白花、红浆果与两条垂蔓，用于悬吊秋千与鸟笼。",
       "data": {
         "prompt": "2D hand-drawn watercolor picture-book game prop: a single long thick tree bough spanning the entire width...",
         "presetId": "scene",
@@ -475,14 +472,14 @@
         "aspectRatio": "3:2",
         "images": [],
         "assetId": "asset-prop-tree-bough"
-      }
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · tree-bough.png",
+      "description": "仿真假树横枝：横贯画面的粗壮树枝，带叶簇、白花、红浆果与两条垂蔓，用于悬吊秋千与鸟笼。"
     },
     {
       "id": "node-prop-birdcage",
       "type": "image",
-      "parentId": "group-sanctuary-scenes",
-      "title": "生产资产 · birdcage.png",
-      "description": "豪华拟物黄铜悬挂鸟笼：穹顶卷草镂空、珠饰镶边、绞花立柱、敞开笼门、木托盘与褶皱防撒裙、双陶碗与吊链。",
       "data": {
         "prompt": "2D hand-drawn watercolor picture-book game prop: an ornate luxurious Victorian hanging birdcage...",
         "presetId": "scene",
@@ -494,14 +491,14 @@
         "aspectRatio": "3:2",
         "images": [],
         "assetId": "asset-prop-birdcage"
-      }
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · birdcage.png",
+      "description": "豪华拟物黄铜悬挂鸟笼：穹顶卷草镂空、珠饰镶边、绞花立柱、敞开笼门、木托盘与褶皱防撒裙、双陶碗与吊链。"
     },
     {
       "id": "node-prop-perch-stand",
       "type": "image",
-      "parentId": "group-sanctuary-scenes",
-      "title": "生产资产 · perch-stand.png",
-      "description": "树枝站架：车木圆底盘、天然树枝立柱与横杆、麻绳缠绕与彩珠啃咬挂饰。",
       "data": {
         "prompt": "2D hand-drawn watercolor picture-book game prop: a small natural apple-wood bird perch stand...",
         "presetId": "scene",
@@ -513,14 +510,14 @@
         "aspectRatio": "3:2",
         "images": [],
         "assetId": "asset-prop-perch-stand"
-      }
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · perch-stand.png",
+      "description": "树枝站架：车木圆底盘、天然树枝立柱与横杆、麻绳缠绕与彩珠啃咬挂饰。"
     },
     {
       "id": "node-prop-vine-swing",
       "type": "image",
-      "parentId": "group-sanctuary-scenes",
-      "title": "生产资产 · vine-swing.png",
-      "description": "藤蔓暗秋千：顶端麻绳结垂下两条活藤与细叶，兜住一根苔藓弯曲小枝，与树冠融为一体。",
       "data": {
         "prompt": "2D hand-drawn watercolor picture-book game prop: a tiny rustic swing meant to be hidden among foliage...",
         "presetId": "scene",
@@ -532,7 +529,114 @@
         "aspectRatio": "3:2",
         "images": [],
         "assetId": "asset-prop-vine-swing"
-      }
+      },
+      "parentId": "group-sanctuary-scenes",
+      "title": "生产资产 · vine-swing.png",
+      "description": "藤蔓暗秋千：顶端麻绳结垂下两条活藤与细叶，兜住一根苔藓弯曲小枝，与树冠融为一体。"
+    },
+    {
+      "id": "group-featherland-forest",
+      "type": "group",
+      "data": {
+        "name": "《鸟语森林》（Feather Land）复刻森林原野大树场景"
+      },
+      "title": "鸟语森林经典大树生态区",
+      "description": "基于《鸟语森林》官方原版场景构图（左侧繁茂古木横枝、复古挂灯、野外帐篷窝、树桩与石头水盆）复刻生成的5个昼夜晨昏与天气背景。"
+    },
+    {
+      "id": "node-scene-featherland-morning",
+      "type": "image",
+      "data": {
+        "prompt": "2D hand-drawn clean line art storybook game scene background inspired by Feather Land (鸟语森林) Forest Biome...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [],
+        "assetId": "asset-scene-forest-morning"
+      },
+      "parentId": "group-featherland-forest",
+      "title": "鸟语森林原野大树 · 清晨暖阳",
+      "description": "清晨薄雾穿透森林树冠，斜洒在古木大树、林间帐篷与树桩水盆上，提供开阔的飞翔与漫步空间。"
+    },
+    {
+      "id": "node-scene-featherland-afternoon",
+      "type": "image",
+      "data": {
+        "prompt": "2D hand-drawn clean line art storybook game scene background inspired by Feather Land (鸟语森林) Forest Biome...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [],
+        "assetId": "asset-scene-forest-afternoon"
+      },
+      "parentId": "group-featherland-forest",
+      "title": "鸟语森林原野大树 · 明朗午后",
+      "description": "天光晴朗明亮，树影斑驳，野花烂漫，充满生机的午后自然森林。"
+    },
+    {
+      "id": "node-scene-featherland-rain",
+      "type": "image",
+      "data": {
+        "prompt": "2D hand-drawn clean line art storybook game scene background inspired by Feather Land (鸟语森林) Forest Biome...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [],
+        "assetId": "asset-scene-forest-rain"
+      },
+      "parentId": "group-featherland-forest",
+      "title": "鸟语森林原野大树 · 静谧细雨",
+      "description": "细雨霏霏雾气蒙蒙，帐篷内微亮暖灯，水盆与草地倒映出静谧雨中森林氛围。"
+    },
+    {
+      "id": "node-scene-featherland-sunset",
+      "type": "image",
+      "data": {
+        "prompt": "2D hand-drawn clean line art storybook game scene background inspired by Feather Land (鸟语森林) Forest Biome...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [],
+        "assetId": "asset-scene-forest-sunset"
+      },
+      "parentId": "group-featherland-forest",
+      "title": "鸟语森林原野大树 · 晚霞落日",
+      "description": "落日余晖染红远山与树梢，帐篷与草地沐浴在温柔安宁的蜜糖金光中。"
+    },
+    {
+      "id": "node-scene-featherland-night",
+      "type": "image",
+      "data": {
+        "prompt": "2D hand-drawn clean line art storybook game scene background inspired by Feather Land (鸟语森林) Forest Biome...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:2",
+        "images": [],
+        "assetId": "asset-scene-forest-night"
+      },
+      "parentId": "group-featherland-forest",
+      "title": "鸟语森林原野大树 · 静谧星夜",
+      "description": "幽蓝夜空挂着柔和新月与点点星芒，大树吊灯与帐篷散发温润烛光，萤火虫在林间浮游。"
     }
   ],
   "edges": [],

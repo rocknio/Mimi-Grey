@@ -1,5 +1,7 @@
 export type WeatherMode = 'morning' | 'afternoon' | 'rain' | 'sunset' | 'night';
 
+export type SceneThemeMode = 'cottage' | 'forest';
+
 export type GameScreen = 'title' | 'hatch' | 'habitat' | 'level' | 'ending';
 
 export type ToolMode = 'pet' | 'feed' | 'decor';
@@ -87,6 +89,7 @@ export interface SaveData {
   clearedLevels: number[];
   endingWatched: boolean;
   weather: WeatherMode;
+  sceneTheme?: SceneThemeMode;
   ambience: AmbienceState;
   enabledDecor: DecorId[];
   decorPositions: Partial<Record<DecorId, { x: number; y: number }>>;

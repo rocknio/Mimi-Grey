@@ -98,11 +98,57 @@
     "node-anim-chick-fly": {
       "x": 540,
       "y": 1870
+    },
+    "node-prop-tree-trunk": {
+      "x": 3700,
+      "y": 96
+    },
+    "node-prop-tree-bough": {
+      "x": 3700,
+      "y": 576
+    },
+    "node-prop-birdcage": {
+      "x": 3700,
+      "y": 1056
+    },
+    "node-prop-perch-stand": {
+      "x": 4260,
+      "y": 96
+    },
+    "node-prop-vine-swing": {
+      "x": 4260,
+      "y": 576
+    },
+    "group-featherland-forest": {
+      "x": 3140,
+      "y": 40,
+      "width": 1620,
+      "height": 840
+    },
+    "node-scene-featherland-morning": {
+      "x": 40,
+      "y": 70
+    },
+    "node-scene-featherland-afternoon": {
+      "x": 540,
+      "y": 70
+    },
+    "node-scene-featherland-rain": {
+      "x": 1040,
+      "y": 70
+    },
+    "node-scene-featherland-sunset": {
+      "x": 40,
+      "y": 440
+    },
+    "node-scene-featherland-night": {
+      "x": 540,
+      "y": 440
     }
   },
   "viewport": {
-    "x": 126.98146402013424,
-    "y": 183.5188955425508,
+    "x": 16.98146402013424,
+    "y": 212.5188955425508,
     "zoom": 0.22925016123088265
   },
   "view": "canvas"

@@ -258,7 +258,8 @@ export function drawIllustratedSanctuaryBackdrop(
   showNightLampGlow: boolean,
   currentImg: HTMLImageElement | null,
   prevImg: HTMLImageElement | null,
-  blendAlpha: number
+  blendAlpha: number,
+  isForestScene = false
 ): boolean {
   if (!currentImg || !currentImg.complete || currentImg.naturalWidth === 0) {
     return false;
@@ -272,38 +273,60 @@ export function drawIllustratedSanctuaryBackdrop(
     rect = drawCoverImage(ctx, currentImg, w, h, 1);
   }
 
-  // Compute arched window bounds relative to the illustrated 3:2 room layout
-  const winX = rect.drawX + rect.drawW * 0.275;
-  const winY = rect.drawY + rect.drawH * 0.085;
-  const winW = rect.drawW * 0.45;
-  const winH = rect.drawH * 0.49;
-
-  // Live atmospheric accents clipped to the cottage arched window
-  ctx.save();
-  drawRoundedRect(ctx, winX, winY, winW, winH, Math.min(winW, winH) * 0.22);
-  ctx.clip();
-
-  if (weather === 'night') {
-    // Gentle twinkling starlight sparkles in the night sky
-    for (let i = 0; i < 16; i++) {
-      const sx = winX + ((i * 67 + 19) % 100) * 0.01 * winW;
-      const sy = winY + ((i * 37 + 9) % 45) * 0.01 * winH;
-      const twinkle = 0.25 + 0.65 * Math.abs(Math.sin(time * 1.9 + i * 1.4));
-      ctx.fillStyle = `rgba(255, 248, 218, ${twinkle.toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(sx, sy, 1.2 + (i % 2) * 0.7, 0, Math.PI * 2);
-      ctx.fill();
+  if (isForestScene) {
+    // In Feather Land open-forest biome, stars and distant birds fly across the wide open sky canopy
+    if (weather === 'night') {
+      for (let i = 0; i < 24; i++) {
+        const sx = ((i * 127 + 23) % 100) * 0.01 * w;
+        const sy = ((i * 53 + 17) % 42) * 0.01 * h;
+        const twinkle = 0.25 + 0.65 * Math.abs(Math.sin(time * 1.9 + i * 1.4));
+        ctx.fillStyle = `rgba(255, 248, 218, ${twinkle.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 1.2 + (i % 2) * 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (weather !== 'rain') {
+      const birdCycle = (time * 0.045) % 1;
+      const bx = -30 + birdCycle * (w + 60);
+      const by = h * 0.18 + Math.sin(time * 2.8) * 10;
+      const silhouetteColor = weather === 'sunset' ? 'rgba(132, 82, 62, 0.65)' : 'rgba(84, 114, 92, 0.58)';
+      drawDistantSilhouetteBird(ctx, bx, by, time, silhouetteColor);
+      drawDistantSilhouetteBird(ctx, bx - 28, by + 12, time + 1.2, silhouetteColor);
     }
-  } else if (weather !== 'rain') {
-    // Distant tiny birds gently gliding past the sunlit forest window
-    const birdCycle = (time * 0.068) % 1;
-    const bx = winX - 24 + birdCycle * (winW + 48);
-    const by = winY + winH * 0.32 + Math.sin(time * 3.1) * 7;
-    const silhouetteColor = weather === 'sunset' ? 'rgba(132, 82, 62, 0.65)' : 'rgba(84, 114, 92, 0.58)';
-    drawDistantSilhouetteBird(ctx, bx, by, time, silhouetteColor);
-    drawDistantSilhouetteBird(ctx, bx - 20, by + 9, time + 1.3, silhouetteColor);
+  } else {
+    // Compute arched window bounds relative to the cottage 3:2 room layout
+    const winX = rect.drawX + rect.drawW * 0.275;
+    const winY = rect.drawY + rect.drawH * 0.085;
+    const winW = rect.drawW * 0.45;
+    const winH = rect.drawH * 0.49;
+
+    // Live atmospheric accents clipped to the cottage arched window
+    ctx.save();
+    drawRoundedRect(ctx, winX, winY, winW, winH, Math.min(winW, winH) * 0.22);
+    ctx.clip();
+
+    if (weather === 'night') {
+      // Gentle twinkling starlight sparkles in the night sky
+      for (let i = 0; i < 16; i++) {
+        const sx = winX + ((i * 67 + 19) % 100) * 0.01 * winW;
+        const sy = winY + ((i * 37 + 9) % 45) * 0.01 * winH;
+        const twinkle = 0.25 + 0.65 * Math.abs(Math.sin(time * 1.9 + i * 1.4));
+        ctx.fillStyle = `rgba(255, 248, 218, ${twinkle.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 1.2 + (i % 2) * 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (weather !== 'rain') {
+      // Distant tiny birds gently gliding past the sunlit forest window
+      const birdCycle = (time * 0.068) % 1;
+      const bx = winX - 24 + birdCycle * (winW + 48);
+      const by = winY + winH * 0.32 + Math.sin(time * 3.1) * 7;
+      const silhouetteColor = weather === 'sunset' ? 'rgba(132, 82, 62, 0.65)' : 'rgba(84, 114, 92, 0.58)';
+      drawDistantSilhouetteBird(ctx, bx, by, time, silhouetteColor);
+      drawDistantSilhouetteBird(ctx, bx - 20, by + 9, time + 1.3, silhouetteColor);
+    }
+    ctx.restore();
   }
-  ctx.restore();
 
   // Soft golden sunbeam shimmer & drifting dust motes / night firefly glow
   if (weather === 'morning' || weather === 'afternoon' || weather === 'sunset') {

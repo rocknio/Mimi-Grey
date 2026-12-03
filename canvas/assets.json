@@ -131,6 +131,36 @@
       "path": ".ohmygame/media/generated/image-c5137a07-1d6e-45d8-b8e8-9d6508a88411.png",
       "description": "藤蔓暗秋千：顶端麻绳结垂下两条活藤与细叶，兜住一根苔藓弯曲小枝，与树冠融为一体。",
       "prompt": "2D hand-drawn watercolor picture-book game prop: a tiny rustic swing meant to be hidden among foliage..."
+    },
+    "asset-scene-forest-morning": {
+      "name": "scene-forest-morning.png",
+      "path": ".ohmygame/media/generated/image-5ae81546-bff2-4384-b698-f87d682bd41e.png",
+      "description": "《鸟语森林》(Feather Land)一比一复刻自然大树场景（清晨暖阳）：左侧古木繁茂大树横枝、吊灯、草地帐篷育雏窝、树桩与石刻水盆。",
+      "prompt": "2D hand-drawn clean line art storybook game scene background inspired by Feather Land (鸟语森林) Forest Biome..."
+    },
+    "asset-scene-forest-afternoon": {
+      "name": "scene-forest-afternoon.png",
+      "path": ".ohmygame/media/generated/image-5c1501a3-70e1-4507-be8e-cc7f1b7a876b.png",
+      "description": "《鸟语森林》(Feather Land)一比一复刻自然大树场景（明朗午后）：清朗天光、草地绿意、树影斑驳。",
+      "prompt": "2D hand-drawn clean line art storybook game scene background inspired by Feather Land (鸟语森林) Forest Biome..."
+    },
+    "asset-scene-forest-rain": {
+      "name": "scene-forest-rain.png",
+      "path": ".ohmygame/media/generated/image-0bef2d57-6410-4ef7-beb8-b3076eb35a68.png",
+      "description": "《鸟语森林》(Feather Land)一比一复刻自然大树场景（微雨天光）：静谧微雨水汽、帐篷温润灯光与水塘倒影。",
+      "prompt": "2D hand-drawn clean line art storybook game scene background inspired by Feather Land (鸟语森林) Forest Biome..."
+    },
+    "asset-scene-forest-sunset": {
+      "name": "scene-forest-sunset.png",
+      "path": ".ohmygame/media/generated/image-fe50aa12-580d-4f7d-bf97-c42ce6c28349.png",
+      "description": "《鸟语森林》(Feather Land)一比一复刻自然大树场景（落日黄昏）：金杏色晚霞、古树与帐篷斜阳暖光。",
+      "prompt": "2D hand-drawn clean line art storybook game scene background inspired by Feather Land (鸟语森林) Forest Biome..."
+    },
+    "asset-scene-forest-night": {
+      "name": "scene-forest-night.png",
+      "path": ".ohmygame/media/generated/image-44d6cb68-db66-4bb5-b137-0b88175fcba0.png",
+      "description": "《鸟语森林》(Feather Land)一比一复刻自然大树场景（静谧星夜）：深邃夜空、柔和弯月星辰、帐篷与古树吊灯萤火。",
+      "prompt": "2D hand-drawn clean line art storybook game scene background inspired by Feather Land (鸟语森林) Forest Biome..."
     }
   }
 }

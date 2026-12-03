@@ -34,6 +34,7 @@ import {
   DecorId,
   GameScreen,
   SaveData,
+  SceneThemeMode,
   ToolMode,
   WeatherMode,
 } from './types/game';
@@ -234,6 +235,16 @@ export default function App() {
         fire: mode === 'night' ? Math.max(0.32, prev.ambience.fire) : prev.ambience.fire,
       },
     }));
+  };
+
+  const handleSceneThemeChange = (theme: SceneThemeMode) => {
+    audioEngine.unlock();
+    audioEngine.playClick();
+    setSave((prev) => ({
+      ...prev,
+      sceneTheme: theme,
+    }));
+    showToast(theme === 'forest' ? '已切换至《鸟语森林》原野大树自然栖息地~' : '已切换至《鸟语森林》阳光木屋阳光房~');
   };
 
   const updateAmbienceField = (key: keyof AmbienceState, value: number | boolean) => {
@@ -549,6 +560,7 @@ export default function App() {
       <SanctuaryCanvas
         ref={canvasRef}
         weather={save.weather}
+        sceneTheme={save.sceneTheme ?? 'forest'}
         growthStage={growthStage}
         toolMode={toolMode}
         enabledDecor={save.enabledDecor}
@@ -996,11 +1008,32 @@ export default function App() {
       {screen === 'habitat' && activePopover === 'weather' && (
         <div className="floating-popover popover-top-right" data-testid="weather-popover">
           <div className="popover-header">
-            <span>晨昏与天气氛围</span>
+            <span>栖息地场景与天气氛围</span>
             <button type="button" className="close-mini" onClick={() => setActivePopover('none')} aria-label="关闭">
               <X size={16} />
             </button>
           </div>
+
+          <div className="theme-toggle-row">
+            <span className="theme-toggle-label">生态场景：</span>
+            <div className="theme-chip-group">
+              <button
+                type="button"
+                className={`theme-chip ${(save.sceneTheme ?? 'forest') === 'forest' ? 'active' : ''}`}
+                onClick={() => handleSceneThemeChange('forest')}
+              >
+                🌲 原野大树（Feather Land原版）
+              </button>
+              <button
+                type="button"
+                className={`theme-chip ${(save.sceneTheme ?? 'forest') === 'cottage' ? 'active' : ''}`}
+                onClick={() => handleSceneThemeChange('cottage')}
+              >
+                🏡 阳光木屋（室内小窝）
+              </button>
+            </div>
+          </div>
+
           <div className="weather-grid">
             {WEATHER_OPTIONS.map((opt) => (
               <button
