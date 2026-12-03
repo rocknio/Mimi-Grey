@@ -144,6 +144,28 @@
     "node-scene-featherland-night": {
       "x": 540,
       "y": 440
+    },
+    "group-mobile-portrait-scenes": {
+      "x": 4820,
+      "y": 40,
+      "width": 1620,
+      "height": 920
+    },
+    "node-scene-forest-morning-portrait": {
+      "x": 40,
+      "y": 70
+    },
+    "node-scene-forest-night-portrait": {
+      "x": 420,
+      "y": 70
+    },
+    "node-scene-cottage-morning-portrait": {
+      "x": 800,
+      "y": 70
+    },
+    "node-scene-cottage-night-portrait": {
+      "x": 1180,
+      "y": 70
     }
   },
   "viewport": {

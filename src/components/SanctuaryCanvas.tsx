@@ -24,20 +24,44 @@ import {
   PALETTE,
 } from '../canvas/sanctuaryArt';
 
-const SCENE_IMAGE_PATHS: Record<SceneThemeMode, Record<WeatherMode, string>> = {
+const SCENE_IMAGE_PATHS: Record<
+  SceneThemeMode,
+  {
+    landscape: Record<WeatherMode, string>;
+    portrait: Record<WeatherMode, string>;
+  }
+> = {
   cottage: {
-    morning: './assets/scene-morning.png',
-    afternoon: './assets/scene-afternoon.png',
-    rain: './assets/scene-rain.png',
-    sunset: './assets/scene-sunset.png',
-    night: './assets/scene-night.png',
+    landscape: {
+      morning: './assets/scene-morning.png',
+      afternoon: './assets/scene-afternoon.png',
+      rain: './assets/scene-rain.png',
+      sunset: './assets/scene-sunset.png',
+      night: './assets/scene-night.png',
+    },
+    portrait: {
+      morning: './assets/scene-morning-portrait.png',
+      afternoon: './assets/scene-afternoon-portrait.png',
+      rain: './assets/scene-rain-portrait.png',
+      sunset: './assets/scene-sunset-portrait.png',
+      night: './assets/scene-night-portrait.png',
+    },
   },
   forest: {
-    morning: './assets/scene-forest-morning.png',
-    afternoon: './assets/scene-forest-afternoon.png',
-    rain: './assets/scene-forest-rain.png',
-    sunset: './assets/scene-forest-sunset.png',
-    night: './assets/scene-forest-night.png',
+    landscape: {
+      morning: './assets/scene-forest-morning.png',
+      afternoon: './assets/scene-forest-afternoon.png',
+      rain: './assets/scene-forest-rain.png',
+      sunset: './assets/scene-forest-sunset.png',
+      night: './assets/scene-forest-night.png',
+    },
+    portrait: {
+      morning: './assets/scene-forest-morning-portrait.png',
+      afternoon: './assets/scene-forest-afternoon-portrait.png',
+      rain: './assets/scene-forest-rain-portrait.png',
+      sunset: './assets/scene-forest-sunset-portrait.png',
+      night: './assets/scene-forest-night-portrait.png',
+    },
   },
 };
 
@@ -264,26 +288,42 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
     const particlesRef = useRef<FloatingParticle[]>([]);
     const nextPelletId = useRef(1);
     const draggingDecorRef = useRef<DecorId | null>(null);
-    const sceneImagesRef = useRef<Partial<Record<SceneThemeMode, Partial<Record<WeatherMode, HTMLImageElement>>>>>({});
+    const sceneImagesRef = useRef<
+      Partial<Record<SceneThemeMode, {
+        landscape: Partial<Record<WeatherMode, HTMLImageElement>>;
+        portrait: Partial<Record<WeatherMode, HTMLImageElement>>;
+      }>>
+    >({});
     const birdSpritesRef = useRef<GreyBabySprites>({});
     const propImagesRef = useRef<PropImages>({});
-    const weatherFadeRef = useRef<{ current: WeatherMode; prev: WeatherMode; theme: SceneThemeMode; alpha: number }>({
+    const weatherFadeRef = useRef<{
+      current: WeatherMode;
+      prev: WeatherMode;
+      theme: SceneThemeMode;
+      isPortrait: boolean;
+      alpha: number;
+    }>({
       current: weather,
       prev: weather,
       theme: sceneTheme,
+      isPortrait: false,
       alpha: 1,
     });
 
-    // Preload both Cottage and Feather Land Forest illustrated scenes, plus Grey Baby sprites & animation strips
+    // Preload both Cottage and Feather Land Forest illustrated scenes (both landscape and portrait versions)
     useEffect(() => {
       (Object.keys(SCENE_IMAGE_PATHS) as SceneThemeMode[]).forEach((theme) => {
-        if (!sceneImagesRef.current[theme]) sceneImagesRef.current[theme] = {};
-        (Object.keys(SCENE_IMAGE_PATHS[theme]) as WeatherMode[]).forEach((mode) => {
-          if (sceneImagesRef.current[theme]![mode]) return;
-          const img = new Image();
-          img.decoding = 'async';
-          img.src = SCENE_IMAGE_PATHS[theme][mode];
-          sceneImagesRef.current[theme]![mode] = img;
+        if (!sceneImagesRef.current[theme]) {
+          sceneImagesRef.current[theme] = { landscape: {}, portrait: {} };
+        }
+        (['landscape', 'portrait'] as const).forEach((orient) => {
+          (Object.keys(SCENE_IMAGE_PATHS[theme][orient]) as WeatherMode[]).forEach((mode) => {
+            if (sceneImagesRef.current[theme]![orient][mode]) return;
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = SCENE_IMAGE_PATHS[theme][orient][mode];
+            sceneImagesRef.current[theme]![orient][mode] = img;
+          });
         });
       });
       (Object.keys(BIRD_SPRITE_PATHS) as (keyof typeof BIRD_SPRITE_PATHS)[]).forEach((key) => {
@@ -1175,17 +1215,20 @@ export const SanctuaryCanvas = React.forwardRef<SanctuaryCanvasHandle, Sanctuary
         ctx.clearRect(0, 0, w, h);
         const hasLamp = curDecor.includes('lamp');
         const curTheme = propsRef.current.sceneTheme ?? 'forest';
+        const isPortrait = h > w;
+        const orient = isPortrait ? 'portrait' : 'landscape';
         const fade = weatherFadeRef.current;
-        if (fade.current !== curWeather || fade.theme !== curTheme) {
+        if (fade.current !== curWeather || fade.theme !== curTheme || fade.isPortrait !== isPortrait) {
           fade.prev = fade.current;
           fade.current = curWeather;
           fade.theme = curTheme;
+          fade.isPortrait = isPortrait;
           fade.alpha = 0;
         }
         if (fade.alpha < 1) {
           fade.alpha = Math.min(1, fade.alpha + dt * 2.2);
         }
-        const curThemeMap = sceneImagesRef.current[curTheme] ?? {};
+        const curThemeMap = sceneImagesRef.current[curTheme]?.[orient] ?? {};
         const curImg = curThemeMap[fade.current] ?? null;
         const prevImg = curThemeMap[fade.prev] ?? curImg;
         const isForest = curTheme === 'forest';

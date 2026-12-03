@@ -637,6 +637,91 @@
       "parentId": "group-featherland-forest",
       "title": "鸟语森林原野大树 · 静谧星夜",
       "description": "幽蓝夜空挂着柔和新月与点点星芒，大树吊灯与帐篷散发温润烛光，萤火虫在林间浮游。"
+    },
+    {
+      "id": "group-mobile-portrait-scenes",
+      "type": "group",
+      "data": {
+        "name": "手机竖屏（2:3）专属场景资产区"
+      },
+      "title": "手机竖屏专属场景资产区",
+      "description": "针对移动设备竖屏体验专门设计的2:3画幅场景构图，涵盖鸟语森林原野大树与阳光木屋的清晨、午后、微雨、落日与星夜五大时段。"
+    },
+    {
+      "id": "node-scene-forest-morning-portrait",
+      "type": "image",
+      "data": {
+        "prompt": "Vertical mobile portrait 2D hand-drawn clean line art storybook game scene background inspired by Feather Land...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "2:3",
+        "images": [],
+        "assetId": "asset-scene-forest-morning-portrait"
+      },
+      "parentId": "group-mobile-portrait-scenes",
+      "title": "手机竖屏 · 原野大树（清晨暖阳）",
+      "description": "2:3竖屏构图，大树横枝、吊灯与地面帐篷在竖屏完美居中展开。"
+    },
+    {
+      "id": "node-scene-forest-night-portrait",
+      "type": "image",
+      "data": {
+        "prompt": "Keep the EXACT same vertical mobile composition... in the 2D hand-drawn clean line art storybook style...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "2:3",
+        "images": [],
+        "assetId": "asset-scene-forest-night-portrait"
+      },
+      "parentId": "group-mobile-portrait-scenes",
+      "title": "手机竖屏 · 原野大树（静谧星夜）",
+      "description": "2:3竖屏构图，弯月星辰与树枝提灯营地。"
+    },
+    {
+      "id": "node-scene-cottage-morning-portrait",
+      "type": "image",
+      "data": {
+        "prompt": "Vertical mobile portrait 2D hand-drawn watercolor picture-book game background...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "2:3",
+        "images": [],
+        "assetId": "asset-scene-cottage-morning-portrait"
+      },
+      "parentId": "group-mobile-portrait-scenes",
+      "title": "手机竖屏 · 阳光木屋（清晨暖阳）",
+      "description": "2:3竖屏构图，挑高拱形木窗与阳光地板编织地毯。"
+    },
+    {
+      "id": "node-scene-cottage-night-portrait",
+      "type": "image",
+      "data": {
+        "prompt": "Keep the EXACT same vertical mobile composition...",
+        "presetId": "scene",
+        "model": {
+          "provider": "custom-421642a2-83f3-4a23-b423-470f6ac7e03f",
+          "id": "doubao-seedream-5.5"
+        },
+        "resolution": "1K",
+        "aspectRatio": "2:3",
+        "images": [],
+        "assetId": "asset-scene-cottage-night-portrait"
+      },
+      "parentId": "group-mobile-portrait-scenes",
+      "title": "手机竖屏 · 阳光木屋（静谧星夜）",
+      "description": "2:3竖屏构图，窗外星月与烛光摇曳。"
     }
   ],
   "edges": [],

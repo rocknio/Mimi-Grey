@@ -294,11 +294,14 @@ export function drawIllustratedSanctuaryBackdrop(
       drawDistantSilhouetteBird(ctx, bx - 28, by + 12, time + 1.2, silhouetteColor);
     }
   } else {
-    // Compute arched window bounds relative to the cottage 3:2 room layout
-    const winX = rect.drawX + rect.drawW * 0.275;
-    const winY = rect.drawY + rect.drawH * 0.085;
-    const winW = rect.drawW * 0.45;
-    const winH = rect.drawH * 0.49;
+    // Compute arched window bounds relative to the cottage room layout.
+    // Portrait mode (h > w, 2:3 vertical canvas): window spans centrally with taller ratio.
+    // Landscape mode (w >= h, 3:2 horizontal canvas): window spans horizontally.
+    const isPortrait = h > w;
+    const winX = isPortrait ? rect.drawX + rect.drawW * 0.18 : rect.drawX + rect.drawW * 0.275;
+    const winY = isPortrait ? rect.drawY + rect.drawH * 0.08 : rect.drawY + rect.drawH * 0.085;
+    const winW = isPortrait ? rect.drawW * 0.64 : rect.drawW * 0.45;
+    const winH = isPortrait ? rect.drawH * 0.44 : rect.drawH * 0.49;
 
     // Live atmospheric accents clipped to the cottage arched window
     ctx.save();

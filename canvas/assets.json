@@ -161,6 +161,66 @@
       "path": ".ohmygame/media/generated/image-44d6cb68-db66-4bb5-b137-0b88175fcba0.png",
       "description": "《鸟语森林》(Feather Land)一比一复刻自然大树场景（静谧星夜）：深邃夜空、柔和弯月星辰、帐篷与古树吊灯萤火。",
       "prompt": "2D hand-drawn clean line art storybook game scene background inspired by Feather Land (鸟语森林) Forest Biome..."
+    },
+    "asset-scene-forest-morning-portrait": {
+      "name": "scene-forest-morning-portrait.png",
+      "path": ".ohmygame/media/generated/image-8fc7d4dd-75a8-4929-a94b-6ebbfbe5428d.png",
+      "description": "《鸟语森林》(Feather Land)手机竖屏专属复刻自然大树场景（清晨暖阳）：2:3竖版手机画幅，高耸林冠、横向粗枝与地面帐篷水盆完美入镜。",
+      "prompt": "Vertical mobile portrait 2D hand-drawn clean line art storybook game scene background inspired by Feather Land (鸟语森林) Forest Biome..."
+    },
+    "asset-scene-forest-afternoon-portrait": {
+      "name": "scene-forest-afternoon-portrait.png",
+      "path": ".ohmygame/media/generated/image-f76f602d-dac4-4416-83c2-3eb9789e1b89.png",
+      "description": "《鸟语森林》(Feather Land)手机竖屏专属复刻自然大树场景（明朗午后）：2:3竖屏构图，晴蓝天光与草地绿意。",
+      "prompt": "Keep the EXACT same vertical mobile composition... in the 2D hand-drawn clean line art storybook style of Feather Land..."
+    },
+    "asset-scene-forest-rain-portrait": {
+      "name": "scene-forest-rain-portrait.png",
+      "path": ".ohmygame/media/generated/image-e3f41e06-d7f9-49f6-bef1-9ee96563ccd3.png",
+      "description": "《鸟语森林》(Feather Land)手机竖屏专属复刻自然大树场景（静谧细雨）：2:3竖屏构图，烟雨蒙蒙与水流倒影。",
+      "prompt": "Keep the EXACT same vertical mobile composition... in the 2D hand-drawn clean line art storybook style of Feather Land..."
+    },
+    "asset-scene-forest-sunset-portrait": {
+      "name": "scene-forest-sunset-portrait.png",
+      "path": ".ohmygame/media/generated/image-339991f2-deb6-4cde-96e4-501a984fa79f.png",
+      "description": "《鸟语森林》(Feather Land)手机竖屏专属复刻自然大树场景（晚霞落日）：2:3竖屏构图，晚霞金光倾泻。",
+      "prompt": "Keep the EXACT same vertical mobile composition... in the 2D hand-drawn clean line art storybook style of Feather Land..."
+    },
+    "asset-scene-forest-night-portrait": {
+      "name": "scene-forest-night-portrait.png",
+      "path": ".ohmygame/media/generated/image-a475479c-46e2-4907-a89c-8f4798babd9a.png",
+      "description": "《鸟语森林》(Feather Land)手机竖屏专属复刻自然大树场景（静谧星夜）：2:3竖屏构图，弯月星辰与萤火微光。",
+      "prompt": "Keep the EXACT same vertical mobile composition... in the 2D hand-drawn clean line art storybook style of Feather Land..."
+    },
+    "asset-scene-cottage-morning-portrait": {
+      "name": "scene-morning-portrait.png",
+      "path": ".ohmygame/media/generated/image-256846ef-08e9-4ab0-a412-957d09ab81f1.png",
+      "description": "《鸟语森林》室内阳光木屋手机竖屏专属场景（清晨暖阳）：2:3竖版构图，挑高拱形木窗、窗台绿植与编织地毯完美呈现在手机屏幕中。",
+      "prompt": "Vertical mobile portrait 2D hand-drawn watercolor picture-book game background inspired by Feather Land (鸟语森林)..."
+    },
+    "asset-scene-cottage-afternoon-portrait": {
+      "name": "scene-afternoon-portrait.png",
+      "path": ".ohmygame/media/generated/image-107c9849-23b1-4aa3-a011-549bb6544a32.png",
+      "description": "《鸟语森林》室内阳光木屋手机竖屏专属场景（明朗午后）：2:3竖屏构图，明朗晴天与窗外夏木林荫。",
+      "prompt": "Keep the EXACT same vertical mobile composition... in the 2D hand-drawn watercolor picture-book style of Feather Land..."
+    },
+    "asset-scene-cottage-rain-portrait": {
+      "name": "scene-rain-portrait.png",
+      "path": ".ohmygame/media/generated/image-6dc6cf6f-f63c-4e77-ae4d-13fb89b004c6.png",
+      "description": "《鸟语森林》室内阳光木屋手机竖屏专属场景（微雨午后）：2:3竖屏构图，窗外绵绵细雨与温馨木屋。",
+      "prompt": "Keep the EXACT same vertical mobile composition... in the 2D hand-drawn watercolor picture-book style of Feather Land..."
+    },
+    "asset-scene-cottage-sunset-portrait": {
+      "name": "scene-sunset-portrait.png",
+      "path": ".ohmygame/media/generated/image-af339b60-b980-4d3a-b12b-d10530f0f851.png",
+      "description": "《鸟语森林》室内阳光木屋手机竖屏专属场景（落日黄昏）：2:3竖屏构图，长长的琥珀斜阳穿透木窗。",
+      "prompt": "Keep the EXACT same vertical mobile composition... in the 2D hand-drawn watercolor picture-book style of Feather Land..."
+    },
+    "asset-scene-cottage-night-portrait": {
+      "name": "scene-night-portrait.png",
+      "path": ".ohmygame/media/generated/image-e666ad8c-0197-4e84-9717-5c58284067c9.png",
+      "description": "《鸟语森林》室内阳光木屋手机竖屏专属场景（静谧星夜）：2:3竖屏构图，拱窗外的星月与窗台烛光相映。",
+      "prompt": "Keep the EXACT same vertical mobile composition... in the 2D hand-drawn watercolor picture-book style of Feather Land..."
     }
   }
 }
