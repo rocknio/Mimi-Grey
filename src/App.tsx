@@ -761,7 +761,11 @@ export default function App() {
           {/* Subtle tool hint banner when feeding or decorating */}
           {toolMode === 'feed' && (
             <div className="subtle-mode-banner" data-testid="feed-mode-hint">
-              点击地面可撒粮，或直接点击右侧鸟笼食盆/水碗快速加食加水哦
+              {HABITAT_FIXTURES_VISIBLE
+                ? '点击地面可撒粮，或直接点击右侧鸟笼食盆/水碗快速加食加水哦'
+                : (save.sceneTheme ?? 'forest') === 'forest'
+                  ? '轻点草地虚线投食区，撒下新鲜谷物与蔬果喂灰宝宝吧~'
+                  : '轻点地毯虚线投食区，撒下新鲜谷物与蔬果喂灰宝宝吧~'}
             </div>
           )}
           {toolMode === 'decor' && (

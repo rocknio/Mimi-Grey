@@ -1,4 +1,4 @@
-import { DecorId, LevelData, WeatherMode } from '../types/game';
+import { DecorId, LevelData, SceneThemeMode, WeatherMode } from '../types/game';
 
 export const PALETTE = {
   ink: '#5A4637',
@@ -213,6 +213,165 @@ export function drawRoundedRect(
  *    room's centre (window + rug) and biased so Grey Baby's walking line stays on
  *    the rug; the painted lighting always fills the frame edge to edge.
  */
+/**
+ * Compute the exact cover-fitted rectangle of a scene backdrop image on a (w, h) canvas.
+ * Shared between backdrop rendering and ground-zone projection so Grey Baby's feet and
+ * dropped food pellets stay locked onto the painted grass lawn or braided rug at any aspect ratio.
+ */
+export function getCoverImageRect(
+  w: number,
+  h: number,
+  iw: number,
+  ih: number
+): { drawX: number; drawY: number; drawW: number; drawH: number } {
+  const safeIw = iw || 1;
+  const safeIh = ih || 1;
+  const scale = Math.max(w / safeIw, h / safeIh);
+  const drawW = safeIw * scale;
+  const drawH = safeIh * scale;
+  const drawX = (w - drawW) / 2;
+
+  // How much of the painting is horizontally hidden by the crop (0 = none, 1 = all).
+  // On tall phones we slide slightly toward the room centre so the window and the
+  // braided rug stay visible instead of the far left / right walls.
+  const cropRatio = Math.min(1, Math.max(0, 1 - w / drawW));
+  const verticalBias = 0.56 - cropRatio * 0.1;
+  const drawY = (h - drawH) * verticalBias;
+
+  return { drawX, drawY, drawW, drawH };
+}
+
+export interface SceneGroundZone {
+  /** Normalized horizontal range [0..1] on canvas where feet and food pellets sit on clear ground */
+  minX: number;
+  maxX: number;
+  /** Normalized vertical range [0..1] on canvas for actual ground contact (feet & dropped pellets) */
+  minFootY: number;
+  maxFootY: number;
+  /** Normalized vertical range [0..1] for bird anchor b.y (since feet render at b.y*h + baseSize*0.54) */
+  minBirdY: number;
+  maxBirdY: number;
+  /** Default comfortable ground resting Y for bird anchor b.y */
+  midBirdY: number;
+  /** Default ground contact Y for shadow projection */
+  midFootY: number;
+}
+
+/**
+ * Painted open-ground boxes [ix0, ix1, iy0, iy1] in source-image UV space (0..1),
+ * measured directly against every cottage & forest landscape (3:2) and portrait (2:3) painting
+ * so Grey Baby walks and eats strictly on the grass clearing / braided rug — never on the tent,
+ * tree stump, or stone birdbath.
+ */
+const PAINTING_GROUND_UV: Record<
+  SceneThemeMode,
+  {
+    landscape: Record<WeatherMode, [number, number, number, number]>;
+    portrait: Record<WeatherMode, [number, number, number, number]>;
+  }
+> = {
+  cottage: {
+    landscape: {
+      morning: [0.30, 0.70, 0.77, 0.89],
+      afternoon: [0.30, 0.70, 0.77, 0.89],
+      rain: [0.30, 0.70, 0.77, 0.89],
+      sunset: [0.30, 0.70, 0.77, 0.89],
+      night: [0.30, 0.70, 0.77, 0.89],
+    },
+    portrait: {
+      morning: [0.24, 0.76, 0.76, 0.89],
+      afternoon: [0.24, 0.76, 0.76, 0.89],
+      rain: [0.24, 0.76, 0.76, 0.89],
+      sunset: [0.24, 0.76, 0.76, 0.89],
+      night: [0.24, 0.76, 0.76, 0.89],
+    },
+  },
+  forest: {
+    landscape: {
+      // Below tent (0.73) & center stump (0.72), left of right stone birdbath (0.72)
+      morning: [0.31, 0.67, 0.79, 0.89],
+      // Left-center sunlit lawn below tent (0.66) and left of foreground birdbath (0.58)
+      afternoon: [0.28, 0.55, 0.74, 0.88],
+      // Grassy clearing in front of tent (0.68), right of left stump (0.36) and above/left of basin (0.51)
+      rain: [0.36, 0.52, 0.72, 0.84],
+      // Warm sunlit grass in front of tent (0.75), between left stump (0.33) and right basin (0.68)
+      sunset: [0.35, 0.65, 0.78, 0.89],
+      // Firefly-lit grass in front of tent (0.76), between left basin (0.41) and right stump (0.73)
+      night: [0.43, 0.69, 0.78, 0.88],
+    },
+    portrait: {
+      // Foreground sunlit meadow below tent (0.80) and stump (0.81)
+      morning: [0.28, 0.74, 0.82, 0.89],
+      // Open grass below tent mat (0.79) and left of foreground stone basin (0.56)
+      afternoon: [0.30, 0.54, 0.80, 0.89],
+      // Grassy strip below tent (0.72) and left of right stone basin (0.59)
+      rain: [0.30, 0.56, 0.74, 0.86],
+      // Golden meadow below tent (0.76) and right of left stump+basin (0.49)
+      sunset: [0.50, 0.78, 0.79, 0.88],
+      // Warm glowing lawn in front of tent (0.81), between stump (0.51) and right basin (0.72)
+      night: [0.46, 0.70, 0.82, 0.88],
+    },
+  },
+};
+
+export function getSceneGroundZone(
+  sceneTheme: SceneThemeMode,
+  weather: WeatherMode,
+  w: number,
+  h: number,
+  activeImg?: HTMLImageElement | null
+): SceneGroundZone {
+  const safeW = Math.max(1, w);
+  const safeH = Math.max(1, h);
+  const isPortrait = safeH > safeW;
+  const orient = isPortrait ? 'portrait' : 'landscape';
+  const defaultIw = isPortrait ? 1024 : 1536;
+  const defaultIh = isPortrait ? 1536 : 1024;
+  const iw = activeImg && activeImg.naturalWidth > 0 ? activeImg.naturalWidth : defaultIw;
+  const ih = activeImg && activeImg.naturalHeight > 0 ? activeImg.naturalHeight : defaultIh;
+
+  const rect = getCoverImageRect(safeW, safeH, iw, ih);
+  const [ix0, ix1, iy0, iy1] = PAINTING_GROUND_UV[sceneTheme][orient][weather];
+
+  const rawMinX = (rect.drawX + ix0 * rect.drawW) / safeW;
+  const rawMaxX = (rect.drawX + ix1 * rect.drawW) / safeW;
+  const rawMinFootY = (rect.drawY + iy0 * rect.drawH) / safeH;
+  const rawMaxFootY = (rect.drawY + iy1 * rect.drawH) / safeH;
+
+  // Keep comfortable horizontal padding and reserve room above the bottom HUD dock (~82px landscape, ~118px two-row mobile dock)
+  const dockSafeMaxFootY = Math.max(0.74, Math.min(0.895, (safeH - (isPortrait ? 120 : 80)) / safeH));
+
+  let minX = Math.max(0.14, Math.min(0.82, rawMinX));
+  let maxX = Math.max(minX + 0.14, Math.min(0.86, rawMaxX));
+  if (maxX - minX < 0.14) {
+    const mid = (minX + maxX) * 0.5;
+    minX = Math.max(0.14, mid - 0.08);
+    maxX = Math.min(0.86, mid + 0.08);
+  }
+
+  let minFootY = Math.max(0.68, Math.min(dockSafeMaxFootY - 0.036, rawMinFootY));
+  let maxFootY = Math.max(minFootY + 0.036, Math.min(dockSafeMaxFootY, rawMaxFootY));
+
+  const baseBirdSize = Math.max(66, Math.min(118, Math.min(safeW, safeH) * 0.155));
+  const footOffsetNorm = (baseBirdSize * 0.54) / safeH;
+
+  const minBirdY = Math.max(0.54, minFootY - footOffsetNorm);
+  const maxBirdY = Math.max(minBirdY + 0.03, maxFootY - footOffsetNorm);
+  const midBirdY = minBirdY * 0.42 + maxBirdY * 0.58;
+  const midFootY = minFootY * 0.42 + maxFootY * 0.58;
+
+  return {
+    minX,
+    maxX,
+    minFootY,
+    maxFootY,
+    minBirdY,
+    maxBirdY,
+    midBirdY,
+    midFootY,
+  };
+}
+
 function drawCoverImage(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
@@ -222,17 +381,7 @@ function drawCoverImage(
 ): { drawX: number; drawY: number; drawW: number; drawH: number } {
   const iw = img.naturalWidth || img.width || 1;
   const ih = img.naturalHeight || img.height || 1;
-  const scale = Math.max(w / iw, h / ih);
-  const drawW = iw * scale;
-  const drawH = ih * scale;
-  const drawX = (w - drawW) / 2;
-
-  // How much of the painting is horizontally hidden by the crop (0 = none, 1 = all).
-  // On tall phones we slide slightly toward the room centre so the window and the
-  // braided rug stay visible instead of the far left / right walls.
-  const cropRatio = Math.min(1, Math.max(0, 1 - w / drawW));
-  const verticalBias = 0.56 - cropRatio * 0.1;
-  const drawY = (h - drawH) * verticalBias;
+  const { drawX, drawY, drawW, drawH } = getCoverImageRect(w, h, iw, ih);
 
   ctx.save();
   ctx.globalAlpha = alpha;
@@ -1130,7 +1279,7 @@ export function drawGreyBaby(
   }
 
   // Fallback procedural vector parrot while sprite images finish loading
-  const growthScale = 0.68 + stage * 0.046;
+  const growthScale = useChick ? 0.52 + stage * 0.042 : 0.78 + (stage - 5) * 0.056;
   const s = baseSize * growthScale;
 
   const isSick = bird.mood === 'sick';
@@ -1433,6 +1582,58 @@ function isSpriteReady(img: HTMLImageElement | null | undefined): img is HTMLIma
   return Boolean(img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0);
 }
 
+export type BirdStripKind = 'idle' | 'walk' | 'eat' | 'fly';
+
+/**
+ * Pixel-calibrated sizing and anchor metrics across all 8 sprite sheets (512x512 cells):
+ * - Chick stages 0..4 are petite (0.60..0.78) so the fledgling sits naturally against the tent & rug.
+ * - stripSizeBoost compensates for exact opaque body area (sqrt(area)) inside each 512px cell:
+ *   · Chick: idle=348px -> 0.80, walk=328px -> 0.85, eat=321px -> 0.87, fly=249px -> 1.14
+ *   · Adult: idle=326px -> 0.80, walk=270px -> 0.96, eat=276px -> 0.94, fly=213px -> 1.22
+ *   resulting in uniform visual body size across static, walking, eating, and flying states.
+ */
+export function getGreyBabyMetrics(
+  baseSize: number,
+  growthStage: number,
+  stripKind: BirdStripKind = 'idle',
+  isChickOverride?: boolean
+): {
+  isChick: boolean;
+  spriteScale: number;
+  stripSizeBoost: number;
+  drawH: number;
+  idleDrawH: number;
+} {
+  const stage = Math.max(0, Math.min(10, growthStage));
+  const isChick = isChickOverride ?? stage <= 4;
+  const spriteScale = isChick ? 0.60 + stage * 0.045 : 1.16 + (stage - 5) * 0.062;
+  const idleBoost = 0.80;
+  const stripSizeBoost =
+    stripKind === 'fly'
+      ? isChick
+        ? 1.14
+        : 1.22
+      : stripKind === 'eat'
+        ? isChick
+          ? 0.87
+          : 0.94
+        : stripKind === 'walk'
+          ? isChick
+            ? 0.85
+            : 0.96
+          : idleBoost;
+
+  const idleDrawH = baseSize * 1.48 * spriteScale * idleBoost;
+  const drawH = baseSize * 1.48 * spriteScale * stripSizeBoost;
+  return {
+    isChick,
+    spriteScale,
+    stripSizeBoost,
+    drawH,
+    idleDrawH,
+  };
+}
+
 /**
  * Illustrated sprite renderer for Grey Baby matching the user's reference African Grey Parrot.
  * Uses dedicated 4-frame sprite strips for walking (ground stroll), eating (peck & happy chew),
@@ -1451,8 +1652,6 @@ function drawIllustratedGreyBaby(
   sprites?: GreyBabySprites
 ): void {
   const stage = Math.max(0, Math.min(10, bird.growthStage));
-  // Scale grows smoothly across 0..10 (chick 0..4: 0.94..1.17, adult 5..10: 1.18..1.50)
-  const spriteScale = isChickSprite ? 0.94 + stage * 0.058 : 1.18 + (stage - 5) * 0.064;
 
   // Select stage-appropriate 4-frame strip (baby chick strips for stages 0..4, adult strips for stages 5..10)
   const walkCandidate = isChickSprite ? sprites?.chickWalkStrip : sprites?.walkStrip;
@@ -1462,7 +1661,7 @@ function drawIllustratedGreyBaby(
   let activeStrip: HTMLImageElement | null = null;
   let frameCount = 1;
   let frameIndex = 0;
-  let stripKind: 'idle' | 'walk' | 'eat' | 'fly' = 'idle';
+  let stripKind: BirdStripKind = 'idle';
 
   if (bird.mood === 'fly' && isSpriteReady(flyCandidate)) {
     activeStrip = flyCandidate;
@@ -1492,27 +1691,8 @@ function drawIllustratedGreyBaby(
   const srcFrameH = activeStrip ? activeStrip.naturalHeight : idleImg.naturalHeight;
   const srcX = activeStrip ? frameIndex * srcFrameW : 0;
 
-  // Every strip is normalised so the bird reads at the same size as the idle sprite:
-  // the walk art sits lower in its 512 cell (short legs), and the fly art is compact
-  // (wings out) — both are compensated here so Grey Baby never changes size between
-  // standing, walking, eating and flying.
-  const stripSizeBoost =
-    stripKind === 'fly'
-      ? isChickSprite
-        ? 1.32
-        : 1.36
-      : stripKind === 'eat'
-        ? isChickSprite
-          ? 1.08
-          : 1.11
-        : stripKind === 'walk'
-          ? isChickSprite
-            ? 0.86
-            : 1.07
-          : isChickSprite
-            ? 0.84
-            : 0.8;
-  const drawH = baseSize * 1.48 * spriteScale * stripSizeBoost;
+  // Pixel-calibrated size normalization so standing, walking, eating, and flying have identical body scale
+  const { drawH, idleDrawH } = getGreyBabyMetrics(baseSize, stage, stripKind, isChickSprite);
   const drawW = drawH * (srcFrameW / srcFrameH);
 
   const isSick = bird.mood === 'sick';
@@ -1525,11 +1705,11 @@ function drawIllustratedGreyBaby(
   // Keep hop gentle when using the dedicated walk strip so feet stay grounded naturally
   const hopY =
     stripKind === 'fly'
-      ? Math.sin(bird.animTime * 8.5 * (Math.PI / 2)) * baseSize * 0.05
+      ? Math.sin(bird.animTime * 8.5 * (Math.PI / 2)) * baseSize * 0.035
       : bird.mood === 'walk'
-        ? -Math.abs(Math.sin(bird.hopPhase)) * baseSize * (activeStrip ? 0.04 : 0.16)
+        ? -Math.abs(Math.sin(bird.hopPhase)) * baseSize * (activeStrip ? 0.035 : 0.14)
         : bird.mood === 'celebrate'
-          ? -Math.abs(Math.sin(time * 8.5)) * baseSize * 0.25
+          ? -Math.abs(Math.sin(time * 8.5)) * baseSize * 0.22
           : 0;
   const shiverX = bird.wrongShiverTimer > 0 ? Math.sin(time * 42) * 4.5 : 0;
 
@@ -1562,36 +1742,40 @@ function drawIllustratedGreyBaby(
   const shadowAltitudeFactor = Math.max(0.32, 1 - altitudePx / (baseSize * 4.2));
   const shadowScale = Math.max(0.42, (1 + hopY / (baseSize * 1.4)) * shadowAltitudeFactor);
   const shadowAlpha = bird.onElevatedFixture ? 0.14 : Math.max(0.08, 0.26 * shadowAltitudeFactor);
+  const shadowRefW = idleDrawH * (srcFrameW / srcFrameH);
   ctx.fillStyle = `rgba(72, 52, 38, ${shadowAlpha.toFixed(3)})`;
   ctx.beginPath();
   ctx.ellipse(
     0,
     bird.onElevatedFixture ? 2 : altitudePx,
-    drawW * (bird.onElevatedFixture ? 0.2 : stripKind === 'fly' ? 0.27 : 0.34) * shadowScale,
-    drawH * (bird.onElevatedFixture ? 0.042 : 0.068) * shadowScale,
+    shadowRefW * (bird.onElevatedFixture ? 0.2 : stripKind === 'fly' ? 0.30 : 0.34) * shadowScale,
+    idleDrawH * (bird.onElevatedFixture ? 0.042 : 0.068) * shadowScale,
     0,
     0,
     Math.PI * 2
   );
   ctx.fill();
 
+  // Grounded sprites sit at -0.95*idleDrawH with torso centroid at ~0.51..0.53 of cell height -> -0.43*idleDrawH above footY.
+  // Aligning the flying pivot to the exact same torso height (-0.43*idleDrawH) guarantees zero vertical/horizontal jump on takeoff & landing!
+  const torsoPivotY = isChickSprite ? -idleDrawH * 0.44 : -idleDrawH * 0.42;
+
   // Radiant golden aura for stage 10 adult or celebrate burst
-  const auraY = stripKind === 'fly' ? -drawH * 0.42 : -drawH * 0.46;
+  const auraY = torsoPivotY;
   if (stage >= 10 || bird.mood === 'celebrate') {
-    const halo = ctx.createRadialGradient(0, auraY, drawH * 0.12, 0, auraY, drawH * 0.72);
+    const halo = ctx.createRadialGradient(0, auraY, idleDrawH * 0.12, 0, auraY, idleDrawH * 0.72);
     halo.addColorStop(0, 'rgba(255, 226, 152, 0.38)');
     halo.addColorStop(1, 'rgba(255, 226, 152, 0)');
     ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.arc(0, auraY, drawH * 0.72, 0, Math.PI * 2);
+    ctx.arc(0, auraY, idleDrawH * 0.72, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Transform around feet pivot (or body center when flying)
+  // Transform around feet pivot (or matched torso center when flying)
   ctx.save();
   if (stripKind === 'fly') {
-    // Center rotation around flying torso midpoint (normalized at ~52% height of 512px frame)
-    ctx.translate(0, -drawH * 0.45 + hopY);
+    ctx.translate(0, torsoPivotY + hopY);
     ctx.scale(bird.facing, 1);
     ctx.rotate(bodyAngle);
   } else {
@@ -1610,7 +1794,11 @@ function drawIllustratedGreyBaby(
   }
 
   if (stripKind === 'fly') {
-    ctx.drawImage(drawImg, srcX, 0, srcFrameW, srcFrameH, -drawW * 0.42, -drawH * 0.52, drawW, drawH);
+    // Draw flying cell centered on its measured torso centroid:
+    // chick fly torso = (0.43, 0.43), adult fly torso = (0.37, 0.53)
+    const flyAnchorX = isChickSprite ? -drawW * 0.43 : -drawW * 0.37;
+    const flyAnchorY = isChickSprite ? -drawH * 0.43 : -drawH * 0.53;
+    ctx.drawImage(drawImg, srcX, 0, srcFrameW, srcFrameH, flyAnchorX, flyAnchorY, drawW, drawH);
   } else {
     // Draw ground sprite with bottom-center anchored right at the feet pivot (y=486/512 ≈ 0.95)
     ctx.drawImage(drawImg, srcX, 0, srcFrameW, srcFrameH, -drawW * 0.5, -drawH * 0.95, drawW, drawH);
