@@ -79,7 +79,7 @@ export default function App() {
   const [levelOutcome, setLevelOutcome] = useState<'choosing' | 'correct' | 'wrong'>('choosing');
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [retryCountdown, setRetryCountdown] = useState<number>(0);
-  const [shuffleSeed, setShuffleSeed] = useState<number>(101);
+  const [shuffleSeed, setShuffleSeed] = useState<number>(() => Math.floor(Math.random() * 2147483647));
 
   // Gentle toast feedback in habitat
   const [toast, setToast] = useState<string | null>(null);
@@ -166,7 +166,7 @@ export default function App() {
     setLevelOutcome('choosing');
     setSelectedOptionId(null);
     setRetryCountdown(0);
-    setShuffleSeed((s) => s + 17);
+    setShuffleSeed(Math.floor(Math.random() * 2147483647));
     setScreen('level');
   }, []);
 
@@ -208,6 +208,7 @@ export default function App() {
     setLevelOutcome('choosing');
     setSelectedOptionId(null);
     setRetryCountdown(0);
+    setShuffleSeed(Math.floor(Math.random() * 2147483647));
   }, []);
 
   const handleNextAfterCorrect = useCallback(() => {

@@ -408,6 +408,12 @@
                         "max"
                       ]
                     },
+                    "nativeReasoningLevel": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "description": "A coding agent model's own effort, instead of reasoningLevel."
+                    },
                     "references": {
                       "type": "array",
                       "maxItems": 14,
@@ -607,6 +613,21 @@
                           "maxLength": 120
                         }
                       }
+                    },
+                    "modelParams": {
+                      "type": "object",
+                      "maxProperties": 16,
+                      "propertyNames": {
+                        "pattern": "^[a-z][a-zA-Z0-9]{0,63}$"
+                      },
+                      "additionalProperties": {
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean"
+                        ]
+                      },
+                      "description": "Values for the selected model's own settings, by key, as inspect_media_models lists them; only those changed from their defaults."
                     },
                     "resolution": {
                       "enum": [

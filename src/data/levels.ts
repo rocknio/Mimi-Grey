@@ -509,11 +509,29 @@ export function getNextPendingLevelId(clearedLevels: number[]): number | null {
   return null;
 }
 
+function murmurhash3_32(key: number, seed = 0): number {
+  let h = seed >>> 0;
+  let k = key >>> 0;
+  k = Math.imul(k, 0xcc9e2d51);
+  k = (k << 15) | (k >>> 17);
+  k = Math.imul(k, 0x1b873593);
+  h ^= k;
+  h = (h << 13) | (h >>> 19);
+  h = (Math.imul(h, 5) + 0xe6546b64) >>> 0;
+  h ^= 4;
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b) >>> 0;
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35) >>> 0;
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+
 export function seededShuffle<T>(items: T[], seed: number): T[] {
   const arr = [...items];
   let s = (seed >>> 0) || 1;
   for (let i = arr.length - 1; i > 0; i--) {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+    s = murmurhash3_32(s, i);
     const j = s % (i + 1);
     const tmp = arr[i];
     arr[i] = arr[j];
